@@ -56,6 +56,9 @@ export async function improve({ draft, primary, secondary, fallback = false, cri
   const other = secondary ?? (primary === 'chatgpt' ? null : alternate(primary))
   if (other !== null && (!['openai','anthropic','chatgpt'].includes(other) || other === primary)) throw new GhostError('Choose a different secondary provider.')
   if ((fallback || critique) && !other) throw new GhostError('Choose an explicit secondary provider.')
+  const containsCredential = text => secret.test(text) || Object.values(config).some(c => typeof c?.key === 'string' && c.key.length >= 8 && text.includes(c.key))
+  const safeResult = r => { if (containsCredential(r.prompt) || containsCredential(r.notes)) throw new GhostError('A likely secret appeared in the result. Original draft unchanged.'); return r }
+  if (containsCredential(draft)) throw new GhostError('A likely secret was detected. Remove it before sending.')
   const input = JSON.stringify({ operation: 'rewrite', draft })
   let used = primary, first, fallbackUsed = false
   const notes = []
@@ -67,17 +70,18 @@ export async function improve({ draft, primary, secondary, fallback = false, cri
     fallbackUsed = true
     notes.push('The selected provider was unavailable; the authorized alternative was used.')
   }
+  safeResult(first)
   let result = first, reviewed = false
   // Do not call the failed provider a second time after fallback. Bound to at most two calls.
   if (critique && !fallbackUsed && available(config)[other]) {
     if (secret.test(first.prompt)) notes.push('Cross-provider review skipped because the candidate contained a likely secret.')
     else {
       try {
-        result = await request(other, config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher)
+        result = safeResult(await request(other, config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher))
         reviewed = true
       } catch { notes.push('Optional cross-provider review failed; the first valid rewrite was retained.') }
     }
   } else if (critique) notes.push('Optional cross-provider review was unavailable.')
-  if (secret.test(result.prompt)) throw new GhostError('A likely secret appeared in the result. Original draft unchanged.')
+  safeResult(result)
   return { ...result, provider: used, reviewed, reviewProvider: reviewed ? other : null, fallbackUsed, status: notes.join(' ') }
 }

@@ -1,6 +1,6 @@
 {
   "name": "ghost",
-  "version": "3.0.0-beta.3",
+  "version": "3.0.0-rc.1",
   "description": "Original Ghost prompt improvement and professional delivery skills for Codex and ChatGPT.",
   "skills": "./skills/",
   "license": "MIT",

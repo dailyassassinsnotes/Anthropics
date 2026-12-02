@@ -16,13 +16,13 @@ async function loadConfig() {
   provider.value=choices.includes(old)?old:(choices[0]??'')
   for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
   if(secondary.value===provider.value|| (secondary.value&&!config.providers[secondary.value]))secondary.value=''
-  model.replaceChildren(...a.models.map(x=>new Option(x.label,x.id)))
+  model.replaceChildren(...(a.models.length?a.models.map(x=>new Option(x.label,x.id)):[new Option('Connect ChatGPT to choose a model','')]))
   if(a.models.some(x=>x.id===previousModel))model.value=previousModel
   model.disabled=!config.providers.chatgpt
   accounts.replaceChildren(new Option('Add account',''),...a.accounts.map(x=>new Option(x.label,String(x.id))))
   accounts.value=a.accounts.some(x=>String(x.id)===previousAccount)?previousAccount:(a.active===null?'':String(a.active))
   authStatus.textContent='ChatGPT: '+a.status+(a.label?' — '+a.label:'')
-  $('login').disabled=authBusy||running||a.active!==null
+  $('login').disabled=authBusy||running||a.active!==null||['pending','exchanging'].includes(a.status)
   $('logout').disabled=authBusy||running||['disconnected','expired'].includes(a.status)
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
   sync()
@@ -34,7 +34,7 @@ async function post(path,payload) {
   return result
 }
 $('login').addEventListener('click',async()=>{
-  if(authBusy||running||config?.account?.active!==null)return
+  if(authBusy||running||config?.account?.active!==null||['pending','exchanging'].includes(config?.account?.status))return
   authBusy=true;$('login').disabled=true
   try {
     const result=await post('/auth/start',{index:accounts.value===''?null:Number(accounts.value)})
@@ -61,7 +61,7 @@ ghost.addEventListener('click', async () => {
   const original = draft.value
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
-  running = true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
+  running = true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
     const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
     const result = await response.json()
