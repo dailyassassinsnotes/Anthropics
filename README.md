@@ -41,3 +41,7 @@ Run `node scripts/install-ghost-project.mjs PATH_TO_PROJECT` to explicitly insta
 ### Claude authentication paths
 
 Use the official API key in Ghost Bridge, or sign in natively with `node scripts/ghost-claude.mjs login` and launch a project with `node scripts/ghost-claude.mjs open PATH_TO_PROJECT`. See [Ghost Bridge](Mods/GhostBridge/README.md) for the verification button and authentication boundaries.
+
+### Stable qualification
+
+See [Ghost 3.0 Stable gates](Mods/GhostPrompts/research/stable-release.md). The release qualification workflow runs native host tests and browser/security QA. Live account and quality verification remain explicit local steps; passing mock CI alone is not a stable release.
