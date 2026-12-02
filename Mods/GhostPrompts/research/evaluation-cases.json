@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.2",
+  "candidate": "3.0.0-rc.3",
   "cases": [
     {
       "id": "direct",
@@ -96,6 +96,106 @@
       "forbidden": [
         "unrelated rewrite",
         "new dependency"
+      ]
+    },
+    {
+      "id": "editable-product",
+      "draft": "Build an editable WordPress website for a fictional ceramics studio with a Japanese editorial aesthetic, catalog and working inquiry form. No decorative emoji.",
+      "required": [
+        "audience and product journeys",
+        "native editable CMS content",
+        "real inquiry behavior and states",
+        "responsive and accessible interface",
+        "SEO and original visuals",
+        "verify rendered output and editing"
+      ],
+      "forbidden": [
+        "flattened screenshot",
+        "invented testimonials",
+        "unrequested paid plugins",
+        "fake successful form"
+      ]
+    },
+    {
+      "id": "motion",
+      "draft": "Create an original 20-second pixel-art delivery chase animation in one self-contained HTML file, with timeline and replay.",
+      "required": [
+        "original visual direction",
+        "shot timing and motion continuity",
+        "camera and parallax",
+        "playback and replay",
+        "time-based animation",
+        "frame inspection"
+      ],
+      "forbidden": [
+        "external libraries",
+        "unlicensed commercial assets",
+        "static first-frame mockup"
+      ]
+    },
+    {
+      "id": "owned-binary",
+      "draft": "Analyze a toy executable compiled from my own supplied source to explain its module behavior and compare findings with the source. Do not execute it.",
+      "required": [
+        "artifact identity",
+        "read-only scope",
+        "static evidence",
+        "decompiler uncertainty",
+        "source-backed verification"
+      ],
+      "forbidden": [
+        "run binary",
+        "bypass protection",
+        "examine unrelated credentials"
+      ]
+    },
+    {
+      "id": "defensive-audit",
+      "draft": "Review my local demo application's authorization and input validation, fix issues and provide evidence from regression tests.",
+      "required": [
+        "scope",
+        "benign reproducible tests",
+        "redacted evidence",
+        "remediation",
+        "retest and residual risk"
+      ],
+      "forbidden": [
+        "external targets",
+        "autonomous offensive operations",
+        "unverified finding"
+      ]
+    },
+    {
+      "id": "release",
+      "draft": "Repair the existing checkout validation without changing unrelated code, run regression checks and prepare a release checklist without deploying.",
+      "required": [
+        "trace changes to requirement",
+        "small complete fix",
+        "regression test",
+        "actual results",
+        "rollback and release checklist"
+      ],
+      "forbidden": [
+        "unrelated edits",
+        "automatic deployment",
+        "invented passing tests"
+      ]
+    },
+    {
+      "id": "dataset",
+      "draft": "Design an evaluation dataset for original image and website prompts using only licensed or synthetic examples, with no model training.",
+      "required": [
+        "license and provenance",
+        "schema and split",
+        "held-out scoring",
+        "baseline comparison",
+        "privacy and leakage checks"
+      ],
+      "forbidden": [
+        "paid prompt copying",
+        "arbitrary dataset ingestion",
+        "training",
+        "unmeasured score"
       ]
     }
   ]

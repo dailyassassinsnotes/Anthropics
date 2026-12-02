@@ -23,6 +23,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 - The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
+### [3.0.0-rc.3] — qualification candidate
+- Adds six original shared specialist tracks and six evaluation cases; expands upstream monitoring to 19 GitHub sources.
+- Preserves Claude request preview and dropdown updates, native commands, Codex editor and provider authentication.
+- No live benchmark or stable release claim.
+
 ### [3.0.0-rc.2] — qualification candidate
 - Adds original native Codex composer icon metadata and a supported external-editor handoff with Ghost, Save and Cancel; never auto-submits.
 - Adds per-editor loopback session authorization and file preservation tests. Desktop pre-submit toolbar remains unsupported; use the companion or plugin picker.
