@@ -11,16 +11,17 @@ async function loadConfig() {
   config=await res.json()
   const a=config.account
   for(const option of provider.options) option.disabled=!config.providers[option.value]
-  for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
   const choices=Object.keys(config.providers).filter(x=>config.providers[x])
   provider.value=choices.includes(old)?old:(choices[0]??'')
+  for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
+  if(secondary.value===provider.value|| (secondary.value&&!config.providers[secondary.value]))secondary.value=''
   model.replaceChildren(...a.models.map(x=>new Option(x.label,x.id)))
   if(a.models.some(x=>x.id===previousModel))model.value=previousModel
   model.disabled=!config.providers.chatgpt
   accounts.replaceChildren(new Option('Add account',''),...a.accounts.map(x=>new Option(x.label,String(x.id))))
   accounts.value=a.accounts.some(x=>String(x.id)===previousAccount)?previousAccount:(a.active===null?'':String(a.active))
   authStatus.textContent='ChatGPT: '+a.status+(a.label?' — '+a.label:'')
-  $('login').disabled=authBusy||running
+  $('login').disabled=authBusy||running||a.active!==null
   $('logout').disabled=authBusy||running||['disconnected','expired'].includes(a.status)
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
   sync()
@@ -32,7 +33,7 @@ async function post(path,payload) {
   return result
 }
 $('login').addEventListener('click',async()=>{
-  if(authBusy||running)return
+  if(authBusy||running||config?.account?.active!==null)return
   authBusy=true;$('login').disabled=true
   try {
     const result=await post('/auth/start',{index:accounts.value===''?null:Number(accounts.value)})
@@ -42,7 +43,7 @@ $('login').addEventListener('click',async()=>{
     timer=setInterval(()=>loadConfig().catch(()=>{}),1500)
     authStatus.textContent='Complete the sign-in in your browser, then return here.'
   }catch(e){authStatus.textContent=e.message}
-  finally{authBusy=false;$('login').disabled=false}
+  finally{authBusy=false;$('login').disabled=config?.account?.active!==null && config?.account?.active!==undefined}
 })
 $('logout').addEventListener('click',async()=>{
   if(authBusy||running)return

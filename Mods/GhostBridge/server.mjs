@@ -32,10 +32,13 @@ const server = createServer(async (req, res) => {
     const account=siwc.info()
     return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,token})
   }
-  const url=new URL(req.url,origin)
+  let url
+  try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
   if(req.method==='GET' && url.pathname==='/auth/callback') {
+    if(busy) { res.writeHead(409,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Ghost is busy. Return to the studio and restart sign-in.') }
+    busy=true
     let ok=false
-    try {await siwc.finish(url.searchParams);ok=true} catch {}
+    try {await siwc.finish(url.searchParams);ok=true} catch {} finally {busy=false}
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
@@ -64,7 +67,7 @@ const server = createServer(async (req, res) => {
     const result = await improve(payload, requestConfig)
     send(res, 200, result)
   } catch (e) {
-    send(res, 400, { error: e instanceof GhostError ? e.message : 'Ghost could not complete the request. Original draft unchanged.' })
+    send(res, 400, { error: e instanceof GhostError ? e.message : req.url.startsWith('/auth/') ? 'Authorization could not be completed. Sign out first if an account is connected.' : 'Ghost could not complete the request. Original draft unchanged.' })
   } finally { busy = false }
 })
 server.requestTimeout = 270_000

@@ -63,7 +63,10 @@ export function createSIWC({redirectUri,store,fetcher=fetch,clock=Date.now}) {
   if(callback.protocol!=='http:' || callback.hostname!=='127.0.0.1' || callback.pathname!=='/auth/callback' || callback.search || callback.hash) fail('Invalid local OAuth callback.')
   let pending=null, session=null, models=[], status='disconnected', generation=0, refresh=null
   const accounts=()=>store.data.accounts.map((a,i)=>({id:i,label:a.label||'Saved account '+(i+1)}))
-  const info=()=>({status,accounts:accounts(),active:session?.index??null,label:session?.label??null,models:models.map(x=>({...x})),sharing:Boolean(session?.sharing && session.expiresAt>clock())})
+  const info=()=>{
+    if(pending && pending.expires<clock()){pending=null;status=session?'connected':'expired'}
+    return {status,accounts:accounts(),active:session?.index??null,label:session?.label??null,models:models.map(x=>({...x})),sharing:Boolean(session?.sharing && session.expiresAt>clock())}
+  }
   const tokenRequest=values=>json(fetcher,endpoint('/api/accounts/oauth/token'),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(values)})
   const accessFields=(t,previousScope)=> {
     const scope=t.scope??previousScope
@@ -76,6 +79,7 @@ export function createSIWC({redirectUri,store,fetcher=fetch,clock=Date.now}) {
   }
   function start(index=null) {
     if(status==='exchanging'||refresh) fail('Another authorization operation is in progress.')
+    if(session) fail('Sign out before selecting another account.')
     if(index!==null && (!Number.isInteger(index)||!store.data.accounts[index])) fail('Unknown saved account.')
     const saved=index===null?null:store.data.accounts[index]
     const state=b64(),nonce=b64(),verifier=b64()
@@ -100,7 +104,9 @@ export function createSIWC({redirectUri,store,fetcher=fetch,clock=Date.now}) {
       if(a.saved && identity.subject!==a.saved.subject) fail('Returned account differs from saved account.')
       const credentials=accessFields(t)
       let catalog=[]
-      if(credentials.sharing) catalog=await listModels(credentials.access)
+      if(credentials.sharing) {
+        try { catalog=await listModels(credentials.access) } catch { catalog=[] }
+      }
       if(a.generation!==generation) fail('Authorization was cancelled.')
       const index=a.index??store.data.accounts.length
       const label=identity.email||'ChatGPT account '+(index+1)
@@ -109,7 +115,7 @@ export function createSIWC({redirectUri,store,fetcher=fetch,clock=Date.now}) {
       try {store.save()} catch(e){if(previous)store.data.accounts[index]=previous;else store.data.accounts.pop();throw e}
       session={...credentials,index,clientId,label}
       models=catalog
-      status=credentials.sharing?'connected':'consent-required'
+      status=credentials.sharing?(catalog.length?'connected':'catalog-unavailable'):'consent-required'
       return info()
     } catch(e) { status=session?'connected':'error'; throw e }
   }
