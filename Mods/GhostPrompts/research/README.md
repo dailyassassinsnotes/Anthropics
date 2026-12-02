@@ -1,7 +1,9 @@
-# Reference research
+# Reference research and review policy
 
-Ghost is independently authored. The public repositories listed in `upstream.json` were reviewed at the pinned revisions for conceptual inspiration. Their README and license files were inspected; this is not a full implementation audit. All three publish an MIT license at those revisions. No upstream source, skill text, binaries or branding are bundled or installed. Any future reuse of code or substantial text requires license and attribution review.
+Ghost is independently authored. `upstream.json` pins 14 repositories for metadata monitoring. For the six newly supplied productivity/design/knowledge sources, reviewed README, file trees and representative skill sections; this is not a full source audit. For the four defensive-only sources, reviewed repository descriptions/README excerpts, not operational bypass implementations. CLIProxyAPI provider separation was reviewed previously; current HEAD is a monitoring baseline, not a new full audit. No upstream code, assets, benchmarks or prompt text are bundled. License and attribution must be checked before any future reuse; no blanket license assumption applies. The attached purported system-prompt excerpt was treated as unverified external material; its text is not stored in Ghost. The linked X post could not be independently retrieved.
 
-The watcher only detects revision changes and opens a review item. Human-reviewed adaptations and regression checks must precede merging or releasing changes. Never execute upstream repository contents automatically.
+## Review process
 
-A scheduled GitHub Actions workflow checks the pinned commits daily (02:17 UTC), with a manual trigger. After the workflow is present on the default branch and enabled, it creates or updates a review issue only when upstream has changed. It never edits code, merges or updates pins automatically. For a read-only local check, run `python3 scripts/watch-ghost-upstreams.py` from the repository root.
+The scheduled workflow compares pinned commits daily and opens or updates a review issue. It reads revision metadata, not executable code. Do not automatically execute upstream content, advance pins, copy external prompts, remove safeguards or merge unreviewed changes. For benign candidates, author an original adaptation, add regression and behavioral evaluation cases, review security and licensing, and merge only after checks and approval. For defensive-only sources, limit review to safe robustness and provenance implications.
+
+Read-only local check: `python3 scripts/watch-ghost-upstreams.py`.
