@@ -9,8 +9,8 @@ all made by the repository owner, **dailyassassinsnotes**.
 
 | Mod | Plugin | Version | What it does |
 | --- | --- | --- | --- |
-| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-beta.1 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
-| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-beta.1 | Original Ghost skills for Codex and ChatGPT. |
+| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-beta.2 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
+| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-beta.2 | Original Ghost skills for Codex and ChatGPT. |
 | [GhostBridge](Mods/GhostBridge) | local studio | alpha | One-button local prompt workbench with ChatGPT plan sign-in and optional authorized API-provider fallback and review. |
 
 Full documentation, installation and usage: [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts).
@@ -37,3 +37,7 @@ MIT. See [`LICENSE`](LICENSE).
 ### Shared project skills and local sign-in
 
 Run `node scripts/install-ghost-project.mjs PATH_TO_PROJECT` to explicitly install Ghost skills for Codex and Claude Code in that project without overwriting existing skills. Sign in using the native hosts, or use [Ghost Bridge](Mods/GhostBridge/README.md) for a local ChatGPT plan or API-key prompt rewrite. Existing installations are not silently modified.
+
+### Claude authentication paths
+
+Use the official API key in Ghost Bridge, or sign in natively with `node scripts/ghost-claude.mjs login` and launch a project with `node scripts/ghost-claude.mjs open PATH_TO_PROJECT`. See [Ghost Bridge](Mods/GhostBridge/README.md) for the verification button and authentication boundaries.

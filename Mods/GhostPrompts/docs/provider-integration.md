@@ -22,3 +22,7 @@ Official documentation reviewed 2026-12-02:
 ## CLIProxyAPI research
 
 Reviewed `router-for-me/CLIProxyAPI` tree `52532d8f3d082d21360a192c6d76c8783847de97`: the Codex OAuth and SIWC adapters, Claude OAuth adapter, loopback callback, and Claude-to-Codex example. Its SIWC path separates registration and provider credentials; its older OAuth flows use application-specific client identities. Ghost independently implements only documented SIWC and API-key routes, not those application-specific OAuth flows, protocol impersonation or token relay. See https://github.com/router-for-me/CLIProxyAPI/tree/main/internal/auth and https://github.com/router-for-me/CLIProxyAPI/tree/main/examples/claude-code-codex.
+
+## Explicit Claude connection modes
+
+The local studio has a read-only model-access check for the official API-key route. `scripts/ghost-claude.mjs` launches the unmodified Claude Code client in the user's terminal for login, status, logout or a project session. It does not capture native stdout or handle OAuth credentials. The native Ghost button remains the subscription workflow. The browser studio cannot use that subscription as an API provider. Claude Platform OAuth is a separate beta product for Claude Console organizations and is not consumer subscription OAuth. Reference: https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview and https://code.claude.com/docs/en/cli-reference and https://code.claude.com/docs/en/legal-and-compliance.
