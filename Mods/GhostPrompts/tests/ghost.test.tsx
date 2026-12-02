@@ -201,7 +201,8 @@ for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount(band(surface))
     await go(ui)
     expect(fills).toEqual([])
-    expect(opened).toEqual(['ghost', 'ghost']) // request preview + result in the pane
+    // Once for the request preview (2.5.2), once for the result that could not go in the box.
+    expect(opened).toEqual(['ghost', 'ghost'])
     await ui.unmount()
   })
 
@@ -361,7 +362,7 @@ test('the art is safe for a sandboxed frame and honours reduced motion', async (
   }
 })
 
-test('desktop: the words are native Text in the pill, then the direct Ghost button and Show; nothing beside them', async ($, on) => {
+test('desktop: the words are native Text in the pill, then the Ghost dropdown; nothing beside them', async ($, on) => {
   on('prompt.read', () => ({ value: { text: '', cursor: 0 } }))
   const ui = await $.ui.mount(band('desktop'))
   const pill = await pillNow(ui)
@@ -369,6 +370,6 @@ test('desktop: the words are native Text in the pill, then the direct Ghost butt
   expect((await ui.find({ type: 'Text', text: /Improve the draft below/ })) !== undefined).toBe(true)
   // No drawing holds the words.
   expect(pill.sources.some(source => source.includes('Improve the draft'))).toBe(false)
-  expect(pill.row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:show']) // the ghost, the pill, the direct Ghost button and Show
+  expect(pill.row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu']) // the ghost, the pill, the dropdown directly after it
   await ui.unmount()
 })

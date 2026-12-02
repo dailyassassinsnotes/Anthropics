@@ -510,7 +510,7 @@ test('tips: after the session starts, the project is sampled once, redacted, sen
   expect((await pillNow(ui)).ticker).toBe(pill.ticker)
   expect(tree.includes('prefers-reduced-motion')).toBe(true)
   expect(EMOJI.test(tree)).toBe(false)
-  expect(pill.row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:show']) // ghost, pill, then the direct Ghost button and Show
+  expect(pill.row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu']) // ghost, pill, then the Ghost dropdown
   await ui.unmount()
 
   // The terminal has no pill: the label alone, as before.

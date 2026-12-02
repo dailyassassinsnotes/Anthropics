@@ -12,6 +12,10 @@ claude plugin install ghost@ghostprompts-mods
 
 Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or open a new session, after installing.
 
+## Ghost dropdown (desktop)
+
+On the desktop the Ghost control is one dropdown directly right of the pill, with three rows: **Choice** (the resting row; it does nothing), **Ghost** (improve the draft in the prompt box) and **Show** (open the Ghost pane). After a pick it goes back to Choice, so the same row can be picked again. While Ghost works, a **Stop** button stands in its place. A terminal keeps the Ghost button, and Show once there is a result.
+
 ## Request preview
 
 Each time Ghost sends a request to the model (once per run, twice when it asked questions), the Ghost pane opens without taking the focus and shows that request exactly as sent, likely secrets already hidden, with Ghost's system prompt under it. It is a preview only: Ghost asks for no approval and does not wait. A headless run (`claude -p`) has no pane and shows no preview.

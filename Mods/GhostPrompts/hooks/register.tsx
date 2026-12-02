@@ -57,6 +57,17 @@ const view = atom({ plugin: 'ghost', key: 'view' } as const, IDLE, { shape: 'gho
 const IDLE_WORDS = 'Improve the draft below'
 // The least the pill may be squeezed to (character columns) where the band is too narrow for it.
 const PILL_MIN_COLS = 24
+// The desktop's Ghost dropdown: its key and the values of its rows. A picker
+// always has one row selected and a pick of that row tells nobody (desktop
+// 5.11492.5.0), so the two choices stand under a resting row, "Choice", and
+// every pick puts the picker back on it (the `menu` count: the resting row's
+// value changes, so the surface draws the picker anew). It has no `label`: a
+// label is drawn as a caption left of the picker, and the picker stands
+// directly right of the pill.
+const MENU_REST = 'Choice'
+const MENU_RUN = 'ghost'
+const MENU_SHOW = 'show'
+const menu = atom({ plugin: 'ghost', key: 'menu' } as const, 0)
 const PLACED = 'Improved prompt is in your prompt box. Review it, then press Enter yourself. Nothing was sent.'
 const RESTORED = 'Your original draft is back in the prompt box.'
 
@@ -341,6 +352,18 @@ async function runGhost($: EngineInterface, draft: string, source: Source): Prom
       mine.end()
     }
   }
+}
+
+// The Ghost dropdown. The picker goes back to its resting row first, then the
+// choice runs: Ghost is the button's press, Show opens the Ghost pane.
+async function pickMenu($: EngineInterface, value: string): Promise<void> {
+  try {
+    await update($, menu, n => (n + 1) % 1000)
+  } catch {
+    // the picker keeps the picked row until the band next draws
+  }
+  if (value === MENU_RUN) await pressGhost($)
+  else if (value === MENU_SHOW) await openPane($)
 }
 
 // The role the running-step line shows: the newest running step, the main
@@ -632,6 +655,12 @@ export const register: Register = on => {
     return next(e)
   }).catch(($, e, next) => next(e))
 
+  // The desktop's Ghost dropdown: a pick is the press (Ghost) or opens the
+  // pane (Show). Like the press, the long work runs on the pick's own `$`.
+  on('ui.select', { element: 'ghost-menu' }, async ($, e) => {
+    await pickMenu($, e.value)
+    return { element: e.element, value: e.value }
+  })
   // The long work of the Ghost button and the pane field runs here, on the
   // press's own `$`: its model and dialog calls then stop the hook's 10 s
   // clock, which a `$` captured while drawing does not. Answered here, the
@@ -652,7 +681,7 @@ export const register: Register = on => {
   })
 
   // The band directly above the prompt box: the ghost, the pill, the Ghost
-  // control (a direct button on all supported surfaces) or Stop while a run
+  // control (a dropdown on the desktop, a button elsewhere) or Stop while a run
   // is on, then Undo / Use improved when they apply.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
@@ -758,8 +787,26 @@ export const register: Register = on => {
         {` ${ghostLabel} `}
       </Text>
     )
-    // A single direct native button on every supported surface.
-    const ghostControl = (
+    // The desktop's Ghost control is the app's own dropdown: a resting row,
+    // "Choice", and under it the two choices, Ghost (improve the draft, the
+    // same path as the button's press) and Show (open the Ghost pane). No
+    // caption: its name for a screen reader is its key (the surface's own
+    // fallback). Every other surface keeps the Ghost button, and Show beside
+    // it once there is a result (a terminal or mobile app may draw no Select).
+    const Select = e.surface === 'desktop' && 'Select' in els ? els.Select : undefined
+    const rest = Select ? `rest${await read($, menu).catch(() => 0)}` : ''
+    const ghostControl = Select ? (
+      <Select
+        key="ghost-menu"
+        value={rest}
+        options={[
+          { value: rest, label: MENU_REST },
+          { value: MENU_RUN, label: 'Ghost' },
+          { value: MENU_SHOW, label: 'Show' },
+        ]}
+        onSelect={() => undefined}
+      />
+    ) : (
       <Button key="ghost" label={ghostLabel} onPress={() => undefined}>
         {ghostText}
       </Button>
@@ -769,7 +816,7 @@ export const register: Register = on => {
     // One tight row from the left, its parts centred on one line: the ghost,
     // the pill, the Ghost control directly right of the pill (Stop in its
     // place while a run is on), then the other buttons. On a desktop the row
-    // never wraps (the pill gives way instead), so the button can never
+    // never wraps (the pill gives way instead), so the dropdown can never
     // fall under the pill. `overflow` is here so a desktop draws the row as
     // written; a row Box with layout props only has its trailing Buttons
     // moved to the far edge. That is how desktop 5.11492.5.0 behaves, not a
@@ -777,7 +824,7 @@ export const register: Register = on => {
     // positioned: the desktop draws nothing of an absolutely placed Box in
     // the band (2.4.0 lost the pill that way).
     return (
-      <Box flexDirection="row" flexWrap={e.surface === 'desktop' ? 'nowrap' : 'wrap'} columnGap={1} alignItems="center" justifyContent="flex-start" overflow="visible">
+      <Box flexDirection="row" flexWrap={Select ? 'nowrap' : 'wrap'} columnGap={1} alignItems="center" justifyContent="flex-start" overflow="visible">
         {mascot}
         {pill}
         {isWorking ? <Button key="stop" label="Stop" onPress={() => undefined} /> : ghostControl}
@@ -785,7 +832,7 @@ export const register: Register = on => {
         {isDone && v.undone && v.result !== undefined ? (
           <Button key="redo" label="Use improved" onPress={() => putResult($)} />
         ) : null}
-        {!isWorking && (e.surface === 'desktop' || v.result !== undefined) ? <Button key="show" label="Show" onPress={() => openPane($)} /> : null}
+        {!Select && !isWorking && v.result !== undefined ? <Button key="show" label="Show" onPress={() => openPane($)} /> : null}
         {Svg ? null : <Text dimColor>{beside}</Text>}
       </Box>
     )

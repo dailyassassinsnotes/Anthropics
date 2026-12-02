@@ -118,17 +118,32 @@ type Ui = {
   select: (pick: { key: string; value: string }) => Promise<unknown>
 }
 
-/** Runs Ghost with a single press on every surface. */
+/** Runs Ghost from the band: the dropdown's Ghost row on a desktop, the Ghost button elsewhere. */
 export async function go(ui: Ui): Promise<unknown> {
-  return ui.press({ key: 'ghost' })
+  const menu = await ui.find({ type: 'Select', key: 'ghost-menu' })
+  return menu === undefined ? ui.press({ key: 'ghost' }) : ui.select({ key: 'ghost-menu', value: 'ghost' })
 }
 
+/** How many Ghost controls the band has: the dropdown or the button (0 while Stop stands there). */
 export async function hasGhost(ui: Ui): Promise<number> {
-  return (await ui.find({ type: 'Button', key: 'ghost' })) === undefined ? 0 : 1
+  return ((await ui.find({ type: 'Select', key: 'ghost-menu' })) === undefined ? 0 : 1) + ((await ui.find({ type: 'Button', key: 'ghost' })) === undefined ? 0 : 1)
 }
 
+/**
+ * The Ghost control's name: the Ghost button's label, or the label of the
+ * dropdown's Ghost row (2.5.1: the dropdown has no caption of its own);
+ * undefined when the band has neither.
+ */
 export async function ghostLabel(ui: Ui): Promise<unknown> {
-  return (await ui.find({ type: 'Button', key: 'ghost' }))?.props['label']
+  const menu = await ui.find({ type: 'Select', key: 'ghost-menu' })
+  if (menu === undefined) return (await ui.find({ type: 'Button', key: 'ghost' }))?.props['label']
+  const rows = (menu.props['options'] ?? []) as { value?: string; label?: string }[]
+  return rows.find(row => row.value === 'ghost')?.label
+}
+
+/** The caption a desktop draws left of the dropdown: its `label` prop; undefined when it has none. */
+export async function menuCaption(ui: Ui): Promise<unknown> {
+  return (await ui.find({ type: 'Select', key: 'ghost-menu' }))?.props['label']
 }
 
 /** The test clock, counting the time it was moved on. */
