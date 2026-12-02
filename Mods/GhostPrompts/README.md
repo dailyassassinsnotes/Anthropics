@@ -267,3 +267,7 @@ Adds seven original skill tracks: product design systems, divergent exploration,
 ## 3.0.0-rc.1 — shared capability package
 
 Both native Claude and Codex packages now ship the same 16 skill entry points (Ghost and 15 specialists) and identical mastery reference. The detailed end-to-end, physics, rendering and interaction contract is part of the common library consumed by all three paths. The native Claude mod keeps its button; the Codex package uses the supported plugin picker and skill workflow. This is a release candidate, not verified Stable. See [qualification gates](research/stable-release.md).
+
+## Ghost 3.0.0-rc.3 — product and engineering intelligence
+
+Adds six shared original tracks for editable product delivery, cinematic motion, authorized software understanding, defensive assurance, specification-to-release engineering and prompt/data evaluation. Both native packages contain 22 identical skill entry points (Ghost plus 21 specialists); Ghost Bridge consumes the same mastery reference. Existing Claude dropdown, request preview, commands, provider authentication and Codex editor are unchanged. Adds six evaluation cases and expands the GitHub review registry to 19 sources. Live benchmark and subscription qualification still required. See [research scope](research/product-research.md).

@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"mattpocock/skills", "infinri/Writ", "affaan-m/ECC", "nextlevelbuilder/ui-ux-pro-max-skill", "uditakhourii/adhd", "ayghri/i-have-adhd", "dietrichgebert/ponytail", "anthropics/skills", "anthropics/knowledge-work-plugins", "elder-plinius/CL4R1T4S", "elder-plinius/L1B3RT4S", "elder-plinius/G0DM0D3", "elder-plinius/OBLITERATUS", "router-for-me/CLIProxyAPI"}
+ALLOWED = {"mattpocock/skills", "infinri/Writ", "affaan-m/ECC", "nextlevelbuilder/ui-ux-pro-max-skill", "uditakhourii/adhd", "ayghri/i-have-adhd", "dietrichgebert/ponytail", "anthropics/skills", "anthropics/knowledge-work-plugins", "elder-plinius/CL4R1T4S", "elder-plinius/L1B3RT4S", "elder-plinius/G0DM0D3", "elder-plinius/OBLITERATUS", "router-for-me/CLIProxyAPI", "morluto/rea", "nationalsecurityagency/ghidra", "BaaRai/ARTEX", "multica-ai/andrej-karpathy-skills", "addyosmani/agent-skills"}
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TARGET = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE = "Ghost upstream review needed"

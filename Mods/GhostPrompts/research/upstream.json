@@ -95,6 +95,46 @@
       "sha": "52532d8f3d082d21360a192c6d76c8783847de97",
       "principle": "Prior provider separation research; monitor public revision metadata only",
       "reviewMode": "adaptation"
+    },
+    {
+      "repo": "morluto/rea",
+      "sha": "2601a0f615ff6cf9b9c14d25d1460065ec513081",
+      "branch": "HEAD",
+      "principle": "Evidence-linked authorized software understanding and independent correctness checks",
+      "reviewMode": "defensive-only",
+      "license": "MIT"
+    },
+    {
+      "repo": "nationalsecurityagency/ghidra",
+      "sha": "30c3db698b5ac3df694da5c2194927b1e5043d30",
+      "branch": "HEAD",
+      "principle": "Static-analysis vocabulary, cross-checking disassembly and decompilation, authorized interoperability",
+      "reviewMode": "defensive-only",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "BaaRai/ARTEX",
+      "sha": "8f91643b786eadbdd160a6298e13215b8943b9c8",
+      "branch": "HEAD",
+      "principle": "Scope boundaries, redacted evidence, remediation and retest records; no offensive automation",
+      "reviewMode": "defensive-only",
+      "license": "AGPL-3.0"
+    },
+    {
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "branch": "HEAD",
+      "principle": "Explicit assumptions, minimal complete changes, verifiable goals",
+      "reviewMode": "adaptation",
+      "license": "not verified"
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "branch": "HEAD",
+      "principle": "Specification, incremental delivery, frontend review and release evidence",
+      "reviewMode": "adaptation",
+      "license": "MIT"
     }
   ]
 }

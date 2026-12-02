@@ -7,3 +7,7 @@ Ghost is independently authored. `upstream.json` pins 14 repositories for metada
 The scheduled workflow compares pinned commits daily and opens or updates a review issue. It reads revision metadata, not executable code. Do not automatically execute upstream content, advance pins, copy external prompts, remove safeguards or merge unreviewed changes. For benign candidates, author an original adaptation, add regression and behavioral evaluation cases, review security and licensing, and merge only after checks and approval. For defensive-only sources, limit review to safe robustness and provenance implications.
 
 Read-only local check: `python3 scripts/watch-ghost-upstreams.py`.
+
+## RC.3 research extension
+
+Registry now tracks 19 GitHub repositories (seven defensive-only). See [product research](product-research.md) for review scope, public product references and limitations. Website references are reviewed manually; the scheduled metadata watcher checks GitHub revisions only. No external content is automatically imported.
