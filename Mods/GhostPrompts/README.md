@@ -14,9 +14,9 @@ Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or
 
 ## Ghost 3.0 alpha — original cross-host mastery
 
-Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. Native Claude UI behavior is unchanged; cross-provider login and native Codex composer editing are not implemented in this alpha. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).
+Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. The native Claude desktop and terminal now use a direct Ghost button, with Show separate; native Codex composer editing and subscription OAuth remain unimplemented in this alpha. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).
 
-Run `node scripts/check-ghost-mastery.mjs` from the repository root to check the shared library and plugin metadata. Host runtime tests are separate.
+The local [Ghost Bridge](../GhostBridge/README.md) provides a one-button API-based studio. Run `node scripts/check-ghost-mastery.mjs` from the repository root to check the shared library and plugin metadata. Host runtime tests are separate.
 
 ## New in 2.5.3
 

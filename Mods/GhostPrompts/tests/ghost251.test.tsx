@@ -11,7 +11,7 @@ import { PILL_INK, SHORT_LABEL, TIP_ROOM, pillCols, pillWords } from '../hooks/p
 import { ASKED_PCT, HOLD_MS, TICK_MS } from '../hooks/progress'
 import { resetTipsForTest } from '../hooks/tips'
 import { PILL_SPARK_SVG, TICKER, TICKER_EMPTY, hashText, textWidth, tickerSvg } from '../hooks/ticker'
-import { allNodes, go, menuCaption, pillNow, timed } from './band'
+import { allNodes, go, pillNow, timed } from './band'
 
 const USAGE = { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
 const answered = (text: string) => ({ value: { isAnswered: true as const, text, usage: USAGE } })
@@ -278,7 +278,7 @@ test('2.5.1 desktop: the ticker is the same bytes at every idle redraw; a whole 
     expect((await pillNow(ui)).sources).toEqual(idle.sources)
   }
   expect(sets.length).toBe(quiet)
-  await ui.select({ key: 'ghost-menu', value: 'show' })
+  await ui.press({ key: 'show' })
   expect((await pillNow(ui)).sources).toEqual(idle.sources)
   const twin = await $.ui.mount(band('desktop'))
   expect((await pillNow(twin)).ticker).toBe(want.source)
@@ -379,7 +379,7 @@ test('2.5.1 desktop: with no tips the pill has the constant glints-only ticker, 
   expect(new Set(seen).size).toBe(1)
 })
 
-test('2.5.1 desktop: the row is the ghost, the pill, then the dropdown directly after it, centred on one line; the dropdown has no caption; no Box is positioned', async ($, on) => {
+test('3.0 desktop: the row contains the pill and direct Ghost and Show buttons, centred on one line; no Box is positioned', async ($, on) => {
   resetTipsForTest()
   const clock = timed(mock.clock(on))
   const hold = gate()
@@ -407,14 +407,11 @@ test('2.5.1 desktop: the row is the ghost, the pill, then the dropdown directly 
     expect([pill['width'], pill['flexShrink'], pill['borderStyle'], pill['borderColor'], pill['backgroundColor']]).toEqual([pillCols(120), 1, 'round', PILL_INK.rim, PILL_INK.fill])
   }
 
-  // Idle: ghost, pill, dropdown. Nothing stands between the pill and the dropdown, and the
-  // dropdown draws no caption: it has no `label`, and no Text or empty Box takes its place.
-  await check(['Svg:', 'Box:', 'Select:ghost-menu'])
-  const menu = (await kids())[2]
-  expect(menu?.type).toBe('Select')
-  expect(Object.keys(menu?.props ?? {}).includes('label')).toBe(false)
-  expect(await menuCaption(ui)).toBe(undefined)
-  expect(((menu?.props?.['options'] ?? []) as { label?: string }[]).map(o => o.label)).toEqual(['Menu', 'Ghost', 'Show'])
+  // Idle: the Ghost button is immediately accessible; Show is separate.
+  await check(['Svg:', 'Box:', 'Button:ghost', 'Button:show'])
+  const control = (await kids())[2]
+  expect(control?.type).toBe('Button')
+  expect(control?.props?.['label']).toBe('Ghost')
   const bare = (await kids()).filter(k => k.type === 'Text' || (k.type === 'Box' && (k.children ?? []).length === 0))
   expect(bare.length).toBe(0)
 
@@ -425,8 +422,7 @@ test('2.5.1 desktop: the row is the ghost, the pill, then the dropdown directly 
   hold.open()
   await run
   // Done and placed: the dropdown is back in its place, then Undo.
-  await check(['Svg:', 'Box:', 'Select:ghost-menu', 'Button:undo'])
-  expect(await menuCaption(ui)).toBe(undefined)
+  await check(['Svg:', 'Box:', 'Button:ghost', 'Button:undo', 'Button:show'])
   await ui.unmount()
 
   // A terminal keeps its wrapping row, the Ghost button and no drawing.

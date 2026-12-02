@@ -18,6 +18,7 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ### [3.0.0-alpha.1] — unreleased
 - Original multidisciplinary Ghost mastery library, injected into native rewrites.
+- Replaces the desktop dropdown with a direct Ghost button and separate Show control; updates native regression tests.
 - Separate portable Codex/ChatGPT skills and repo marketplace; reference provenance and authorization design.
 - Adds a local one-button Ghost Bridge with explicit API-key provider selection, opt-in fallback and review, plus mocked tests.
 - Adds static parity and metadata checks. Cross-provider login and native Codex composer button remain unimplemented.
