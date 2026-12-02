@@ -12,6 +12,15 @@ claude plugin install ghost@ghostprompts-mods
 
 Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or open a new session, after installing.
 
+## New in 2.5.3
+
+- **End-to-end build contract.** Build, create, repair and modification prompts now require the AI to inspect the existing project, implement the requested work in the available environment, connect features end to end, run relevant checks, fix failures and report only verified outcomes. A plan, scaffold, compile or first render is not considered completion.
+- **Physics and numerical correctness.** For simulations and scientific visualizations, Ghost prompts require a real model of the requested phenomenon, relevant equations and units, stable numerical methods, correct GPU state updates, parameter wiring, and checks against known behavior where practical.
+- **Rendering quality.** For 3D and visual applications, prompts now call out the full state-to-pixels path: geometry, transforms, normals, materials, lighting, depth, requested visual effects, resize behavior, GPU resource handling and visual artifact checks when relevant.
+- **Camera and interaction as core features.** Prompts now cover orbit/zoom/pan, mouse and touch input, raycasting or picking, coordinate conversion, pointer handling, connected controls and working presets whenever the requested experience needs them.
+- **Full-system acceptance checks.** For relevant projects, the prompt must verify the complete path from user input through model/state and rendering to the displayed result, test failures and boundaries, and measure performance rather than merely promise it.
+- **Scoped requirements.** These checks are added only when relevant to the task. Ghost preserves named tools, libraries, file formats and restrictions such as “single self-contained HTML file” and “no build step.”
+
 ## New in 2.5.1
 
 - **The tips run as a ticker, right to left.** The tips are one line that moves from right to left at a steady 45 px a second and comes around again with no jump and no gap (the line is drawn twice, one strip apart, and moves by exactly one strip), with a small gold dot between tips and a soft fade at both ends. One short tip that fits stands still. A done or error line that is longer than the pill runs the same way. Under reduced motion nothing moves and the first tip stands readable at the start.
