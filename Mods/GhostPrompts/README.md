@@ -271,3 +271,7 @@ Both native Claude and Codex packages now ship the same 16 skill entry points (G
 ## Ghost 3.0.0-rc.3 — product and engineering intelligence
 
 Adds six shared original tracks for editable product delivery, cinematic motion, authorized software understanding, defensive assurance, specification-to-release engineering and prompt/data evaluation. Both native packages contain 22 identical skill entry points (Ghost plus 21 specialists); Ghost Bridge consumes the same mastery reference. Existing Claude dropdown, request preview, commands, provider authentication and Codex editor are unchanged. Adds six evaluation cases and expands the GitHub review registry to 19 sources. Live benchmark and subscription qualification still required. See [research scope](research/product-research.md).
+
+## Ghost 3.0.0-rc.4 — local prompt patterns
+
+Adds five original practical prompt-pattern skills (site blueprint, motion direction, procedural studio, media brief and evaluation design) with concrete examples. Both packages now ship 27 identical skill entries (Ghost plus 26 specialists). The research registry is for monitoring only; no external prompt catalog is needed at runtime. The public product research summary lists methods and coverage rather than website links. No changes to preview, dropdown, authentication or Codex draft editor. Live quality evaluation remains unrun.

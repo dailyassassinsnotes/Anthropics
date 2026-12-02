@@ -16,7 +16,7 @@ const manifest = JSON.parse(read('Mods/GhostCodex/.codex-plugin/plugin.json'))
 assert.equal(manifest.skills, './skills/')
 const marketplace = JSON.parse(read('.agents/plugins/marketplace.json'))
 assert.equal(marketplace.plugins[0].source.path, './Mods/GhostCodex')
-for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab"]) {
+for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab","site-blueprint","motion-direction","procedural-studio","media-brief","evaluation-design"]) {
   const skill = read('Mods/GhostCodex/skills/ghost-' + id + '/SKILL.md')
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
@@ -48,10 +48,10 @@ const portablePaths=pathsUnder('Mods/GhostCodex/skills')
 const nativePaths=pathsUnder('Mods/GhostPrompts/skills')
 assert.deepEqual(nativePaths,portablePaths)
 for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+name),read('Mods/GhostCodex/skills/'+name))
-assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,22)
+assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,27)
 for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
 assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
-console.log('Both native plugin packages contain all 22 identical skill entry points and full shared completion contract.')
+console.log('Both native plugin packages contain all 27 identical skill entry points and full shared completion contract.')
 assert.ok(catalog.includes("PRODUCT EXPERIENCE AND EDITABLE DELIVERY"))
 assert.ok(catalog.includes("CINEMATIC MOTION AND MEDIA PRODUCTION"))
 assert.ok(catalog.includes("AUTHORIZED SOFTWARE UNDERSTANDING"))
@@ -61,3 +61,15 @@ assert.ok(catalog.includes("PROMPT PRODUCT AND DATA EVALUATION"))
 
 // References belong to research records, not the prompt runtime.
 for (const source of upstream.sources) assert.ok(!catalog.includes(source.repo))
+assert.ok(catalog.includes("WEBSITE BUILD BLUEPRINT"))
+assert.ok(catalog.includes("MOTION SYSTEM AND SHOT CONTINUITY"))
+assert.ok(catalog.includes("PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS"))
+assert.ok(catalog.includes("MULTIMODAL CREATIVE BRIEF AND REUSABLE VARIABLES"))
+assert.ok(catalog.includes("PROMPT EVALUATION DESIGN AND COVERAGE"))
+
+const productResearch = read('Mods/GhostPrompts/research/product-research.md')
+assert.ok(!/https?:\/\//i.test(productResearch), 'Public product research must not list external URLs')
+for (const text of [catalog, ...nativePaths.map(name=>read('Mods/GhostPrompts/skills/'+name))]) {
+  assert.ok(!/https?:\/\/(?:[\w-]+\.)?(?:uichemy\.com|youmind\.com|b12\.io|dribbble\.com|promptbase\.com|huggingface\.co)\b/i.test(text), 'Research source URL leaked into runtime skills')
+}
+for (const file of ['Mods/GhostPrompts/hooks/core.ts','Mods/GhostBridge/engine.mjs']) assert.ok(!read(file).includes('upstream.json'), 'Runtime must not read monitoring registry')
