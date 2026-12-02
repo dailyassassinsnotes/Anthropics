@@ -1,6 +1,6 @@
 {
   "name": "ghost",
-  "version": "3.0.0-rc.1",
+  "version": "3.0.0-rc.2",
   "description": "Original Ghost prompt improvement and professional delivery skills for Codex and ChatGPT.",
   "skills": "./skills/",
   "license": "MIT",
@@ -10,6 +10,9 @@
     "category": "Productivity",
     "defaultPrompt": [
       "Improve my draft with Ghost and return it for review without executing it."
-    ]
+    ],
+    "composerIcon": "./assets/ghost.svg",
+    "logo": "./assets/ghost.svg",
+    "brandColor": "#244B43"
   }
 }

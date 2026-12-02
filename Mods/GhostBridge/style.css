@@ -2,3 +2,5 @@
 code{overflow-wrap:anywhere} .actions{margin-top:12px} button{min-height:44px;max-width:100%;overflow-wrap:anywhere} .settings section{border-top:1px solid var(--line);padding:12px 0} p{overflow-wrap:anywhere} select{min-height:44px}
 
 #chatgpt-model{width:100%} #provider{min-width:160px} #secondary{min-width:160px}
+
+#editor-save{background:var(--jade);color:#fffefa} #editor-hint{font-size:.9rem;color:var(--jade)}

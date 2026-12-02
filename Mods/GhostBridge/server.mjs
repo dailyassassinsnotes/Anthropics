@@ -1,16 +1,21 @@
 import { createServer } from 'node:http'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { spawn } from 'node:child_process'
+import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { available, providers, improve, GhostError } from './engine.mjs'
-const port = Number(process.env.GHOST_PORT || '4175')
-if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Choose a valid GHOST_PORT (1024–65535).')
-const host = '127.0.0.1:' + port
-const origin = 'http://' + host
+const args=process.argv.slice(2)
+if(args.length && (args.length!==2||args[0]!=='--codex-editor'))throw Error('Usage: node server.mjs [--codex-editor DRAFT_FILE]')
+const editor=args.length?createEditorSession(args[1]):null
+const port = editor?0:Number(process.env.GHOST_PORT || '4175')
+if (!editor && (!Number.isInteger(port) || port < 1024 || port > 65535)) throw new Error('Choose a valid GHOST_PORT (1024–65535).')
+let host,origin,siwc,editorTimer
+let closing=false
 const token = randomBytes(32).toString('hex')
 const config = providers(process.env)
-const siwc = createSIWC({redirectUri:origin+'/auth/callback',store:registrationStore()})
+const store=registrationStore()
 const assets = new Map([
   ['/', ['text/html; charset=utf-8', 'index.html']],
   ['/style.css', ['text/css; charset=utf-8', 'style.css']],
@@ -18,7 +23,17 @@ const assets = new Map([
 ].map(([route, [type, name]]) => [route, { type, body: readFileSync(new URL(name, import.meta.url)) }]))
 let busy = false
 const send = (res, status, value) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(value)) }
-const isToken = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value) && timingSafeEqual(Buffer.from(value), Buffer.from(token))
+const matches = (value,expected) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value) && timingSafeEqual(Buffer.from(value), Buffer.from(expected))
+const isToken = value => matches(value,token)
+const editorAccess=req=>!editor||matches(req.headers['x-ghost-editor'],editor.secret)
+function finishEditor(){
+  if(closing)return
+  closing=true;clearTimeout(editorTimer)
+  server.close()
+  // Revoke this editor's independently authorized SIWC session where possible.
+  const stop=setTimeout(()=>process.exit(0),3000);stop.unref()
+  Promise.resolve(siwc?.signOut()).catch(()=>{}).finally(()=>process.exit(0))
+}
 const server = createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -30,8 +45,9 @@ const server = createServer(async (req, res) => {
     const asset = assets.get(req.url); res.writeHead(200, { 'Content-Type': asset.type }); return res.end(asset.body)
   }
   if (req.method === 'GET' && req.url === '/config') {
+    if(!editorAccess(req))return send(res,403,{error:'Invalid editor session.'})
     const account=siwc.info()
-    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,token})
+    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,token,editorMode:Boolean(editor)})
   }
   let url
   try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
@@ -43,8 +59,8 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
-  if (req.headers.origin !== origin || !isToken(req.headers['x-ghost-token']) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (!editorAccess(req) || closing || req.headers.origin !== origin || !isToken(req.headers['x-ghost-token']) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
   busy = true
   try {
@@ -57,6 +73,14 @@ const server = createServer(async (req, res) => {
     let payload
     try { payload = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { throw new GhostError('Invalid request.') }
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new GhostError('Invalid request.')
+    if(req.url.startsWith('/editor/')){
+      if(!editor)return send(res,404,{error:'No Codex editor session.'})
+      if(req.url==='/editor/read')return send(res,200,{draft:editor.read()})
+      try{if(req.url==='/editor/save')editor.save(payload.draft);else editor.cancel()}
+      catch(e){return send(res,409,{error:e.message})}
+      res.once('finish',finishEditor)
+      return send(res,200,{saved:req.url==='/editor/save'})
+    }
     if(req.url==='/claude/api-check') return send(res,200,await checkClaudeApi(config.anthropic))
     if(req.url==='/auth/start') return send(res,200,{url:siwc.start(payload.index??null)})
     if(req.url==='/auth/logout') return send(res,200,{account:await siwc.signOut()})
@@ -73,4 +97,18 @@ const server = createServer(async (req, res) => {
   } finally { busy = false }
 })
 server.requestTimeout = 270_000
-server.listen(port, '127.0.0.1', () => console.log('Ghost Bridge: ' + origin))
+server.listen(port, '127.0.0.1', () => {
+  host='127.0.0.1:'+server.address().port;origin='http://'+host
+  siwc=createSIWC({redirectUri:origin+'/auth/callback',store})
+  if(!editor){console.log('Ghost Bridge: '+origin);return}
+  const url=origin+'/#editor='+editor.secret
+  console.log('Ghost Codex editor: '+url)
+  console.log('Return to Codex after Save or Cancel. Ctrl+C cancels without changing the draft.')
+  editorTimer=setTimeout(()=>{editor.cancel();finishEditor()},30*60_000)
+  process.once('SIGINT',()=>{editor.cancel();finishEditor()})
+  if(process.env.GHOST_EDITOR_NO_OPEN==='1')return
+  const [command,args]=process.platform==='win32'?['rundll32.exe',['url.dll,FileProtocolHandler',url]]:process.platform==='darwin'?['open',[url]]:['xdg-open',[url]]
+  const opener=spawn(command,args,{shell:false,stdio:'ignore',detached:true})
+  opener.on('error',()=>console.error('Open the printed local URL manually.'))
+  opener.unref()
+})

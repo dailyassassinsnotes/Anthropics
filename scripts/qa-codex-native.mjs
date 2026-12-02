@@ -42,6 +42,7 @@ try{
   assert.ok(market.plugins.some(x=>x.id===pluginId),'Ghost must be listed')
   const params={marketplacePath:market.path,pluginName:'ghost'}
   const detail=await rpc('plugin/read',params)
+  assert.ok(detail.plugin.summary.interface?.composerIcon,'Native composer icon not resolved')
   const names=readdirSync(path.join(root,'Mods/GhostCodex/skills'),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort()
   assert.deepEqual(detail.plugin.skills.map(x=>x.name).sort(),names.map(name=>'ghost:'+name).sort())
   const installed=await rpc('plugin/install',params)

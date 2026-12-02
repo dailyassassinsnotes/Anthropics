@@ -9,8 +9,8 @@ all made by the repository owner, **dailyassassinsnotes**.
 
 | Mod | Plugin | Version | What it does |
 | --- | --- | --- | --- |
-| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-rc.1 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
-| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-rc.1 | Original Ghost skills for Codex and ChatGPT. |
+| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-rc.2 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
+| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-rc.2 | Original Ghost skills for Codex and ChatGPT. |
 | [GhostBridge](Mods/GhostBridge) | local studio | alpha | One-button local prompt workbench with ChatGPT plan sign-in and optional authorized API-provider fallback and review. |
 
 Full documentation, installation and usage: [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts).
@@ -45,3 +45,7 @@ Use the official API key in Ghost Bridge, or sign in natively with `node scripts
 ### Stable qualification
 
 See [Ghost 3.0 Stable gates](Mods/GhostPrompts/research/stable-release.md). The release qualification workflow runs native host tests and browser/security QA. Live account and quality verification remain explicit local steps; passing mock CI alone is not a stable release.
+
+### Ghost for Codex: pre-submit draft editor
+
+Launch `node scripts/ghost-codex.mjs PATH_TO_PROJECT`, type a draft, press Ctrl+G, click Ghost in the local editor and Save to Codex draft. Codex Desktop uses the supported Ghost plugin picker/icon or the separate Ghost Bridge with Copy prompt. No native desktop composer interception is claimed. See [Ghost Codex](Mods/GhostCodex/README.md).
