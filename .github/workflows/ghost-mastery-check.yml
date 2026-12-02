@@ -16,5 +16,5 @@ jobs:
           persist-credentials: false
       - run: node scripts/check-ghost-mastery.mjs
       - run: python3 -m py_compile scripts/watch-ghost-upstreams.py
-      - run: node --test Mods/GhostBridge/engine.test.mjs
+      - run: node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs
       - run: node --check Mods/GhostBridge/server.mjs && node --check Mods/GhostBridge/app.mjs

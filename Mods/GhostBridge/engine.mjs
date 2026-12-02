@@ -1,3 +1,4 @@
+import { completedResponse } from './siwc.mjs'
 import { readFileSync } from 'node:fs'
 
 const mastery = readFileSync(new URL('../GhostCodex/skills/ghost/references/mastery.md', import.meta.url), 'utf8')
@@ -21,21 +22,22 @@ const parse = text => {
 async function request(name, config, input, fetcher) {
   const c = config[name]
   if (!c?.key || !c?.model) throw new GhostError(name + ' is not configured.', true)
-  const isOpenAI = name === 'openai'
+  const isOpenAI = name === 'openai' || name === 'chatgpt'
   const url = isOpenAI ? 'https://api.openai.com/v1/responses' : 'https://api.anthropic.com/v1/messages'
   const headers = isOpenAI
     ? { Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }
     : { 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }
   const body = isOpenAI
-    ? { model: c.model, instructions: system, input, max_output_tokens: 8192, store: false }
+    ? { model: c.model, instructions: system, input, max_output_tokens: 8192, store: false, ...(c.stream ? {stream:true} : {}) }
     : { model: c.model, system, messages: [{ role: 'user', content: input }], max_tokens: 8192 }
   let response
   try {
-    response = await fetcher(url, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(120_000) })
+    response = await fetcher(url, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(120_000) })
   } catch {
     throw new GhostError(name + ' request failed or timed out.', true)
   }
   if (!response.ok) throw new GhostError(name + ' returned HTTP ' + response.status + '.', [408,429,500,502,503,504,529].includes(response.status))
+  if (c.stream) return parse(await completedResponse(response))
   let data
   try { data = await response.json() } catch { throw new GhostError(name + ' returned an invalid response.') }
   if (isOpenAI && data.status !== 'completed') throw new GhostError('OpenAI response did not complete.')
@@ -45,34 +47,37 @@ async function request(name, config, input, fetcher) {
     : (data.content || []).filter(item => item.type === 'text').map(item => item.text).join('')
   return parse(result)
 }
-export async function improve({ draft, primary, fallback = false, critique = false }, config, fetcher = fetch) {
+export async function improve({ draft, primary, secondary, fallback = false, critique = false }, config, fetcher = fetch) {
   if (typeof draft !== 'string' || !draft.trim()) throw new GhostError('Type a prompt first, then press Ghost.')
   if (draft.length > 60_000) throw new GhostError('Draft exceeds the local 60,000-character limit.')
-  if (!['openai', 'anthropic'].includes(primary)) throw new GhostError('Choose a supported provider.')
+  if (!['openai', 'anthropic','chatgpt'].includes(primary)) throw new GhostError('Choose a supported provider.')
   if (typeof fallback !== 'boolean' || typeof critique !== 'boolean') throw new GhostError('Invalid provider consent options.')
   if (secret.test(draft)) throw new GhostError('A likely secret was detected. Remove it from your draft before sending it to a provider.')
+  const other = secondary ?? (primary === 'chatgpt' ? null : alternate(primary))
+  if (other !== null && (!['openai','anthropic','chatgpt'].includes(other) || other === primary)) throw new GhostError('Choose a different secondary provider.')
+  if ((fallback || critique) && !other) throw new GhostError('Choose an explicit secondary provider.')
   const input = JSON.stringify({ operation: 'rewrite', draft })
   let used = primary, first, fallbackUsed = false
   const notes = []
   try { first = await request(primary, config, input, fetcher) }
   catch (e) {
-    if (!fallback || !e.retryable || !available(config)[alternate(primary)]) throw e
-    used = alternate(primary)
+    if (!fallback || !e.retryable || !available(config)[other]) throw e
+    used = other
     first = await request(used, config, input, fetcher)
     fallbackUsed = true
     notes.push('The selected provider was unavailable; the authorized alternative was used.')
   }
   let result = first, reviewed = false
   // Do not call the failed provider a second time after fallback. Bound to at most two calls.
-  if (critique && !fallbackUsed && available(config)[alternate(used)]) {
+  if (critique && !fallbackUsed && available(config)[other]) {
     if (secret.test(first.prompt)) notes.push('Cross-provider review skipped because the candidate contained a likely secret.')
     else {
       try {
-        result = await request(alternate(used), config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher)
+        result = await request(other, config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher)
         reviewed = true
       } catch { notes.push('Optional cross-provider review failed; the first valid rewrite was retained.') }
     }
   } else if (critique) notes.push('Optional cross-provider review was unavailable.')
   if (secret.test(result.prompt)) throw new GhostError('A likely secret appeared in the result. Original draft unchanged.')
-  return { ...result, provider: used, reviewed, reviewProvider: reviewed ? alternate(used) : null, fallbackUsed, status: notes.join(' ') }
+  return { ...result, provider: used, reviewed, reviewProvider: reviewed ? other : null, fallbackUsed, status: notes.join(' ') }
 }

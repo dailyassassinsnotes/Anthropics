@@ -16,6 +16,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-beta.1] — unreleased
+- Adds local official Sign in with ChatGPT, verified identity, model catalog, streamed plan inference and explicit account selection.
+- Adds a project-local skill installer for Codex and Claude Code; no credential copying or overwriting.
+- Native host and real account runtime tests remain required.
+
 ### [3.0.0-alpha.1] — unreleased
 - Original multidisciplinary Ghost mastery library, injected into native rewrites.
 - Replaces the desktop dropdown with a direct Ghost button and separate Show control; updates native regression tests.

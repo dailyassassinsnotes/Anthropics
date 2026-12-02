@@ -9,9 +9,9 @@ all made by the repository owner, **dailyassassinsnotes**.
 
 | Mod | Plugin | Version | What it does |
 | --- | --- | --- | --- |
-| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-alpha.1 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
-| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-alpha.1 | Original Ghost skills for Codex and ChatGPT. |
-| [GhostBridge](Mods/GhostBridge) | local studio | alpha | One-button local prompt workbench with optional authorized API-provider fallback and review. |
+| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-beta.1 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
+| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-beta.1 | Original Ghost skills for Codex and ChatGPT. |
+| [GhostBridge](Mods/GhostBridge) | local studio | alpha | One-button local prompt workbench with ChatGPT plan sign-in and optional authorized API-provider fallback and review. |
 
 Full documentation, installation and usage: [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts).
 
@@ -33,3 +33,7 @@ Requires Claude Code 2.1.318 or later.
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+### Shared project skills and local sign-in
+
+Run `node scripts/install-ghost-project.mjs PATH_TO_PROJECT` to explicitly install Ghost skills for Codex and Claude Code in that project without overwriting existing skills. Sign in using the native hosts, or use [Ghost Bridge](Mods/GhostBridge/README.md) for a local ChatGPT plan or API-key prompt rewrite. Existing installations are not silently modified.

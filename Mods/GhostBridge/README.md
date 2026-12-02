@@ -1,11 +1,13 @@
-# Ghost Bridge — local prompt studio (alpha)
+# Ghost Bridge — local prompt studio (3.0 beta candidate)
 
-A one-button interface that works independently of the Claude and Codex composer. It uses official OpenAI Responses and Anthropic Messages APIs with **separate user-supplied API keys**, which may incur API charges; it does not consume or intercept a Claude or ChatGPT subscription token. Native Ghost integrations continue to use the host's own login. Cross-provider fallback and critique are disabled by default and require per-request opt-in; at most two model calls. No prompt is automatically submitted to another chat or executed. The buttons open native Codex and Claude Code separately; they do not connect accounts. The first rewrite is preserved if the optional review fails.
+One-button prompt improvement using ChatGPT plan (official local open-source Sign in with ChatGPT), OpenAI Responses API key, or Anthropic Messages API key. Separate account authorization; no private provider endpoints, token relay, or Claude subscription-token access. Optional explicitly selected fallback and cross-provider review are limited to two model requests. Nothing is submitted to another chat or executed automatically.
 
-## Run locally
+## Run
 
-Requires Node.js 22 or later. Configure environment variables securely on your own computer: `OPENAI_API_KEY` with `GHOST_OPENAI_MODEL`, and/or `ANTHROPIC_API_KEY` with `GHOST_ANTHROPIC_MODEL` (use a supported model ID from your provider). Do not place secrets in this repository or paste them into the studio.
+Node.js 22 or newer. From the repository root run `node Mods/GhostBridge/server.mjs`, then open `http://127.0.0.1:4175`. Select Continue with ChatGPT to approve plan usage in OpenAI's browser flow. Choose a model from the account catalog. Or securely configure `OPENAI_API_KEY` + `GHOST_OPENAI_MODEL` and/or `ANTHROPIC_API_KEY` + `GHOST_ANTHROPIC_MODEL` in your own environment before starting the service. API usage is billed separately. ChatGPT plan availability and model entitlements depend on your account.
 
-From the repository root, run `node Mods/GhostBridge/server.mjs`, then open `http://127.0.0.1:4175`. The server binds to loopback, rejects nonlocal Host headers and cross-origin POSTs, requires a per-process token, serves a restrictive CSP, limits request size and allows one in-flight request. API keys stay on the server; likely secrets are rejected on a best-effort basis, not a privacy guarantee. Do not expose this development server to a network. Stop with Ctrl+C. The studio does not persist drafts or credentials; provider retention terms still apply.
+Use the native Claude Code and Codex sign-in flows for their respective project sessions; install shared skills with `node scripts/install-ghost-project.mjs PATH_TO_PROJECT`. Ghost Bridge does not replace the native Codex agent runtime or its composer. It does not proxy arbitrary API traffic or forward credentials between hosts.
 
-Run `node --test Mods/GhostBridge/engine.test.mjs`. The tests use fake responses, not paid API calls. Real provider accounts, actual sign-in, and native app integration must be tested separately.
+OAuth uses a loopback callback, fresh PKCE/state/nonce, issuer and signed identity verification, explicit plan scopes, an account catalog, serialized renewal and best-effort revocation. Only host ID and registration metadata are saved under `~/.ghost-bridge/registration.json`; access, refresh and ID tokens remain in process memory. On restart select the saved account and sign in again. To revoke access after a crash, use ChatGPT settings. Never expose this local server over the network. Sign out before stopping. A native Claude subscription is not an external API credential.
+
+Tests: `node --test Mods/GhostBridge/*.test.mjs`. Tests use fake HTTP responses and locally signed identities; real account login and runtime host integration require a separate live smoke test.
