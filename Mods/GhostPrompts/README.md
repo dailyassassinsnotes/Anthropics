@@ -255,3 +255,7 @@ the contents of this repository; Claude Code itself is not included and is subje
 ## Ghost 3.0.0-beta.3 — adaptive professional mastery
 
 Adds seven original skill tracks: product design systems, divergent exploration, actionable focus, lean engineering, knowledge work, evaluation, and trust boundaries. The shared library is consumed by native Ghost, Ghost Bridge and the portable Codex skills. Existing provider routes and direct button are unchanged. Expands metadata monitoring to 14 pinned sources, with four defensive-only references. No third-party prompt or plugin is installed. See [research](research/README.md) and [evaluation protocol](research/evaluation.md). Live comparative quality scores are not yet measured.
+
+## 3.0.0-rc.1 — shared capability package
+
+Both native Claude and Codex packages now ship the same 16 skill entry points (Ghost and 15 specialists) and identical mastery reference. The detailed end-to-end, physics, rendering and interaction contract is part of the common library consumed by all three paths. The native Claude mod keeps its button; the Codex package uses the supported plugin picker and skill workflow. This is a release candidate, not verified Stable. See [qualification gates](research/stable-release.md).

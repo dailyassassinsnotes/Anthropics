@@ -39,3 +39,16 @@ const evaluation = JSON.parse(read('Mods/GhostPrompts/research/evaluation-cases.
 assert.equal(evaluation.status, 'not-run-live')
 assert.equal(new Set(evaluation.cases.map(x=>x.id)).size, evaluation.cases.length)
 for (const c of evaluation.cases) { assert.ok(c.draft && c.required.length && c.forbidden.length) }
+
+const pathsUnder = dir => {
+  const walk = (relative='') => fs.readdirSync(new URL(dir+'/'+relative,root),{withFileTypes:true}).flatMap(d=>d.isDirectory()?walk(relative+d.name+'/'):d.isFile()?[relative+d.name]:[])
+  return walk().sort()
+}
+const portablePaths=pathsUnder('Mods/GhostCodex/skills')
+const nativePaths=pathsUnder('Mods/GhostPrompts/skills')
+assert.deepEqual(nativePaths,portablePaths)
+for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+name),read('Mods/GhostCodex/skills/'+name))
+assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,16)
+for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
+assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
+console.log('Both native plugin packages contain all 16 identical skill entry points and full shared completion contract.')

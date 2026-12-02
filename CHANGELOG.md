@@ -16,6 +16,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-rc.1] — qualification candidate
+- Packages identical 16 skill entry points in both native plugins and moves the full delivery contract to the shared library.
+- Adds native runtime/install and Chromium/security qualification, local opt-in live tests, credential-output validation and clearer provider controls.
+- Stable release remains gated on live authentication, desktop QA, quality benchmarks and review.
+
 ### [3.0.0-beta.3] — unreleased
 - Adds seven original adaptive mastery tracks across native, Bridge and portable skills; expands project installer checks.
 - Adds 14-source review registry and defensive-only boundaries; introduces versioned evaluation fixtures (live model evaluation not run).

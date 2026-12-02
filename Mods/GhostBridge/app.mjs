@@ -16,7 +16,7 @@ async function loadConfig() {
   provider.value=choices.includes(old)?old:(choices[0]??'')
   for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
   if(secondary.value===provider.value|| (secondary.value&&!config.providers[secondary.value]))secondary.value=''
-  model.replaceChildren(...a.models.map(x=>new Option(x.label,x.id)))
+  model.replaceChildren(...(a.models.length?a.models.map(x=>new Option(x.label,x.id)):[new Option('Connect ChatGPT to choose a model','')]))
   if(a.models.some(x=>x.id===previousModel))model.value=previousModel
   model.disabled=!config.providers.chatgpt
   accounts.replaceChildren(new Option('Add account',''),...a.accounts.map(x=>new Option(x.label,String(x.id))))
