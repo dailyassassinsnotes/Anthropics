@@ -1,18 +1,19 @@
-# Product and engineering reference review — 2026-12-02
+# Ghost product research — methods and coverage
 
-This review informed independently authored Ghost methods. Source names and URLs are kept here and in upstream.json, not in runtime prompts. No source code, commercial prompts, images, dataset rows, or third-party plugin packages were copied into Ghost. License metadata is not a reuse authorization.
+This document records the scope and limitations of the research, not a source directory. The runtime uses only independently authored local skills. No external website names, URLs, commercial prompts, images, dataset rows or third-party code are required or bundled here. Prior revision history is not rewritten.
 
-## Repository inspection
+## Findings converted into local skills
 
-The five newly requested repository README files, repository metadata and file-tree inventories were examined at the pinned commits. Representative sections were read from the software-analysis optimization skill, security policy, coding guidelines and specification, frontend and release skills. The large binary-analysis framework was reviewed through its README and file inventory, not its complete implementation. The security-focused sources are restricted to defensive, authorized analysis implications; no offensive automation was imported. See upstream.json for exact pins and license metadata.
+- Website build blueprint: concrete stack constraints, ordered page sections, deliverable structure, design tokens, asset ownership, quantified motion specifications, editable content and acceptance checks.
+- Motion direction: explicit triggers, timing, camera, transition and continuity specifications, reduced motion and representative frame checks.
+- Procedural studio: logical canvas resolution, layered parallax, generated resources, time-based animation, mechanical relationships, actual user controls and runtime verification.
+- Media brief: model and modality distinction, reference identity invariants, replaceable variables, shot direction and reusable original examples.
+- Evaluation design: coverage by task and modality, permitted inputs, schema and split checks, measurable rubrics and baseline comparisons.
 
-## Public product reference review
+These methods and original examples are included in both native packages and the shared local mastery reference consumed by Ghost Bridge. They do not require a research registry lookup or external catalog access during rewriting.
 
-- https://uichemy.com/ : public product page describes conversion of designs/HTML into editable WordPress pages, builder integration and responsive handoff. The exact prompt-library URL was unavailable directly; indexed material at https://uichemy.com/ai-to-wordpress/ai-website-prompts/ and its landing-page filter described prompt-to-website delivery. Adaptation: editable product acceptance and CMS ownership.
-- https://youmind.com/prompts : public catalog organizes prompts by media, model and category. The exact https://youmind.com/video-prompts/gta-vi-pixel-chase-animation-14090 was unavailable; indexed 2D animation category confirms a single-HTML pixel-art chase example. Adaptation: original timed motion, shot continuity and playback checks; no recreation of that example's text or IP.
-- https://www.b12.io/ai-website-prompt-gallery/7/ : exact page unavailable; gallery root and https://support.b12.io/en/browse-the-ai-website-prompt-gallery describe editable starting points and prompt-driven iteration. Adaptation: product-specific journeys, state handling and revision checks.
-- https://dribbble.com/search/prompt-website : public design search provides visual categories and filtering. Adaptation: product-specific composition and visual critique, without copying individual artworks.
-- https://promptbase.com/ : direct open failed, but indexed homepage and https://promptbase.com/marketplace show modality/model/category organization. Adaptation: tool-specific reusable original prompt templates and inputs, never copying paid content.
-- https://huggingface.co/datasets and https://huggingface.co/docs/hub/main/datasets-cards : public dataset catalog and metadata documentation. Adaptation: dataset provenance, license, splits, quality, privacy and evaluation separation. No data was downloaded or used for training.
+## Coverage and limits
 
-This is a public-documentation and representative-source review, not a full code audit, paid-product trial, browser interaction audit, or exhaustive analysis of every prompt/design/dataset. Do not claim benchmark improvements without live comparisons.
+Reviewed accessible public catalog pages for website templates, image/video/web prompts, design browsing, commercial prompt categories and dataset discovery. Consulted an indexed structured website-prompt study (its authors report reading 44 examples; Ghost did not independently read all 44), indexed coded-animation and mechanical-demo excerpts, and public documentation about website editing and editable CMS handoff. Some exact requested pages and individual prompt entries were inaccessible. Commercial prompt bodies, gated items, entire catalog inventories and dataset contents were not collected; visual previews and paid products were not exhaustively tested. The resulting methods are a representative synthesis, not a claim of full-catalog coverage or measured quality gains.
+
+Repository research remains a separate metadata-monitoring process. Required license and attribution obligations must be retained for any future third-party reuse. No such code, artwork or prompt text was copied into this update. Live benchmark results remain unmeasured.

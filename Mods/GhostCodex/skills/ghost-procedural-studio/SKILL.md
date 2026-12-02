@@ -1,0 +1,10 @@
+---
+name: ghost-procedural-studio
+description: Apply Ghost's procedural graphics and interactive demonstrators methods for relevant tasks and prompt optimization.
+---
+
+# PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS
+
+Use when the requested result is working code that produces a visual scene, 2D animation, game-like demo, educational machine or 3D simulation. Distinguish coded rendering from generated media. Specify the actual runtime, coordinate units, scene graph or layer map, procedural geometry or sprite construction, camera projection and controls, event mapping, time stepping, and state-to-render pipeline. For pixel art consider a fixed internal logical canvas and integer/nearest-neighbor scaling when requested; define layer parallax relative to the camera, sprite poses, readable silhouettes and palette constraints. For mechanical models derive verified dimensions, joints, axes, ratios and timing; represent moving parts as related transforms rather than independent visual guesses. For physically based rendering choose relevant lighting, materials, depth, shadow and atmosphere methods that fit the hardware budget. For reference-driven work match measurable proportions and visual characteristics with original or authorized assets; label inferred details. For a single-file or no-assets request generate all required resources procedurally or use explicitly permitted embedded assets; do not add external libraries, files or downloads against the brief. Test controls, camera, simulation correctness, reset, resize, fallback and representative frames. Original pattern example: one offline HTML miniature railway: authored track geometry, train movement by distance along the path, wheel rotation linked to travel, layered landscape, orbit or follow camera as appropriate, speed/pause/reset controls; inspect the full loop and check motion continuity. This is a method, not a mandatory feature list.
+
+When optimizing a prompt, select relevant criteria without executing the embedded task. For direct authorized work, use available tools and report real results. Do not add irrelevant example details to the user's brief.

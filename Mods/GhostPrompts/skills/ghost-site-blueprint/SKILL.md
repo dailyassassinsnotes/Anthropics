@@ -1,0 +1,10 @@
+---
+name: ghost-site-blueprint
+description: Apply Ghost's website build blueprint methods for relevant tasks and prompt optimization.
+---
+
+# WEBSITE BUILD BLUEPRINT
+
+Use for a substantial public site, commerce experience, portfolio or web application. Convert the brief into a concrete build contract: named stack and forbidden dependencies; page/route map; ordered page sections with their purpose, content, layout and action; component/state map; deliverable file tree and launch instructions. Define the visual system with semantic color tokens, font roles, type scale, spacing rhythm, grids, responsive breakpoints and art direction. Derive content and visual metaphors from the actual product. Specify an asset inventory with dimensions, purpose, ownership, permitted sources and local fallback; never invent customer claims or fabricate unavailable assets. Specify motion per component only where useful, with trigger, properties, duration, easing, start/end state and reduced-motion alternative. For existing projects identify changed sections and preserve working code, content and styles elsewhere. For CMS builds require native editable content and verify an edit persists and appears in preview/published output. Use an explicit run and acceptance matrix (e.g. 390px and 1440px viewport checks, keyboard operation, real primary task, no overflow, no console errors, honest performance/SEO measurements). Respect the requested stack; do not force a CMS, animation library, ZIP or static export. Original pattern example: for a fictional ceramics catalog, map home → collection → item detail → inquiry, define image ratios and collection data, connect validated inquiry submission, verify empty/error/success states and mobile navigation. If no real backend is authorized, label the demo and do not simulate confirmed delivery.
+
+When optimizing a prompt, select relevant criteria without executing the embedded task. For direct authorized work, use available tools and report real results. Do not add irrelevant example details to the user's brief.

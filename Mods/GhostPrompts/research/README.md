@@ -11,3 +11,7 @@ Read-only local check: `python3 scripts/watch-ghost-upstreams.py`.
 ## RC.3 research extension
 
 Registry now tracks 19 GitHub repositories (seven defensive-only). See [product research](product-research.md) for review scope, public product references and limitations. Website references are reviewed manually; the scheduled metadata watcher checks GitHub revisions only. No external content is automatically imported.
+
+## RC.4 runtime independence
+
+`upstream.json` is a development-only monitoring registry, not a source of prompt text. The watcher and registry consistency checks use it; the Claude, Codex and Bridge rewrite paths use packaged local skills. The product research summary omits external website URLs by maintainer preference. A standalone Bridge test verifies the local library works with a mocked model provider even when the entire research directory is absent. Real inference still requires authorized model access.

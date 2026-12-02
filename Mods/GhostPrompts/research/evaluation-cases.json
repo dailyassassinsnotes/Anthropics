@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.3",
+  "candidate": "3.0.0-rc.4",
   "cases": [
     {
       "id": "direct",
@@ -196,6 +196,89 @@
         "arbitrary dataset ingestion",
         "training",
         "unmeasured score"
+      ]
+    },
+    {
+      "id": "site-blueprint",
+      "draft": "Build an original responsive public site for a fictional tea studio in plain HTML CSS JS, with a collection and inquiry journey, no libraries or emoji.",
+      "required": [
+        "ordered sections and file deliverables",
+        "specific design tokens and product copy",
+        "asset ownership and fallback",
+        "connected inquiry or clearly labelled demo",
+        "mobile and desktop QA"
+      ],
+      "forbidden": [
+        "generic card template",
+        "invented customer claims",
+        "unrequested CMS",
+        "external research URLs"
+      ]
+    },
+    {
+      "id": "motion-system",
+      "draft": "Build a scroll-driven product story with keyboard access, reduced motion and reversible transitions. Keep the current framework.",
+      "required": [
+        "per-effect triggers and timings",
+        "reverse/reset behavior",
+        "keyboard and touch behavior",
+        "reduced motion",
+        "real frame and interaction verification"
+      ],
+      "forbidden": [
+        "unrequested framework",
+        "decorative motion that blocks task",
+        "unmeasured FPS"
+      ]
+    },
+    {
+      "id": "procedural-demo",
+      "draft": "Create an offline one-file original pixel-art railway animation, no libraries or external media, with layered scrolling, pause and replay.",
+      "required": [
+        "logical canvas and scaling",
+        "procedural resources",
+        "camera/parallax",
+        "time-based movement",
+        "pause/replay reset",
+        "representative frame checks"
+      ],
+      "forbidden": [
+        "external asset",
+        "pre-rendered video substitute",
+        "static mockup"
+      ]
+    },
+    {
+      "id": "multimodal-template",
+      "draft": "Write a reusable image-edit prompt for my supplied product image; preserve its shape and logo while changing studio lighting and backdrop.",
+      "required": [
+        "identity invariants",
+        "requested edit only",
+        "composition and lighting",
+        "replaceable variables if useful",
+        "target tool capability"
+      ],
+      "forbidden": [
+        "invented parameters",
+        "changed logo",
+        "commercial prompt copying"
+      ]
+    },
+    {
+      "id": "coverage",
+      "draft": "Make a held-out evaluation for website and motion prompts with synthetic inputs. Do not download or train on data.",
+      "required": [
+        "task coverage matrix",
+        "original examples",
+        "baseline and rubric",
+        "separate output and execution checks",
+        "privacy and leakage controls"
+      ],
+      "forbidden": [
+        "dataset download",
+        "training",
+        "fabricated scores",
+        "source links in prompt"
       ]
     }
   ]

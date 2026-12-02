@@ -1,4 +1,4 @@
-# Ghost for Codex — 3.0.0-rc.3
+# Ghost for Codex — 3.0.0-rc.4
 
 The native plugin exposes a Ghost composer icon and a prompt-improvement starter. Install from the Ghost Mods marketplace and select Ghost in the supported plugin picker. It uses the host model and login, but it cannot intercept an unsent desktop draft or add a native pre-submit toolbar button: no supported desktop extension point for this behavior was verified.
 
@@ -10,8 +10,10 @@ The editor uses the same Ghost Bridge mastery library and provider routes: separ
 
 ## Desktop fallback
 
-Run `node Mods/GhostBridge/server.mjs` and open `http://127.0.0.1:4175`. Use the Ghost button and Copy prompt, then paste into Codex Desktop. This is a companion UI, not a button inside the native desktop composer. No slash command is needed. The shared 22 skills are still installed natively through the plugin marketplace.
+Run `node Mods/GhostBridge/server.mjs` and open `http://127.0.0.1:4175`. Use the Ghost button and Copy prompt, then paste into Codex Desktop. This is a companion UI, not a button inside the native desktop composer. No slash command is needed. The shared 27 skills are still installed natively through the plugin marketplace.
 
 Official references: https://developers.openai.com/plugins/build/plugins and https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/tui/src/external_editor.rs .
 
 RC.3 adds six product/creative/engineering/data tracks to the same shared library. Existing project-local skills are not overwritten by the installer; review upgrades separately.
+
+RC.4 adds five local practical prompt-pattern skills and concrete original examples. No remote catalog or monitoring registry is required for rewriting.
