@@ -18,6 +18,9 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ### [Unreleased]
 - Desktop Ghost control is a dropdown again (owner preference): rows Choice (resting), Ghost, Show; the Ghost and Show buttons are removed on the desktop; a terminal keeps buttons.
+- A model reply with no text (the API safety filter stopping the reply) now says so and suggests rewording, instead of "the model sent an empty reply"; Ghost does not retry around the filter.
+- Commands register one by one: the 3.0 skill named "ghost" owns /ghost, and that refusal no longer skips the other commands and the project tips.
+- The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
 ### [3.0.0-rc.2] — qualification candidate

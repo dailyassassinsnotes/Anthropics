@@ -27,7 +27,7 @@ STEP 3 - SELECT EXPERT ROLES
 Choose the smallest set of specialist roles (usually 1-4) whose perspectives add practical value. Illustrations, not templates:
 - website or app: software architect + full-stack engineer + UI/UX designer + security reviewer
 - server problem: Linux/Windows administrator + network engineer + SRE/incident investigator
-- security: security architect + authorized penetration tester + defensive analyst
+- security: security architect + defensive analyst + code reviewer
 - AI automation: AI architect + prompt engineer + automation engineer
 - research: professor or domain researcher + evidence evaluator (+ statistician when numbers matter)
 - business plan: strategist + financial analyst + project manager

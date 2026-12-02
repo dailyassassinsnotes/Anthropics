@@ -177,7 +177,15 @@ async function completeWith($: EngineInterface, prompt: string, signal?: AbortSi
     return { ok: false, error: `the model request failed (${r.status ?? 'no status'}, ${String(r.error)})` }
   }
   if (r.reason === 'aborted') return { ok: false, error: 'the model request was stopped or timed out' }
-  return { ok: false, error: 'the model sent an empty reply' }
+  // An answer with no text at all. Seen with Sonnet and Opus on harmless
+  // drafts: the API's real-time safety filter stopped the reply (stop reason
+  // "refusal"), which $.model.complete reports as an empty reply. Say so, so
+  // the person knows rewording is what helps; Ghost does not retry around it.
+  return {
+    ok: false,
+    error:
+      "the model returned no text, which usually means Claude's safety filter flagged this draft by mistake. Reword the draft (for example, describe the goal without words like live system, release or security) and try again",
+  }
 }
 
 async function askWith($: EngineInterface, q: GhostQuestion): Promise<string | undefined> {
@@ -549,30 +557,26 @@ function noteTopic(e: { text: string; isMeta?: true; command?: unknown; origin?:
     .slice(0, 200)
 }
 
+// Ghost's slash commands, each registered on its own: one name the engine
+// refuses (3.0 ships a skill called "ghost", which owns /ghost) must not stop
+// the others, nor the rest of session.start (the project tips). A refused
+// /ghost still works: prompt.submit answers it.
+const COMMANDS: { name: string; description: string; argumentHint?: string }[] = [
+  { name: 'ghost', description: 'Ghost: turn a rough prompt into a precise one (you send it yourself)', argumentHint: '<your rough prompt>' },
+  { name: 'prompt-master', description: 'Ghost Prompt Master (same as /ghost)', argumentHint: '<your rough prompt>' },
+  { name: 'ghost-undo', description: 'Ghost: put your original draft back in the prompt box' },
+  { name: 'ghost-crew', description: 'Ghost Crew: show the running and finished steps of this session' },
+  { name: 'ghost-tips', description: 'Ghost: turn the project tips in the pill on or off', argumentHint: 'on|off' },
+]
+
 async function registerCommands($: EngineInterface): Promise<void> {
-  await $.command.register({
-    name: 'ghost',
-    description: 'Ghost: turn a rough prompt into a precise one (you send it yourself)',
-    argumentHint: '<your rough prompt>',
-  })
-  await $.command.register({
-    name: 'prompt-master',
-    description: 'Ghost Prompt Master (same as /ghost)',
-    argumentHint: '<your rough prompt>',
-  })
-  await $.command.register({
-    name: 'ghost-undo',
-    description: 'Ghost: put your original draft back in the prompt box',
-  })
-  await $.command.register({
-    name: 'ghost-crew',
-    description: 'Ghost Crew: show the running and finished steps of this session',
-  })
-  await $.command.register({
-    name: 'ghost-tips',
-    description: 'Ghost: turn the project tips in the pill on or off',
-    argumentHint: 'on|off',
-  })
+  for (const command of COMMANDS) {
+    try {
+      await $.command.register(command)
+    } catch {
+      // refused (a name another part owns): the prompt path still answers it
+    }
+  }
 }
 
 // A sent prompt ends Ghost's band message, and a figure nothing stands behind
