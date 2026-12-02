@@ -16,6 +16,9 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [Unreleased]
+- Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
+
 ### [3.0.0-rc.2] — qualification candidate
 - Adds original native Codex composer icon metadata and a supported external-editor handoff with Ghost, Save and Cancel; never auto-submits.
 - Adds per-editor loopback session authorization and file preservation tests. Desktop pre-submit toolbar remains unsupported; use the companion or plugin picker.

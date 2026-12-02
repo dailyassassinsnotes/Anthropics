@@ -12,6 +12,10 @@ claude plugin install ghost@ghostprompts-mods
 
 Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or open a new session, after installing.
 
+## Request preview
+
+Each time Ghost sends a request to the model (once per run, twice when it asked questions), the Ghost pane opens without taking the focus and shows that request exactly as sent, likely secrets already hidden, with Ghost's system prompt under it. It is a preview only: Ghost asks for no approval and does not wait. A headless run (`claude -p`) has no pane and shows no preview.
+
 ## Ghost 3.0 beta candidate — original cross-host mastery
 
 Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. The native Claude desktop and terminal now use a direct Ghost button, with Show separate; native Codex composer editing remains unimplemented. Ghost Bridge now supports official local Sign in with ChatGPT; Claude subscription credentials stay in native Claude Code. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).

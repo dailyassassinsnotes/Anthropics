@@ -15,6 +15,10 @@ export type GhostView = {
   undone?: boolean
   /** The last short status line. */
   message?: string
+  /** The request Ghost last sent to the model, as sent (likely secrets hidden): the pane's preview. */
+  request?: string
+  /** Which model request of the run that is: 1, or 2 after clarifying questions. */
+  requestNo?: number
 }
 
 export type GhostCrewRole =

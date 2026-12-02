@@ -404,7 +404,7 @@ test('/ghost <text> and the pane field are stopped by the same Stop; the command
   expect(out.text).toBe(STOPPED)
   expect(fills).toEqual([])
   expect(toasts).toEqual([STOPPED])
-  expect(opened).toEqual([]) // no pane was opened for a result that does not exist
+  expect(opened).toEqual(['ghost']) // request preview only; // no pane was opened for a result that does not exist
   expect([await hasGhost(ui), await has('stop')]).toEqual([1, 0])
 
   const pane = await $.ui.mount(ghostPane('desktop'))

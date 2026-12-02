@@ -312,7 +312,7 @@ test('3.0 desktop: a single Ghost press improves the draft, Show opens the pane,
   expect(await ghostLabel(ui)).toBe('Ghost')
   expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:undo', 'Button:show'])
   await ui.press({ key: 'show' })
-  expect(opened).toEqual(['ghost', 'ghost'])
+  expect(opened).toEqual(['ghost', 'ghost', 'ghost']) // two Show presses + one request preview
   expect(calls).toBe(1)
   await ui.unmount()
 })

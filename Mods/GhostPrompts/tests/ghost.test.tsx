@@ -201,7 +201,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount(band(surface))
     await go(ui)
     expect(fills).toEqual([])
-    expect(opened).toEqual(['ghost'])
+    expect(opened).toEqual(['ghost', 'ghost']) // request preview + result in the pane
     await ui.unmount()
   })
 
