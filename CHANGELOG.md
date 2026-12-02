@@ -6,7 +6,6 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 ## Repository
 
 ### [Unreleased]
-- Desktop Ghost control is a dropdown again (owner preference): rows Choice (resting), Ghost, Show; the Ghost and Show buttons are removed on the desktop; a terminal keeps buttons.
 #### Added
 - MIT license (`LICENSE`), the `license` field in `plugin.json`, and a license section in the README.
 - New front-page `README.md` at the repository root.
@@ -18,6 +17,7 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 ## GhostPrompts (`ghost`)
 
 ### [Unreleased]
+- Desktop Ghost control is a dropdown again (owner preference): rows Choice (resting), Ghost, Show; the Ghost and Show buttons are removed on the desktop; a terminal keeps buttons.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
 ### [3.0.0-rc.2] — qualification candidate
