@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-beta.2] — unreleased
+- Adds official Claude API model-access verification in Ghost Bridge.
+- Adds native Claude Code interactive login/status/logout/project launcher without accessing subscription credentials, plus mock tests and documentation.
+
 ### [3.0.0-beta.1] — unreleased
 - Adds local official Sign in with ChatGPT, verified identity, model catalog, streamed plan inference and explicit account selection.
 - Adds a project-local skill installer for Codex and Claude Code; no credential copying or overwriting.

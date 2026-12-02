@@ -10,6 +10,7 @@ async function loadConfig() {
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
   config=await res.json()
   const a=config.account
+  $('claude-check').disabled=running||!config.providers.anthropic
   for(const option of provider.options) option.disabled=!config.providers[option.value]
   const choices=Object.keys(config.providers).filter(x=>config.providers[x])
   provider.value=choices.includes(old)?old:(choices[0]??'')
@@ -76,4 +77,19 @@ $('apply').addEventListener('click', () => { undo = draft.value; draft.value = c
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(draft.value); status.textContent = 'Prompt copied.' }
   catch { draft.focus(); draft.select(); status.textContent = 'Select and copy the prompt manually.' }
+})
+
+$('claude-check').addEventListener('click',async()=>{
+  const button=$('claude-check'), line=$('claude-check-status')
+  if(running||!config?.providers?.anthropic)return
+  button.disabled=true;line.textContent='Checking official model endpoint…'
+  try{
+    const result=await post('/claude/api-check',{})
+    line.textContent=result.status==='verified'?'API model access verified: '+result.model+'. Generation not tested.':'Claude API: '+result.status
+  }catch(e){line.textContent=e.message}
+  finally{button.disabled=running||!config?.providers?.anthropic}
+})
+$('copy-claude-login').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('node scripts/ghost-claude.mjs login');$('claude-check-status').textContent='Native login command copied.'}
+  catch{$('claude-check-status').textContent='Copy the displayed command manually.'}
 })

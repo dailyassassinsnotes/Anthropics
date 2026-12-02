@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { checkClaudeApi } from './claude-api.mjs'
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { available, providers, improve, GhostError } from './engine.mjs'
 const port = Number(process.env.GHOST_PORT || '4175')
@@ -42,7 +43,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (req.headers.origin !== origin || !isToken(req.headers['x-ghost-token']) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
   busy = true
@@ -56,6 +57,7 @@ const server = createServer(async (req, res) => {
     let payload
     try { payload = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { throw new GhostError('Invalid request.') }
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new GhostError('Invalid request.')
+    if(req.url==='/claude/api-check') return send(res,200,await checkClaudeApi(config.anthropic))
     if(req.url==='/auth/start') return send(res,200,{url:siwc.start(payload.index??null)})
     if(req.url==='/auth/logout') return send(res,200,{account:await siwc.signOut()})
     const requestConfig={...config}
