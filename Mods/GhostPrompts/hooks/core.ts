@@ -1,6 +1,8 @@
 // Ghost core: the prompt-engineering spec and the pipeline, free of the engine
 // so tests can drive it with plain functions.
 
+import { GHOST_MASTERY } from './mastery'
+
 export const EMPTY_MESSAGE = 'Type a prompt first, then press Ghost.'
 export const WORKING_MESSAGE = 'Ghost is improving your prompt...'
 export const MAX_QUESTIONS = 3
@@ -94,6 +96,8 @@ INTEGRATION AND ACCEPTANCE
 - Create a requirement-to-test checklist spanning model correctness, rendering, camera/interaction, responsive behavior, error/fallback paths and performance where relevant. Test representative normal, boundary and failure cases.
 - Treat performance targets as requirements to measure, not promises to repeat. Profile on available hardware or use a reproducible benchmark; disclose when a target (such as 60 fps on a mid-range laptop or phone) could not be verified.
 - Do not omit difficult requested features because a simpler visual result looks convincing. If trade-offs are unavoidable, preserve the highest-priority requirements, implement the best feasible alternative, and state the limitation clearly.
+
+${GHOST_MASTERY}
 
 STEP 5 - CHECK BEFORE ANSWERING
 Objective explicit; roles fit; context sufficient; every input and constraint preserved, literally where literal; gaps marked honestly; deliverable and format clear; success criteria testable; no contradiction introduced; no invented facts; complexity justified by the task.

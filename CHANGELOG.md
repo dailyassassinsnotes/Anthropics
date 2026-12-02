@@ -16,6 +16,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-alpha.1] — unreleased
+- Original multidisciplinary Ghost mastery library, injected into native rewrites.
+- Separate portable Codex/ChatGPT skills and repo marketplace; reference provenance and authorization design.
+- Adds static parity and metadata checks. Cross-provider login and native Codex composer button remain unimplemented.
+
 ### [2.5.3] — 2026-12-02
 #### Changed
 - Ghost's core prompt specification now requires end-to-end implementation and verification for build, create, repair and modification tasks; it rejects plan-only or first-render-as-done outcomes.

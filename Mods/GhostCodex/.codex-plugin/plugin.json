@@ -1,0 +1,15 @@
+{
+  "name": "ghost",
+  "version": "3.0.0-alpha.1",
+  "description": "Original Ghost prompt improvement and professional delivery skills for Codex and ChatGPT.",
+  "skills": "./skills/",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Ghost",
+    "shortDescription": "Improve prompts and verify complete work",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Improve my draft with Ghost and return it for review without executing it."
+    ]
+  }
+}

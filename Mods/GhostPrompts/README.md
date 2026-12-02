@@ -12,6 +12,12 @@ claude plugin install ghost@ghostprompts-mods
 
 Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or open a new session, after installing.
 
+## Ghost 3.0 alpha — original cross-host mastery
+
+Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. Native Claude UI behavior is unchanged; cross-provider login and native Codex composer editing are not implemented in this alpha. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).
+
+Run `node scripts/check-ghost-mastery.mjs` from the repository root to check the shared library and plugin metadata. Host runtime tests are separate.
+
 ## New in 2.5.3
 
 - **End-to-end build contract.** Build, create, repair and modification prompts now require the AI to inspect the existing project, implement the requested work in the available environment, connect features end to end, run relevant checks, fix failures and report only verified outcomes. A plan, scaffold, compile or first render is not considered completion.
