@@ -4,7 +4,7 @@
 
 - Claude Code: existing native Ghost control and model completion through the host; no access to its OAuth credentials. Existing draft preservation, secret filtering, cancellation and non-submission behavior are retained.
 - Codex/ChatGPT: a separate skills-only package uses the active host's model. It does not claim a pre-submit native composer button. No connector needs authentication for the skills themselves.
-- If only one host is installed, use that host's Ghost workflow. Cross-provider review is not automatic and is not enabled by this release.
+- If only one host is installed, use that host's Ghost workflow. Cross-provider review is not automatic in native host plugins. The separate local [Ghost Bridge](../../GhostBridge/README.md) supports explicit opt-in fallback and critique with independently configured API keys. It does not implement subscription OAuth.
 
 ## Authorized integration path (future work)
 
