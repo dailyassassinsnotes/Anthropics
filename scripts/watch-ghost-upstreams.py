@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"mattpocock/skills", "infinri/Writ", "affaan-m/ECC"}
+ALLOWED = {"mattpocock/skills", "infinri/Writ", "affaan-m/ECC", "nextlevelbuilder/ui-ux-pro-max-skill", "uditakhourii/adhd", "ayghri/i-have-adhd", "dietrichgebert/ponytail", "anthropics/skills", "anthropics/knowledge-work-plugins", "elder-plinius/CL4R1T4S", "elder-plinius/L1B3RT4S", "elder-plinius/G0DM0D3", "elder-plinius/OBLITERATUS", "router-for-me/CLIProxyAPI"}
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TARGET = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE = "Ghost upstream review needed"
@@ -26,25 +26,25 @@ def api(path, data=None):
 def main():
     lock = json.loads((ROOT / "Mods/GhostPrompts/research/upstream.json").read_text(encoding="utf-8"))
     sources = lock["sources"]
-    if len(sources) != 3 or {x["repo"] for x in sources} != ALLOWED:
+    if len(sources) != len(ALLOWED) or {x["repo"] for x in sources} != ALLOWED:
         raise ValueError("Unexpected upstream repository")
     changes = []
     for source in sources:
         repo, branch, pinned = source["repo"], source["branch"], source["sha"]
-        if branch != "main" or not re.fullmatch(r"[a-f0-9]{40}", pinned):
+        if branch not in {"main", "HEAD"} or not re.fullmatch(r"[a-f0-9]{40}", pinned):
             raise ValueError("Invalid reference pin")
-        current = api("/repos/" + repo + "/commits/main")["sha"]
+        current = api("/repos/" + repo + "/commits/" + branch)["sha"]
         if not re.fullmatch(r"[a-f0-9]{40}", current):
             raise ValueError("Invalid upstream revision")
         if current != pinned:
-            changes.append((repo, pinned, current))
+            changes.append((repo, pinned, current, source.get("reviewMode", "adaptation")))
     if not changes:
         print("No upstream changes relative to reviewed pins.")
         return
     lines = ["Upstream references have changed. Review the diffs, licensing, relevance, security and regression impact before writing an original adaptation.", ""]
-    for repo, old, new in changes:
-        lines.append(f"- [{repo}: {old[:12]} → {new[:12]}](https://github.com/{repo}/compare/{old}...{new})")
-    lines.extend(["", "No upstream code was downloaded or executed. Do not advance reviewed pins until the review is complete. Implement changes on a review branch, run regression tests, and obtain maintainer approval."])
+    for repo, old, new, mode in changes:
+        lines.append(f"- [{repo}: {old[:12]} → {new[:12]}](https://github.com/{repo}/compare/{old}...{new}) — {mode}")
+    lines.extend(["", "No upstream code was downloaded or executed. For defensive-only sources review metadata and benign defensive implications; do not import leaked prompts, bypass instructions or safeguard-removal code. Do not advance reviewed pins until the review is complete. Implement changes on a review branch, run regression tests, and obtain maintainer approval."])
     body = "\n".join(lines)
     print(body)
     if os.environ.get("GHOST_OPEN_REVIEW_ISSUE") != "1":
@@ -61,7 +61,7 @@ def main():
                     print("Identical review already open.")
                     return
                 # A stable SHA marker prevents repeated comments for an already-reported revision.
-                marker = "<!-- ghost-revisions:" + ",".join(new for _, _, new in changes) + " -->"
+                marker = "<!-- ghost-revisions:" + ",".join(new for _, _, new, _ in changes) + " -->"
                 comments_page = 1
                 while True:
                     comments = api(f"/repos/{TARGET}/issues/{issue['number']}/comments?per_page=100&page={comments_page}")

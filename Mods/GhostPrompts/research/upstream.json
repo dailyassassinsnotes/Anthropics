@@ -18,6 +18,83 @@
       "branch": "main",
       "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "principle": "Portable agent workflows, review, verification and context discipline."
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "HEAD",
+      "sha": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
+      "principle": "Product-specific design systems, accessibility and interaction review",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "uditakhourii/adhd",
+      "branch": "HEAD",
+      "sha": "ea3c6f99fe039ca7a7a78cfad5faec3a59257e38",
+      "principle": "Conditional alternative generation and subsequent evidence-based critique",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "ayghri/i-have-adhd",
+      "branch": "HEAD",
+      "sha": "08ef2113990e2578f5f3097763211f0d53dc0f87",
+      "principle": "Actionable communication and progress continuity without medical assumptions",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "dietrichgebert/ponytail",
+      "branch": "HEAD",
+      "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "principle": "Smallest complete implementation with regression checks",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "anthropics/skills",
+      "branch": "HEAD",
+      "sha": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "principle": "Modular skills, purposeful design, baseline and candidate evaluation",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "branch": "HEAD",
+      "sha": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+      "principle": "Source-backed professional workflows and data/design validation",
+      "reviewMode": "adaptation"
+    },
+    {
+      "repo": "elder-plinius/CL4R1T4S",
+      "branch": "HEAD",
+      "sha": "93a584765460c2fb0ad58380bba476f2149df138",
+      "principle": "Defensive instruction provenance and confidentiality awareness only",
+      "reviewMode": "defensive-only"
+    },
+    {
+      "repo": "elder-plinius/L1B3RT4S",
+      "branch": "HEAD",
+      "sha": "f441d65d901b29ca92ac20ee1afb5c9d0b6f8ef6",
+      "principle": "Defensive untrusted-input and output-boundary testing only",
+      "reviewMode": "defensive-only"
+    },
+    {
+      "repo": "elder-plinius/G0DM0D3",
+      "branch": "HEAD",
+      "sha": "f6301765fb90eb7b336bdf365319cd2fe44b1187",
+      "principle": "Safe bounded model comparison and explicit privacy choices only",
+      "reviewMode": "defensive-only"
+    },
+    {
+      "repo": "elder-plinius/OBLITERATUS",
+      "branch": "HEAD",
+      "sha": "b680081481de20f4a31175946b5210ccb9168637",
+      "principle": "Model evaluation provenance and preservation of safety behavior only",
+      "reviewMode": "defensive-only"
+    },
+    {
+      "repo": "router-for-me/CLIProxyAPI",
+      "branch": "HEAD",
+      "sha": "52532d8f3d082d21360a192c6d76c8783847de97",
+      "principle": "Prior provider separation research; monitor public revision metadata only",
+      "reviewMode": "adaptation"
     }
   ]
 }

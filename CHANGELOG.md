@@ -16,6 +16,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-beta.3] — unreleased
+- Adds seven original adaptive mastery tracks across native, Bridge and portable skills; expands project installer checks.
+- Adds 14-source review registry and defensive-only boundaries; introduces versioned evaluation fixtures (live model evaluation not run).
+- Preserves existing provider authentication and native button behavior.
+
 ### [3.0.0-beta.2] — unreleased
 - Adds official Claude API model-access verification in Ghost Bridge.
 - Adds native Claude Code interactive login/status/logout/project launcher without accessing subscription credentials, plus mock tests and documentation.

@@ -251,3 +251,7 @@ Changes apply to new sessions, or after `/reload-plugins` in a terminal session.
 
 **MIT**. See [`LICENSE`](../../LICENSE) at the repository root. The license covers only
 the contents of this repository; Claude Code itself is not included and is subject to Anthropic's terms.
+
+## Ghost 3.0.0-beta.3 — adaptive professional mastery
+
+Adds seven original skill tracks: product design systems, divergent exploration, actionable focus, lean engineering, knowledge work, evaluation, and trust boundaries. The shared library is consumed by native Ghost, Ghost Bridge and the portable Codex skills. Existing provider routes and direct button are unchanged. Expands metadata monitoring to 14 pinned sources, with four defensive-only references. No third-party prompt or plugin is installed. See [research](research/README.md) and [evaluation protocol](research/evaluation.md). Live comparative quality scores are not yet measured.

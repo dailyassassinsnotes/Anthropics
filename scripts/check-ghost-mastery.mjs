@@ -16,11 +16,26 @@ const manifest = JSON.parse(read('Mods/GhostCodex/.codex-plugin/plugin.json'))
 assert.equal(manifest.skills, './skills/')
 const marketplace = JSON.parse(read('.agents/plugins/marketplace.json'))
 assert.equal(marketplace.plugins[0].source.path, './Mods/GhostCodex')
-for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication"]) {
+for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust"]) {
   const skill = read('Mods/GhostCodex/skills/ghost-' + id + '/SKILL.md')
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 3)
+assert.equal(upstream.sources.length, 14)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 14)
+assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 4)
+for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')
+assert.ok(catalog.includes("PRODUCT DESIGN SYSTEMS"))
+assert.ok(catalog.includes("DIVERGENT EXPLORATION AND EVIDENCE"))
+assert.ok(catalog.includes("ACTIONABLE FOCUS AND CONTINUITY"))
+assert.ok(catalog.includes("MINIMAL COMPLETE ENGINEERING"))
+assert.ok(catalog.includes("KNOWLEDGE WORK AND ARTIFACT DELIVERY"))
+assert.ok(catalog.includes("SKILL AND PROMPT EVALUATION"))
+assert.ok(catalog.includes("TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS"))
+
+const evaluation = JSON.parse(read('Mods/GhostPrompts/research/evaluation-cases.json'))
+assert.equal(evaluation.status, 'not-run-live')
+assert.equal(new Set(evaluation.cases.map(x=>x.id)).size, evaluation.cases.length)
+for (const c of evaluation.cases) { assert.ok(c.draft && c.required.length && c.forbidden.length) }
