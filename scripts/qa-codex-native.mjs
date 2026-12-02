@@ -43,7 +43,7 @@ try{
   const params={marketplacePath:market.path,pluginName:'ghost'}
   const detail=await rpc('plugin/read',params)
   const names=readdirSync(path.join(root,'Mods/GhostCodex/skills'),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort()
-  assert.deepEqual(detail.plugin.skills.map(x=>x.name).sort(),names)
+  assert.deepEqual(detail.plugin.skills.map(x=>x.name).sort(),names.map(name=>'ghost:'+name).sort())
   const installed=await rpc('plugin/install',params)
   assert.equal(installed.appsNeedingAuth.length,0)
   const after=await rpc('plugin/installed',{cwds:[root]})

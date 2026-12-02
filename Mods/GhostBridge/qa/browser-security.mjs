@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
+import { request } from 'node:http'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -32,7 +33,12 @@ try{
   const post=(body,override={})=>fetch(origin+'/improve',{method:'POST',headers:{...headers,...override},body:JSON.stringify(body)})
   assert.equal((await post({draft:'Hello',primary:'openai'},{Origin:'https://example.invalid'})).status,403)
   assert.equal((await post({draft:'Hello',primary:'openai'},{'X-Ghost-Token':'0'.repeat(64)})).status,403)
-  assert.equal((await post({draft:'Hello',primary:'openai'},{Host:'example.invalid'})).status,403)
+  // Fetch normalizes Host; use raw Node HTTP so the hostile Host reaches the server.
+  const hostStatus=await new Promise((resolve,reject)=>{
+    const req=request({hostname:'127.0.0.1',port,path:'/config',headers:{Host:'example.invalid'}},res=>{res.resume();resolve(res.statusCode)})
+    req.on('error',reject);req.end()
+  })
+  assert.equal(hostStatus,403)
   assert.equal((await post({draft:'x'.repeat(60001),primary:'openai'})).status,400)
   assert.equal((await post({draft:'password: DEMO_SECRET',primary:'openai'})).status,400)
   assert.equal((await fetch(origin+'/auth/callback?state=wrong&code=demo')).status,400)
