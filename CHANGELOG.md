@@ -6,6 +6,7 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 ## Repository
 
 ### [Unreleased]
+- Desktop Ghost control is a dropdown again (owner preference): rows Choice (resting), Ghost, Show; the Ghost and Show buttons are removed on the desktop; a terminal keeps buttons.
 #### Added
 - MIT license (`LICENSE`), the `license` field in `plugin.json`, and a license section in the README.
 - New front-page `README.md` at the repository root.
