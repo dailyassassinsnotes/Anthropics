@@ -1,11 +1,13 @@
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
-let config, undo, running = false
-const sync = () => { ghost.disabled = running || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim() }
+let config, undo, running = false, editorEnding=false
+const editorKey=new URLSearchParams(location.hash.slice(1)).get('editor')
+const editorHeaders=editorKey?{'X-Ghost-Editor':editorKey}:{}
+const sync = () => { ghost.disabled = editorEnding || running || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding }
 let authBusy=false, timer
 const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
 async function loadConfig() {
-  const res=await fetch('/config')
+  const res=await fetch('/config',{headers:editorHeaders})
   if(!res.ok)throw new Error('Cannot reach local Ghost service.')
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
   config=await res.json()
@@ -28,7 +30,7 @@ async function loadConfig() {
   sync()
 }
 async function post(path,payload) {
-  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token},body:JSON.stringify(payload)})
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token,...editorHeaders},body:JSON.stringify(payload)})
   const result=await response.json()
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
@@ -53,17 +55,22 @@ $('logout').addEventListener('click',async()=>{
   finally{authBusy=false;$('login').disabled=false}
 })
 provider.addEventListener('change',()=>{for(const option of secondary.options)option.disabled=option.value!==''&&(!config.providers[option.value]||option.value===provider.value);if(secondary.value===provider.value)secondary.value=''})
-try{await loadConfig();status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
+try{await loadConfig();if(config.editorMode){
+  const initial=await post('/editor/read',{});draft.value=initial.draft
+  $('editor-actions').hidden=false;$('editor-hint').hidden=false
+  document.title='Ghost — Codex Draft Editor'
+  $('headline').textContent='Improve your Codex draft.'
+}status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
 sync()
 draft.addEventListener('input', sync)
 ghost.addEventListener('click', async () => {
-  if (running) return
+  if (running||editorEnding) return
   const original = draft.value
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
   running = true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
-    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
+    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
     if (draft.value === original) { undo = original; draft.value = result.prompt }
@@ -93,3 +100,16 @@ $('copy-claude-login').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('node scripts/ghost-claude.mjs login');$('claude-check-status').textContent='Native login command copied.'}
   catch{$('claude-check-status').textContent='Copy the displayed command manually.'}
 })
+
+async function endEditor(save){
+  if(running||editorEnding||!config?.editorMode)return
+  editorEnding=true;sync()
+  try{
+    await post(save?'/editor/save':'/editor/cancel',save?{draft:draft.value}:{})
+    draft.readOnly=true
+    for(const control of document.querySelectorAll('button,select,input'))control.disabled=true
+    status.textContent=save?'Draft returned to Codex. Switch back to your terminal; press Enter only when ready.':'Cancelled. Original Codex draft unchanged. Return to your terminal.'
+  }catch(e){editorEnding=false;sync();status.textContent=e.message}
+}
+$('editor-save').addEventListener('click',()=>endEditor(true))
+$('editor-cancel').addEventListener('click',()=>endEditor(false))

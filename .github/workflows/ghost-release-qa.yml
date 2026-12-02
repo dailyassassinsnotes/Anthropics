@@ -42,6 +42,7 @@ jobs:
           export GHOST_QA_OUTPUT="$RUNNER_TEMP/ghost-screenshots"
           test -n "$GHOST_QA_CHROME"
           node Mods/GhostBridge/qa/browser-security.mjs
+          node Mods/GhostBridge/qa/codex-editor.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

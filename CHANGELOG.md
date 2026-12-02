@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-rc.2] — qualification candidate
+- Adds original native Codex composer icon metadata and a supported external-editor handoff with Ghost, Save and Cancel; never auto-submits.
+- Adds per-editor loopback session authorization and file preservation tests. Desktop pre-submit toolbar remains unsupported; use the companion or plugin picker.
+
 ### [3.0.0-rc.1] — qualification candidate
 - Packages identical 16 skill entry points in both native plugins and moves the full delivery contract to the shared library.
 - Adds native runtime/install and Chromium/security qualification, local opt-in live tests, credential-output validation and clearer provider controls.
