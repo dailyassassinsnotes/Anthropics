@@ -47,8 +47,14 @@ try{
   const installed=await rpc('plugin/install',params)
   assert.equal(installed.appsNeedingAuth.length,0)
   const after=await rpc('plugin/installed',{cwds:[root]})
-  assert.ok(after.marketplaces.flatMap(x=>x.plugins).some(x=>x.id===pluginId&&x.installed&&x.enabled),'Ghost is not installed and enabled')
-  const cache=path.join(home,'plugins/cache',marketplaceName,'ghost','local','skills')
+  const installedPlugin=after.marketplaces.flatMap(x=>x.plugins).find(x=>x.id===pluginId&&x.installed&&x.enabled)
+  assert.ok(installedPlugin,'Ghost is not installed and enabled')
+  // The CLI may materialize a versioned local cache, rather than the desktop's "local" directory.
+  const cacheRoot=path.join(home,'plugins/cache',marketplaceName,'ghost')
+  const versions=readdirSync(cacheRoot,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name)
+  assert.equal(versions.length,1,'Expected one freshly installed cache version')
+  const cache=path.join(cacheRoot,versions[0],'skills')
+  console.log('Native cache version: '+versions[0])
   for(const name of names){
     const relative=path.join(name,'SKILL.md')
     assert.equal(readFileSync(path.join(cache,relative),'utf8'),readFileSync(path.join(root,'Mods/GhostCodex/skills',relative),'utf8'))
