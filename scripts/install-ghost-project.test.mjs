@@ -1,0 +1,18 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {install} from './install-ghost-project.mjs'
+test('both native hosts receive the same skills without overwriting project files',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ghost-project-'))
+  try{
+    fs.mkdirSync(path.join(dir,'.claude','skills','ghost'),{recursive:true})
+    fs.writeFileSync(path.join(dir,'.claude','skills','ghost','SKILL.md'),'user version')
+    const results=install(dir)
+    assert.equal(results.length,18)
+    assert.equal(fs.readFileSync(path.join(dir,'.claude','skills','ghost','SKILL.md'),'utf8'),'user version')
+    assert.ok(fs.existsSync(path.join(dir,'.agents','skills','ghost','references','mastery.md')))
+    assert.ok(install(dir).every(x=>x.status==='existing (unchanged)'))
+  }finally{fs.rmSync(dir,{recursive:true,force:true})}
+})

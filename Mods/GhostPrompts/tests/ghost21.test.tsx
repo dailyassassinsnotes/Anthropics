@@ -437,7 +437,7 @@ test('/ghost and the pane field drive the same figure in the pill', async ($, on
 
 // ------------------------------------------------------------------ the row
 
-test('desktop: one tight row from the left: ghost and native pill, the Ghost dropdown, then the other buttons; no Crew button', async ($, on) => {
+test('desktop: one tight row from the left: ghost and native pill, the direct Ghost button and Show, then the other buttons; no Crew button', async ($, on) => {
   on('prompt.read', () => ({ value: { text: 'draft', cursor: 5 } }))
   on('prompt.fill', () => ({ isFilled: true }))
   on('ui.toast', () => ({ value: undefined }))
@@ -455,7 +455,7 @@ test('desktop: one tight row from the left: ghost and native pill, the Ghost dro
   expect(root.props?.['justifyContent']).toBe('flex-start')
   expect(root.props?.['overflow']).toBe('visible')
   const pill = await pillNow(ui)
-  expect(pill.row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu', 'Button:undo'])
+  expect(pill.row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:undo', 'Button:show'])
   expect(root.props?.['alignItems']).toBe('center')
   expect(pill.ghost?.props?.['alt']).toBe('Ghost')
   expect([pill.ghost?.props?.['width'], pill.ghost?.props?.['height']]).toEqual([40, 36])

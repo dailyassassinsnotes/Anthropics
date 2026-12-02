@@ -16,6 +16,24 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-beta.1] — unreleased
+- Adds local official Sign in with ChatGPT, verified identity, model catalog, streamed plan inference and explicit account selection.
+- Adds a project-local skill installer for Codex and Claude Code; no credential copying or overwriting.
+- Native host and real account runtime tests remain required.
+
+### [3.0.0-alpha.1] — unreleased
+- Original multidisciplinary Ghost mastery library, injected into native rewrites.
+- Replaces the desktop dropdown with a direct Ghost button and separate Show control; updates native regression tests.
+- Separate portable Codex/ChatGPT skills and repo marketplace; reference provenance and authorization design.
+- Adds a local one-button Ghost Bridge with explicit API-key provider selection, opt-in fallback and review, plus mocked tests.
+- Adds static parity and metadata checks. Cross-provider login and native Codex composer button remain unimplemented.
+
+### [2.5.3] — 2026-12-02
+#### Changed
+- Ghost's core prompt specification now requires end-to-end implementation and verification for build, create, repair and modification tasks; it rejects plan-only or first-render-as-done outcomes.
+- Added conditional physics/numerics, rendering, camera/input, integration and performance acceptance tracks for simulations, interactive 3D, games and scientific visualization.
+- Preserved Ghost's strict `<questions>`, `<prompt>`, and `<notes>` output protocol and its existing safety rules.
+
 ### [2.5.1] — 2026-11-27
 #### Changed
 - Versions 2.0 to 2.5.1 in one update; see the "New in" sections of `Mods/GhostPrompts/README.md`.

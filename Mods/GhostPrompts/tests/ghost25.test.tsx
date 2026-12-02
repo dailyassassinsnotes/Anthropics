@@ -12,7 +12,7 @@ import { PILL_COLS, SHORT_LABEL, TIP_ROOM, pillCols, pillWords } from '../hooks/
 import { ASKED_PCT, HOLD_MS, TICK_MS, eased, lineFor, progressPick } from '../hooks/progress'
 import { resetTipsForTest } from '../hooks/tips'
 import { PILL_SPARK_SVG, SPARK, tickerSvg } from '../hooks/ticker'
-import { allNodes, ghostLabel, go, hasGhost, menuCaption, pillNow, timed } from './band'
+import { allNodes, ghostLabel, go, hasGhost, pillNow, timed } from './band'
 
 const USAGE = { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
 const answered = (text: string) => ({ value: { isAnswered: true as const, text, usage: USAGE } })
@@ -262,9 +262,9 @@ test('2.5 desktop: no Svg is loaded from the press through counting, a question 
   await ui.unmount()
 })
 
-// ------------------------------------------------------------------ the dropdown
+// ------------------------------------------------------------------ the direct Ghost button
 
-test('2.5 desktop: the Ghost control is a dropdown with no caption, directly after the pill: Ghost runs Ghost on the draft, Show opens the Ghost pane, and each pick puts it back on its resting row', async ($, on) => {
+test('3.0 desktop: a single Ghost press improves the draft, Show opens the pane, Stop cancels, and nothing is submitted', async ($, on) => {
   resetTipsForTest()
   const clock = timed(mock.clock(on))
   const hold = gate()
@@ -294,52 +294,26 @@ test('2.5 desktop: the Ghost control is a dropdown with no caption, directly aft
   })
 
   const ui = await $.ui.mount(band('desktop'))
-  const menu = async () => (await ui.find({ type: 'Select', key: 'ghost-menu' }))?.props as { label?: string; value?: string; options?: { value: string; label?: string }[] } | undefined
-  const rest = await menu()
-  // 2.5.1: no caption is drawn left of the dropdown (a `label` would be one), and no element stands in its place.
-  expect(rest !== undefined && !('label' in rest)).toBe(true)
-  expect(await menuCaption(ui)).toBe(undefined)
-  // The two choices, Ghost and Show, under the resting row the dropdown shows when closed.
-  expect((rest?.options ?? []).map(o => o.label)).toEqual(['Menu', 'Ghost', 'Show'])
-  expect((rest?.options ?? []).slice(1).map(o => o.value)).toEqual(['ghost', 'show'])
-  expect(rest?.value).toBe(rest?.options?.[0]?.value)
-  // No Ghost button, no Show button, no Crew button beside it.
-  expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu'])
-
-  // Show: the Ghost pane opens; no model call; the dropdown is back on a resting row (a new one, so it is drawn anew).
-  await ui.select({ key: 'ghost-menu', value: 'show' })
+  expect(await ghostLabel(ui)).toBe('Ghost')
+  expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:show'])
+  await ui.press({ key: 'show' })
   expect(opened).toEqual(['ghost'])
   expect(calls).toBe(0)
-  const afterShow = await menu()
-  expect(afterShow?.value).toBe(afterShow?.options?.[0]?.value)
-  expect(afterShow?.value !== rest?.value).toBe(true)
-  expect((afterShow?.options ?? []).map(o => o.label)).toEqual(['Menu', 'Ghost', 'Show'])
-  // The same choice again works at once.
-  await ui.select({ key: 'ghost-menu', value: 'show' })
-  expect(opened).toEqual(['ghost', 'ghost'])
-
-  // Ghost: the same path as the button's press. While it runs Stop is one click away and the dropdown is gone.
-  const run = ui.select({ key: 'ghost-menu', value: 'ghost' })
+  const run = ui.press({ key: 'ghost' })
   await clock.settle()
   expect(calls).toBe(1)
-  expect(await menu()).toBe(undefined)
+  expect(await hasGhost(ui)).toBe(0)
   expect((await ui.find({ type: 'Button', key: 'stop' }))?.props['label']).toBe('Stop')
   expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Button:stop'])
   hold.open()
   await run
   expect(box).toBe('better')
   expect(submitted).toEqual([])
-  const afterRun = await menu()
-  expect(afterRun?.value).toBe(afterRun?.options?.[0]?.value)
   expect(await ghostLabel(ui)).toBe('Ghost')
-  expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu', 'Button:undo'])
-  expect(await menuCaption(ui)).toBe(undefined)
-
-  // A pick of the resting row itself does nothing.
-  const callsBefore = calls
-  await ui.select({ key: 'ghost-menu', value: String(afterRun?.value) })
-  expect(calls).toBe(callsBefore)
+  expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Button:ghost', 'Button:undo', 'Button:show'])
+  await ui.press({ key: 'show' })
   expect(opened).toEqual(['ghost', 'ghost'])
+  expect(calls).toBe(1)
   await ui.unmount()
 })
 

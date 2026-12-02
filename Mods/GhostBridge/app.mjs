@@ -1,0 +1,79 @@
+const $ = id => document.getElementById(id)
+const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
+let config, undo, running = false
+const sync = () => { ghost.disabled = running || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim() }
+let authBusy=false, timer
+const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
+async function loadConfig() {
+  const res=await fetch('/config')
+  if(!res.ok)throw new Error('Cannot reach local Ghost service.')
+  const old=provider.value, previousModel=model.value, previousAccount=accounts.value
+  config=await res.json()
+  const a=config.account
+  for(const option of provider.options) option.disabled=!config.providers[option.value]
+  const choices=Object.keys(config.providers).filter(x=>config.providers[x])
+  provider.value=choices.includes(old)?old:(choices[0]??'')
+  for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
+  if(secondary.value===provider.value|| (secondary.value&&!config.providers[secondary.value]))secondary.value=''
+  model.replaceChildren(...a.models.map(x=>new Option(x.label,x.id)))
+  if(a.models.some(x=>x.id===previousModel))model.value=previousModel
+  model.disabled=!config.providers.chatgpt
+  accounts.replaceChildren(new Option('Add account',''),...a.accounts.map(x=>new Option(x.label,String(x.id))))
+  accounts.value=a.accounts.some(x=>String(x.id)===previousAccount)?previousAccount:(a.active===null?'':String(a.active))
+  authStatus.textContent='ChatGPT: '+a.status+(a.label?' — '+a.label:'')
+  $('login').disabled=authBusy||running||a.active!==null
+  $('logout').disabled=authBusy||running||['disconnected','expired'].includes(a.status)
+  if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
+  sync()
+}
+async function post(path,payload) {
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token},body:JSON.stringify(payload)})
+  const result=await response.json()
+  if(!response.ok)throw new Error(result.error||'Ghost request failed.')
+  return result
+}
+$('login').addEventListener('click',async()=>{
+  if(authBusy||running||config?.account?.active!==null)return
+  authBusy=true;$('login').disabled=true
+  try {
+    const result=await post('/auth/start',{index:accounts.value===''?null:Number(accounts.value)})
+    const link=$('auth-link');link.href=result.url;link.hidden=false
+    window.open(result.url,'_blank','noopener,noreferrer')
+    clearInterval(timer)
+    timer=setInterval(()=>loadConfig().catch(()=>{}),1500)
+    authStatus.textContent='Complete the sign-in in your browser, then return here.'
+  }catch(e){authStatus.textContent=e.message}
+  finally{authBusy=false;$('login').disabled=config?.account?.active!==null && config?.account?.active!==undefined}
+})
+$('logout').addEventListener('click',async()=>{
+  if(authBusy||running)return
+  authBusy=true
+  try{await post('/auth/logout',{});await loadConfig()}catch(e){authStatus.textContent=e.message}
+  finally{authBusy=false;$('login').disabled=false}
+})
+provider.addEventListener('change',()=>{for(const option of secondary.options)option.disabled=option.value!==''&&(!config.providers[option.value]||option.value===provider.value);if(secondary.value===provider.value)secondary.value=''})
+try{await loadConfig();status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
+sync()
+draft.addEventListener('input', sync)
+ghost.addEventListener('click', async () => {
+  if (running) return
+  const original = draft.value
+  if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
+  if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
+  running = true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
+  try {
+    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
+    const result = await response.json()
+    if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
+    if (draft.value === original) { undo = original; draft.value = result.prompt }
+    else { candidate.value = result.prompt; preview.hidden = false }
+    status.textContent = ['Rewrite ready for review. Nothing was submitted to another chat.', 'Provider: ' + result.provider + (result.reviewed ? '; reviewed by ' + result.reviewProvider : ''), result.status, result.notes].filter(Boolean).join(' ')
+  } catch (error) { status.textContent = (error.message || 'Request failed.') + ' Your draft was not overwritten.' }
+  finally { running = false; await loadConfig().catch(()=>{}); sync() }
+})
+$('undo').addEventListener('click', () => { const old = draft.value; draft.value = undo; undo = old; sync(); status.textContent = 'Previous draft restored.' })
+$('apply').addEventListener('click', () => { undo = draft.value; draft.value = candidate.value; preview.hidden = true; sync(); status.textContent = 'Rewrite placed in draft. Review before using.' })
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(draft.value); status.textContent = 'Prompt copied.' }
+  catch { draft.focus(); draft.select(); status.textContent = 'Select and copy the prompt manually.' }
+})

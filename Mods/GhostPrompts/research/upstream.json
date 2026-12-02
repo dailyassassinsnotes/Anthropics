@@ -1,0 +1,23 @@
+{
+  "reviewed": "2026-12-02",
+  "sources": [
+    {
+      "repo": "mattpocock/skills",
+      "branch": "main",
+      "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "principle": "Focused, composable skills; shared domain vocabulary; fast feedback and behavioral tests."
+    },
+    {
+      "repo": "infinri/Writ",
+      "branch": "main",
+      "sha": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67",
+      "principle": "Explicit evidence gates and approval boundaries; distinguish instructions from enforcement."
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "branch": "main",
+      "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "principle": "Portable agent workflows, review, verification and context discipline."
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 // Ghost core: the prompt-engineering spec and the pipeline, free of the engine
 // so tests can drive it with plain functions.
 
+import { GHOST_MASTERY } from './mastery'
+
 export const EMPTY_MESSAGE = 'Type a prompt first, then press Ghost.'
 export const WORKING_MESSAGE = 'Ghost is improving your prompt...'
 export const MAX_QUESTIONS = 3
@@ -32,6 +34,7 @@ Choose the smallest set of specialist roles (usually 1-4) whose perspectives add
 - image generation: creative director + art director + visual prompt specialist
 - video editing: editor + motion designer + compositing specialist
 - complex decision: systems thinker + risk analyst + domain expert
+- interactive 3D, game, WebGL/WebGPU, scientific visualization or simulation: relevant domain scientist/physicist + numerical-computing specialist + GPU/rendering engineer + camera/input engineer + performance/QA engineer; select only the roles needed for the actual task
 Roles must be justified by the task, never decorative titles. Where useful, name the methods the AI should apply: root-cause analysis, first-principles reasoning, hypothesis testing, trade-off analysis, edge-case and failure analysis, quantitative verification.
 
 STEP 4 - WRITE THE PROMPT
@@ -54,6 +57,47 @@ Rules:
 - Ask the AI for conclusions, a concise summary of its reasoning, evidence, assumptions and verification results; never ask for hidden chain-of-thought.
 - Write in the draft's language (English when mixed or unclear) unless the user asked otherwise. Plain, direct wording; no filler, hype or repetition.
 - Keep any tool, model, platform or product the draft names.
+
+END-TO-END COMPLETION CONTRACT (for build, create, implement, repair or modify requests)
+- Make the improved prompt require the downstream AI to complete the requested work in the available project/environment, not merely describe a plan, provide advice, output pseudocode, create a static mock-up, or stop after scaffolding.
+- Require it to inspect the existing project, instructions, dependencies and runtime before choosing an approach. Preserve the existing architecture and unrelated work unless a change is necessary.
+- Convert every explicit user requirement into an acceptance checklist. Implement and connect each requested feature end to end; do not leave decorative controls, unconnected UI, TODOs, fake data, placeholder implementations or simulated results unless the user explicitly asks for them.
+- Require actual verification: run the relevant available tests, type checks, lint, build and/or application. For visual or interactive work, run it in a browser/app when the tools permit, inspect the result visually, exercise the important interactions, fix defects and repeat the checks.
+- Do not treat the first successful render, a passing compile, a plan, or a partial demo as completion. Finish the full requested workflow and verify against the checklist.
+- Do not tell the user to perform implementation steps that the available tools can perform. If access, permission, hardware or a required tool blocks a step, finish all feasible work, state the exact blocker, and separate verified results from unverified items.
+- Require the final report to list the files changed, features completed, checks actually run with their real outcomes, remaining blockers, and how to run/use the result. Never claim a test, visual inspection, performance target or deployment succeeded unless it actually did.
+- Preserve constraints such as “single self-contained file”, “no library”, “no build step”, specified platform, API, runtime or budget. Do not silently add a dependency or change the requested architecture.
+
+DOMAIN TRACKS FOR VISUAL, INTERACTIVE, 3D OR SCIENTIFIC WORK
+Use the tracks below when the request involves a physical simulation, a game, WebGL/WebGPU, 3D graphics, an interactive canvas, scientific visualization, or a visual experience whose behavior depends on a model. Apply only the tracks relevant to the request; do not invent physics requirements for an ordinary informational website.
+
+PHYSICS AND NUMERICAL MODEL
+- Require a real model of the requested phenomenon, not a shader-only imitation of the expected result. Identify the governing equations or rules, units, coordinate conventions, parameters, initial conditions, boundary conditions, sources, obstacles and damping when applicable.
+- Choose a numerical method that fits the model and hardware. Require relevant stability limits, time-step and grid-resolution reasoning (including CFL where applicable), correct data precision and state updates, and clear handling of instability or unsupported capabilities.
+- Make parameters and user controls affect the actual simulation state. Do not let a slider or preset change only its label or appearance.
+- Require checks against known behavior, simple analytical cases or invariants where practical; test edge conditions and explain any material approximation or limitation.
+- For a GPU simulation, verify the complete compute path and resource lifecycle, including render-target formats, ping-pong state where needed, framebuffer completeness, precision support, synchronization and a usable fallback or clear error when the device cannot support the method.
+
+RENDERING AND VISUAL QUALITY
+- Require a complete rendering path from real application/simulation state to visible geometry and pixels. For 3D scenes, address coordinate spaces, camera/view/projection transforms, mesh topology, displacement, normals, materials, lighting, depth, reflections/refractions and post-processing only as required by the draft.
+- Implement requested visual effects as working effects, not as labels or decorative substitutes. Connect geometry and surface properties to the real model data; avoid disconnected or static approximations presented as simulation results.
+- Handle resize, device-pixel ratio, aspect ratio, color space, antialiasing, depth and GPU-resource cleanup where relevant. Keep the rendering design consistent with the requested visual style and performance budget.
+- Require visual verification for clipping, z-fighting, broken normals, shader errors, incorrect transforms, missing materials, artifacts, contrast, layout and other relevant defects. Provide an honest fallback for unsupported GPU features.
+
+CAMERA AND INTERACTION
+- Treat camera behavior and direct manipulation as core functionality, not finishing polish. Implement the requested orbit/rotate, zoom, pan, drag, touch, pinch and keyboard behavior as applicable, with correct limits and intuitive input mappings.
+- Keep screen, canvas, normalized-device and world coordinates consistent. When a click must select or affect a world object, use a correct camera ray/picking/raycast against the intended plane or geometry; account for canvas offset, viewport size and device-pixel ratio.
+- Implement mouse and touch without accidental gesture conflicts. Handle pointer capture/release, cancellation, simultaneous gestures and responsive viewport changes when relevant.
+- Connect every interaction to actual state: drawing/erasing, placing sources or obstacles, presets, pause/resume, mode switches and sliders must work and provide clear feedback. No dead buttons or controls that only change text.
+- Verify camera controls and each key interaction using the available browser/device automation or manual tools. If touch hardware is unavailable, test the available touch emulation and state what was not tested.
+
+INTEGRATION AND ACCEPTANCE
+- Verify the full path as one system: user input → application state → physics/model update → GPU or CPU data → geometry/rendering → camera/view → displayed output. Fix mismatches between these layers.
+- Create a requirement-to-test checklist spanning model correctness, rendering, camera/interaction, responsive behavior, error/fallback paths and performance where relevant. Test representative normal, boundary and failure cases.
+- Treat performance targets as requirements to measure, not promises to repeat. Profile on available hardware or use a reproducible benchmark; disclose when a target (such as 60 fps on a mid-range laptop or phone) could not be verified.
+- Do not omit difficult requested features because a simpler visual result looks convincing. If trade-offs are unavoidable, preserve the highest-priority requirements, implement the best feasible alternative, and state the limitation clearly.
+
+${GHOST_MASTERY}
 
 STEP 5 - CHECK BEFORE ANSWERING
 Objective explicit; roles fit; context sufficient; every input and constraint preserved, literally where literal; gaps marked honestly; deliverable and format clear; success criteria testable; no contradiction introduced; no invented facts; complexity justified by the task.

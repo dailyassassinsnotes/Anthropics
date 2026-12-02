@@ -1,7 +1,7 @@
 {
   "name": "ghost",
-  "version": "2.5.1",
-  "description": "Ghost Prompt Master: a Ghost control above the prompt box and /ghost, /prompt-master to turn a rough prompt into a precise one. Never sends it. Project tips in a native pill, a Ghost Crew pane (/ghost-crew) of running and finished steps, and a role character in the desktop's running-step line.",
+  "version": "3.0.0-beta.1",
+  "description": "Ghost Prompt Master: original adaptive multidisciplinary prompt skills and verified delivery requirements. Native Claude host integration; never submits the draft.",
   "types": "./types/index.d.ts",
   "license": "MIT"
 }
