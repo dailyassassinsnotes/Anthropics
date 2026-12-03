@@ -29,6 +29,7 @@ function refreshNative(){
 }
 const assets = new Map([
   ['/', ['text/html; charset=utf-8', 'index.html']],
+  ['/management.html', ['text/html; charset=utf-8', 'index.html']],
   ['/style.css', ['text/css; charset=utf-8', 'style.css']],
   ['/app.mjs', ['text/javascript; charset=utf-8', 'app.mjs']],
   ['/management-ui.mjs', ['text/javascript; charset=utf-8', 'management-ui.mjs']],
