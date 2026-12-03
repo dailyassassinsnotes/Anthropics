@@ -18,7 +18,7 @@ await new Promise(r=>listener.close(r))
 const origin='http://127.0.0.1:'+port
 const child=spawn(process.execPath,['--import',path.join(root,'qa/mock-provider.mjs'),path.join(root,'server.mjs')],{env:{PATH:process.env.PATH,HOME:home,USERPROFILE:home,GHOST_PORT:String(port),OPENAI_API_KEY:'mock-openai-secret',GHOST_OPENAI_MODEL:'qa-model',ANTHROPIC_API_KEY:'mock-anthropic-secret',GHOST_ANTHROPIC_MODEL:'qa-model'},stdio:['ignore','pipe','pipe']})
 child.stderr.resume()
-let browser
+let browser,gatedChild
 try{
   for(let i=0;i<100;i++){
     try{if((await fetch(origin+'/config')).ok)break}catch{}
@@ -119,6 +119,8 @@ try{
   await page.getByRole('link',{name:'Prompt studio',exact:true}).click()
   assert.equal(await page.locator('#critique').isChecked(),true)
   await page.locator('#critique').uncheck()
+  await page.getByRole('link',{name:'Quota management',exact:true}).click()
+  assert.match(await page.locator('#rate-openai').textContent(),/Requests remaining: 7/)
   await page.getByRole('link',{name:'Config panel',exact:true}).click()
   await page.locator('#api-model').fill('qa-model')
   await page.locator('#api-form button[type=submit]').click()
@@ -128,6 +130,11 @@ try{
   await page.getByText('34 bundled skill entries',{exact:true}).waitFor()
   await page.locator('#skill-search').fill('ghost-domain-contract')
   assert.equal(await page.locator('#skill-list span').count(),1)
+  await page.getByRole('link',{name:'Prompt studio',exact:true}).click()
+  await page.getByRole('link',{name:'System info',exact:true}).click()
+  await page.locator('#catalog-openai').click()
+  await page.getByText('OpenAI API: loaded · 2 entries',{exact:true}).waitFor()
+  await page.getByText('OpenAI API · qa-second',{exact:true}).waitFor()
   await page.getByRole('link',{name:'Prompt studio',exact:true}).click()
   const output=process.env.GHOST_QA_OUTPUT||path.join(home,'screenshots')
   mkdirSync(output,{recursive:true})
@@ -139,10 +146,42 @@ try{
     assert.ok(await page.evaluate(()=>document.activeElement!==document.body),'Keyboard focus lost')
     await page.screenshot({path:path.join(output,'ghost-'+width+'.png'),fullPage:true})
   }
+  await page.setViewportSize({width:1440,height:900})
+  for(const [name,route] of [['Dashboard','dashboard'],['AI providers','providers'],['Accounts','accounts'],['OAuth login','oauth'],['Routing','routing'],['Quota management','quota'],['Logs viewer','logs'],['Config panel','config'],['Plugins & skills','skills'],['System info','system']]){
+   await page.getByRole('link',{name,exact:true}).click()
+   await page.screenshot({path:path.join(output,'ghost-'+route+'.png'),fullPage:true})
+  }
+  const reserved=createServer()
+  await new Promise(r=>reserved.listen(0,'127.0.0.1',r))
+  const gatePort=reserved.address().port;await new Promise(r=>reserved.close(r))
+  const gateOrigin='http://127.0.0.1:'+gatePort,managementKey='fixture-local-management-key'
+  gatedChild=spawn(process.execPath,['--import',path.join(root,'qa/mock-provider.mjs'),path.join(root,'server.mjs')],{env:{PATH:process.env.PATH,HOME:home,USERPROFILE:home,GHOST_PORT:String(gatePort),GHOST_MANAGEMENT_KEY:managementKey},stdio:['ignore','pipe','pipe']})
+  gatedChild.stdout.resume();gatedChild.stderr.resume()
+  for(let i=0;i<100;i++){try{if((await fetch(gateOrigin+'/management/session')).ok)break}catch{}if(i===99)throw Error('Gated server did not start');await new Promise(r=>setTimeout(r,100))}
+  assert.equal((await fetch(gateOrigin+'/config')).status,401)
+  assert.equal((await fetch(gateOrigin+'/management/unlock',{method:'POST',headers:{Origin:'https://evil.invalid','Content-Type':'application/json'},body:JSON.stringify({key:managementKey})})).status,403)
+  const gatePage=await browser.newPage({viewport:{width:1440,height:900}})
+  await gatePage.goto(gateOrigin)
+  await gatePage.locator('#management-login').waitFor()
+  await gatePage.screenshot({path:path.join(output,'ghost-login.png'),fullPage:true})
+  await gatePage.locator('#management-key').fill('wrong')
+  await gatePage.getByRole('button',{name:'Login',exact:true}).click()
+  await gatePage.getByText('Invalid management key.',{exact:true}).waitFor()
+  await gatePage.locator('#management-key').fill(managementKey)
+  await gatePage.getByRole('button',{name:'Login',exact:true}).click()
+  await gatePage.locator('#workspace').waitFor()
+  await gatePage.waitForFunction(()=>document.querySelector('#system-version').textContent!=='—')
+  const configText=await gatePage.evaluate(async()=>await (await fetch('/config')).text())
+  assert.ok(!configText.includes(managementKey))
+  await gatePage.getByRole('button',{name:'Lock',exact:true}).click()
+  await gatePage.locator('#management-login').waitFor()
+  assert.equal(await gatePage.evaluate(async()=>(await fetch('/config')).status),401)
+  await gatePage.close()
   assert.deepEqual(errors,[])
   console.log('Chromium QA passed: rendered 3 viewport sizes, rewrite/copy/undo, error and edit preservation, optional critique, OAuth start/cancel and model lookup. Provider responses mocked; screenshots require human review.')
 }finally{
   if(browser)await browser.close()
+  if(gatedChild){const stopped=new Promise(r=>{if(gatedChild.exitCode!==null||gatedChild.signalCode!==null)r();else gatedChild.once('exit',r)});gatedChild.kill();await Promise.race([stopped,new Promise(r=>setTimeout(r,2000))])}
   const done=new Promise(r=>{if(child.exitCode!==null||child.signalCode!==null)r();else child.once('exit',r)})
   child.kill();await Promise.race([done,new Promise(r=>setTimeout(r,2000))]);rmSync(home,{recursive:true,force:true})
 }

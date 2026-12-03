@@ -30,6 +30,7 @@ async function loadConfig() {
   const res=await fetch('/config',{headers:editorHeaders})
   if(res.status===401){management.showLogin();throw new Error('Management login required.')}
   if(!res.ok)throw new Error('Cannot reach local Ghost service.')
+  const first=!config
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
   config=await res.json()
   const a=config.account
@@ -55,11 +56,13 @@ async function loadConfig() {
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
   renderConnections()
   management.render(config)
+  if(first)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'
   sync()
 }
 async function post(path,payload) {
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token,...editorHeaders},body:JSON.stringify(payload)})
   const result=await response.json()
+  if(response.status===401)management.showLogin()
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
 }
