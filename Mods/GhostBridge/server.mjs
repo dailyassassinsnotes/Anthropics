@@ -6,6 +6,7 @@ import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
 import { nativeClaudeStatus,checkOpenAI,connectionSummary } from './provider-status.mjs'
 import { createSIWC, registrationStore } from './siwc.mjs'
+import { listApiModels,rateSnapshot } from './catalog.mjs'
 import { managementGate,createActivity,updateApi,bundleInfo } from './management.mjs'
 import { available, providers, improve, GhostError } from './engine.mjs'
 const args=process.argv.slice(2)
@@ -20,7 +21,7 @@ const config = providers(process.env)
 const gate=managementGate(editor?'':process.env.GHOST_MANAGEMENT_KEY)
 const activity=createActivity(),bundle=bundleInfo()
 const store=registrationStore()
-const checks={}
+const checks={},catalogs={},rateLimits={}
 let native={status:'not-checked'},nativePending
 function refreshNative(){
   if(!nativePending){native={status:'checking'};nativePending=nativeClaudeStatus().then(value=>{native=value;return value}).finally(()=>{nativePending=null})}
@@ -60,7 +61,7 @@ const server = createServer(async (req, res) => {
     if(!editorAccess(req))return send(res,403,{error:'Invalid editor session.'})
     if(!gate.authorized(req))return send(res,401,{error:'Management login required.'})
     const account=siwc.info()
-    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot()}})
+    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot(),catalogs,rateLimits}})
   }
   let url
   try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
@@ -72,7 +73,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || (req.url!=='/management/unlock'&&!isToken(req.headers['x-ghost-token'])) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if(req.url!=='/management/unlock'&&!gate.authorized(req))return send(res,401,{error:'Management login required.'})
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
@@ -93,7 +94,13 @@ const server = createServer(async (req, res) => {
       return send(res,result.status==='unlocked'?200:result.status==='rate-limited'?429:401,{status:result.status})
     }
     if(req.url==='/management/lock'){res.setHeader('Set-Cookie',gate.lock());return send(res,200,{locked:gate.required})}
-    if(req.url==='/management/api-config'){try{updateApi(config,checks,payload)}catch(e){throw new GhostError(e.message)}return send(res,200,{saved:true})}
+    if(req.url==='/management/api-config'){try{updateApi(config,checks,payload);delete catalogs[payload.provider];delete rateLimits[payload.provider]}catch(e){throw new GhostError(e.message)}return send(res,200,{saved:true})}
+    if(req.url==='/management/models'){
+      const name=payload.provider
+      if(!['openai','anthropic'].includes(name))throw new GhostError('Choose an official API provider.')
+      catalogs[name]={...await listApiModels(name,config[name]),checkedAt:new Date().toISOString()}
+      return send(res,200,catalogs[name])
+    }
     if(req.url==='/management/clear-activity'){activity.clear();return send(res,200,{cleared:true})}
     if(req.url.startsWith('/editor/')){
       if(!editor)return send(res,404,{error:'No Codex editor session.'})
@@ -120,7 +127,7 @@ const server = createServer(async (req, res) => {
     }
     const started=Date.now()
     let result
-    try{result=await improve(payload,requestConfig)}
+    try{result=await improve(payload,requestConfig,fetch,(name,headers)=>{const sample=rateSnapshot(name,headers);if(sample)rateLimits[name]=sample})}
     finally{activity.record({primary:payload.primary,result,started})}
     send(res, 200, result)
   } catch (e) {

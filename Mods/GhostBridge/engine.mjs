@@ -19,7 +19,7 @@ const parse = text => {
   if (!m || !m[1].trim()) throw new GhostError('Provider returned an invalid Ghost response. Original draft unchanged.')
   return { prompt: m[1].trim(), notes: m[2].trim() }
 }
-async function request(name, config, input, fetcher) {
+async function request(name, config, input, fetcher, observe) {
   const c = config[name]
   if (!c?.key || !c?.model) throw new GhostError(name + ' is not configured.', true)
   const isOpenAI = name === 'openai' || name === 'chatgpt'
@@ -36,6 +36,7 @@ async function request(name, config, input, fetcher) {
   } catch {
     throw new GhostError(name + ' request failed or timed out.', true)
   }
+  try { observe?.(name,response.headers) } catch {} // Observation must not change inference.
   if (!response.ok) throw new GhostError(name + ' returned HTTP ' + response.status + '.', [408,429,500,502,503,504,529].includes(response.status))
   if (c.stream) return parse(await completedResponse(response))
   let data
@@ -47,7 +48,7 @@ async function request(name, config, input, fetcher) {
     : (data.content || []).filter(item => item.type === 'text').map(item => item.text).join('')
   return parse(result)
 }
-export async function improve({ draft, primary, secondary, fallback = false, critique = false }, config, fetcher = fetch) {
+export async function improve({ draft, primary, secondary, fallback = false, critique = false }, config, fetcher = fetch, observe) {
   if (typeof draft !== 'string' || !draft.trim()) throw new GhostError('Type a prompt first, then press Ghost.')
   if (draft.length > 60_000) throw new GhostError('Draft exceeds the local 60,000-character limit.')
   if (!['openai', 'anthropic','chatgpt'].includes(primary)) throw new GhostError('Choose a supported provider.')
@@ -62,11 +63,11 @@ export async function improve({ draft, primary, secondary, fallback = false, cri
   const input = JSON.stringify({ operation: 'rewrite', draft })
   let used = primary, first, fallbackUsed = false
   const notes = []
-  try { first = await request(primary, config, input, fetcher) }
+  try { first = await request(primary, config, input, fetcher, observe) }
   catch (e) {
     if (!fallback || !e.retryable || !available(config)[other]) throw e
     used = other
-    first = await request(used, config, input, fetcher)
+    first = await request(used, config, input, fetcher, observe)
     fallbackUsed = true
     notes.push('The selected provider was unavailable; the authorized alternative was used.')
   }
@@ -77,7 +78,7 @@ export async function improve({ draft, primary, secondary, fallback = false, cri
     if (secret.test(first.prompt)) notes.push('Cross-provider review skipped because the candidate contained a likely secret.')
     else {
       try {
-        result = safeResult(await request(other, config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher))
+        result = safeResult(await request(other, config, JSON.stringify({ operation: 'review and improve', draft, candidate: first.prompt, criteria: 'Preserve all original requirements. Correct omissions, unsupported claims and weak acceptance criteria; return the best complete rewritten prompt.' }), fetcher, observe))
         reviewed = true
       } catch { notes.push('Optional cross-provider review failed; the first valid rewrite was retained.') }
     }

@@ -5,7 +5,8 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  const views=[...document.querySelectorAll('[data-view]')]
  const nav=[...document.querySelectorAll('[data-route]')]
  const targets=new Set(views.map(v=>v.dataset.view))
- let current=editorKey?'draft-heading':'overview',snapshot
+ let current=editorKey?'draft-heading':'overview',snapshot,managementBusy=false
+ const blocked=()=>managementBusy||isBusy()
  const route=hash=>({ 'openai-heading':'connections','claude-heading':'connections','native-heading':'account-heading',collaboration:'routing','': 'overview' }[hash]??(targets.has(hash)?hash:'overview'))
  function navigate(id,write=true){
   current=route(id)
@@ -45,8 +46,9 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   finally{submit.disabled=false}
  })
  $('management-lock').addEventListener('click',async()=>{
-  if(isBusy())return
-  try{await post('/management/lock',{});showLogin()}catch(e){$('dashboard-status').textContent=e.message}
+  if(blocked())return
+  if($('draft').value.trim()&&!confirm('Lock the workspace and discard the unsaved browser draft?'))return
+  try{await post('/management/lock',{});location.reload()}catch(e){$('dashboard-status').textContent=e.message}
  })
  const toggle=$('theme-toggle')
  try{const saved=localStorage.getItem('ghost-theme');if(['dark','light'].includes(saved))document.documentElement.dataset.theme=saved}catch{}
@@ -69,7 +71,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   $('log-empty').textContent=events.length?events.length+' matching events · up to 200 retained':'No matching rewrite events.'
  }
  $('log-filter').addEventListener('change',renderLogs)
- $('clear-logs').addEventListener('click',async()=>{if(isBusy()||!confirm('Clear this process’s activity history and counters?'))return;try{await post('/management/clear-activity',{});await loadConfig()}catch(e){$('log-empty').textContent=e.message}})
+ $('clear-logs').addEventListener('click',async()=>{if(blocked()||!confirm('Clear this process’s activity history and counters?'))return;try{await post('/management/clear-activity',{});await loadConfig()}catch(e){$('log-empty').textContent=e.message}})
  function accounts(){
   if(!snapshot)return
   const a=snapshot.account,q=$('account-search').value.toLowerCase(),items=a.accounts.map(x=>({name:'ChatGPT · '+x.label,status:x.id===a.active?stateLabel(a.status):'Saved registration'}))
@@ -88,12 +90,12 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  function apiFields(){const c=snapshot?.connections[$('api-provider').value];$('api-model').value=c?.model??'';$('api-key').value=''}
  $('api-provider').addEventListener('change',apiFields)
  $('api-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(isBusy())return
+  e.preventDefault();if(blocked())return
   const key=$('api-key').value;$('api-key').value=''
   try{await post('/management/api-config',{provider:$('api-provider').value,model:$('api-model').value,key});await loadConfig();$('api-config-status').textContent='Saved for this process. Verify model access on AI Providers.'}
   catch(e){$('api-config-status').textContent=e.message}
  })
- $('remove-api').addEventListener('click',async()=>{if(isBusy()||!confirm('Remove this API configuration from the running Ghost process?'))return
+ $('remove-api').addEventListener('click',async()=>{if(blocked()||!confirm('Remove this API configuration from the running Ghost process?'))return
   try{await post('/management/api-config',{provider:$('api-provider').value,remove:true});await loadConfig();apiFields();$('api-config-status').textContent='Removed for this process. Environment settings may return on restart.'}catch(e){$('api-config-status').textContent=e.message}
  })
  function render(c){
@@ -110,10 +112,25 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   $('runtime-address').textContent=m.origin;$('runtime-lock').textContent=m.keyRequired?'Management key required':'Local-only mode; management key not configured'
   $('system-version').textContent=b.version;$('system-claude').textContent=b.claudeVersion;$('system-endpoint').textContent=m.origin;$('system-started').textContent=new Date(a.startedAt).toLocaleString()
   const models=c.account.models.map(x=>'ChatGPT · '+x.id)
-  for(const n of ['openai','anthropic'])if(c.connections[n].status==='verified')models.push(names[n]+' · '+c.connections[n].model)
-  $('model-list').replaceChildren(...(models.length?models:['No model access verified yet']).map(x=>el('span',x)))
+  for(const n of ['openai','anthropic']){
+   const api=c.connections[n],cat=m.catalogs[n]
+   $('catalog-'+n).disabled=!c.providers[n]||blocked()
+   if(cat)for(const id of cat.models)models.push(names[n]+' · '+id)
+   if(api.status==='verified')models.push(names[n]+' · '+api.model)
+   const r=m.rateLimits[n]
+   $('rate-'+n).textContent=r?'Last response '+new Date(r.checkedAt).toLocaleString()+' · Requests remaining: '+(r.requests??'not reported')+' · Tokens remaining: '+(r.tokens??'not reported'):'No observed rate-limit headers yet.'
+  }
+  $('model-list').replaceChildren(...(models.length?[...new Set(models)]:['No model access verified yet']).map(x=>el('span',x)))
   if(first)apiFields()
   accounts();skills();renderLogs();syncRoute()
  }
+ for(const name of ['openai','anthropic'])$('catalog-'+name).addEventListener('click',async()=>{
+  if(blocked())return
+  managementBusy=true;$('catalog-openai').disabled=true;$('catalog-anthropic').disabled=true
+  $('catalog-status').textContent='Reading official model catalog…'
+  try{const result=await post('/management/models',{provider:name});await loadConfig();$('catalog-status').textContent=names[name]+': '+result.status+' · '+result.models.length+' entries'}
+  catch(e){$('catalog-status').textContent=e.message}
+  finally{managementBusy=false;if(snapshot)render(snapshot)}
+ })
  return {enter,render,showLogin}
 }
