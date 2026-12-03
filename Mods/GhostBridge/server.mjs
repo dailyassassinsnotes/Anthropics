@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
+import { nativeClaudeStatus,checkOpenAI,connectionSummary } from './provider-status.mjs'
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { available, providers, improve, GhostError } from './engine.mjs'
 const args=process.argv.slice(2)
@@ -16,6 +17,12 @@ let closing=false
 const token = randomBytes(32).toString('hex')
 const config = providers(process.env)
 const store=registrationStore()
+const checks={}
+let native={status:'not-checked'},nativePending
+function refreshNative(){
+  if(!nativePending){native={status:'checking'};nativePending=nativeClaudeStatus().then(value=>{native=value;return value}).finally(()=>{nativePending=null})}
+  return nativePending
+}
 const assets = new Map([
   ['/', ['text/html; charset=utf-8', 'index.html']],
   ['/style.css', ['text/css; charset=utf-8', 'style.css']],
@@ -47,7 +54,7 @@ const server = createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/config') {
     if(!editorAccess(req))return send(res,403,{error:'Invalid editor session.'})
     const account=siwc.info()
-    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,token,editorMode:Boolean(editor)})
+    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor)})
   }
   let url
   try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
@@ -59,7 +66,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || !isToken(req.headers['x-ghost-token']) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
   busy = true
@@ -81,7 +88,13 @@ const server = createServer(async (req, res) => {
       res.once('finish',finishEditor)
       return send(res,200,{saved:req.url==='/editor/save'})
     }
-    if(req.url==='/claude/api-check') return send(res,200,await checkClaudeApi(config.anthropic))
+    if(req.url==='/claude/native-status')return send(res,200,await refreshNative())
+    if(req.url==='/claude/api-check'||req.url==='/openai/api-check'){
+      const name=req.url.startsWith('/claude')?'anthropic':'openai'
+      const result=await (name==='anthropic'?checkClaudeApi:checkOpenAI)(config[name])
+      checks[name]={...result,checkedAt:new Date().toISOString()}
+      return send(res,200,result)
+    }
     if(req.url==='/auth/start') return send(res,200,{url:siwc.start(payload.index??null)})
     if(req.url==='/auth/logout') return send(res,200,{account:await siwc.signOut()})
     const requestConfig={...config}
@@ -100,7 +113,7 @@ server.requestTimeout = 270_000
 server.listen(port, '127.0.0.1', () => {
   host='127.0.0.1:'+server.address().port;origin='http://'+host
   siwc=createSIWC({redirectUri:origin+'/auth/callback',store})
-  if(!editor){console.log('Ghost Bridge: '+origin);return}
+  if(!editor){console.log('Ghost Bridge: '+origin);void refreshNative();return}
   const url=origin+'/#editor='+editor.secret
   console.log('Ghost Codex editor: '+url)
   console.log('Return to Codex after Save or Cancel. Ctrl+C cancels without changing the draft.')

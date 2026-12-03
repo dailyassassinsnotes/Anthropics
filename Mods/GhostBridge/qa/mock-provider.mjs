@@ -1,5 +1,6 @@
 // Loaded only by the QA child process. No outbound network or real credentials.
 globalThis.fetch=async(url,options={})=>{
+  if(url==='https://api.openai.com/v1/models/qa-model')return Response.json({object:'model',id:'qa-model'})
   if(url==='https://api.anthropic.com/v1/models/qa-model')return Response.json({type:'model',id:'qa-model'})
   if(!['https://api.openai.com/v1/responses','https://api.anthropic.com/v1/messages'].includes(url))throw Error('QA prohibits network')
   const body=JSON.parse(options.body)
