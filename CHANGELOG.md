@@ -25,6 +25,10 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 - The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
+### [3.0.0-rc.7] — qualification candidate
+- Adds an original routed dark/light management workspace, optional local login, process-local API settings and sanitized rewrite activity.
+- Exposes real account and packaged skill status without importing third-party credentials or fabricating quota/model data.
+
 ### [3.0.0-rc.6] — qualification candidate
 - Adds an original provider management dashboard, explicit account and API verification states, native Claude login status, and status refresh controls.
 - Preserves shared skills, authorization boundaries, draft editor and existing two-provider collaboration. Native Claude subscription is not an external API route.
