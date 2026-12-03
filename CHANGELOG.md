@@ -25,6 +25,9 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 - The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
+### [3.0.0-rc.9] — qualification candidate
+- Refines management panels against the user's comparison screenshots with functional provider drawer, compact account and OAuth controls, quota filtering, log export and grouped model inventory.
+
 ### [3.0.0-rc.8] — qualification candidate
 - Aligns the original Ghost management interface to the supplied console screenshots, including dedicated Prompt Studio, split matrix login, compact collapsible sidebar and functional filter tabs.
 - Preserves existing provider routes, local authentication, redacted configuration, and Codex editor sessions. No pixel-identical claim.
