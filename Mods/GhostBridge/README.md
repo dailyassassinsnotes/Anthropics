@@ -31,3 +31,7 @@ System Info can refresh official API model catalogs from fixed provider endpoint
 ## RC.8 reference-aligned interface
 
 Reworks the original Ghost management UI to follow the supplied management-console screenshot proportions: split matrix login, compact collapsible icon sidebar, icon toolbar, large dashboard hero, provider and account cards, route tier, quota panels, log tabs, configuration tabs and system model chips. Prompt Studio is a dedicated page at `#/prompt-studio`; legacy hashes still work and Codex editor authorization fragments are preserved. No copied frontend, logos, dependencies or proxy code. Visual reference alignment is not a pixel-identical guarantee; unsupported services are not represented as functioning controls.
+
+## RC.9 screenshot refinement
+
+Adds a real modal provider drawer with existing official API configuration endpoint, compact OAuth tiles, filtered credential cards with provider-level recent rewrite counts, quota filters, compact route tiers, log export, configuration search and diagnostics, and grouped reported model catalogs. Keeps native Claude authentication separate from Bridge inference. Unconfigured records can be shown explicitly. No imported credentials, fake quotas, unsupported gateway policy, or new third-party provider adapters. The drawer clears unsaved keys when closed; settings remain process-local. Prompt Studio and native editor sessions retain their previous behavior.
