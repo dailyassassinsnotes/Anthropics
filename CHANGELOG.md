@@ -17,6 +17,8 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 ## GhostPrompts (`ghost`)
 
 ### [Unreleased]
+- Plain questions stay one to three plain sentences: no role, coverage list, table, format block or check section unless the draft asks for them.
+- Release, push, publish and deploy steps name their exact target and stop for confirmation before a shared or default branch, a tag, a publish or an unnamed deploy target; a spec the AI writes is reviewed before building.
 - Desktop Ghost control is a dropdown again (owner preference): rows Choice (resting), Ghost, Show; the Ghost and Show buttons are removed on the desktop; a terminal keeps buttons.
 - A model reply with no text (the API safety filter stopping the reply) now says so and suggests rewording, instead of "the model sent an empty reply"; Ghost does not retry around the filter.
 - Commands register one by one: the 3.0 skill named "ghost" owns /ghost, and that refusal no longer skips the other commands and the project tips.
