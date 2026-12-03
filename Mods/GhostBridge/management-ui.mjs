@@ -7,13 +7,15 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  const targets=new Set(views.map(v=>v.dataset.view))
  let current=editorKey?'draft-heading':'overview',snapshot,managementBusy=false
  const blocked=()=>managementBusy||isBusy()
- const route=hash=>({ 'openai-heading':'connections','claude-heading':'connections','native-heading':'account-heading',collaboration:'routing','': 'overview' }[hash]??(targets.has(hash)?hash:'overview'))
+ const publicRoutes={overview:'dashboard','quick-start':'quick-start','draft-heading':'prompt-studio',connections:'ai-providers','auth-files':'auth-files','account-heading':'oauth',routing:'routing',quota:'quota',logs:'logs','config-panel':'config',plugins:'plugins',system:'system'}
+ const route=hash=>{hash=hash.replace(/^\//,'');return Object.keys(publicRoutes).find(k=>publicRoutes[k]===hash)??({ 'openai-heading':'connections','claude-heading':'connections','native-heading':'account-heading',collaboration:'routing','': 'overview' }[hash]??(targets.has(hash)?hash:'overview'))}
  function navigate(id,write=true){
   current=route(id)
   for(const view of views)view.hidden=view.dataset.view!==current
   for(const link of nav){if(link.dataset.route===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
-  if(write&&!editorKey&&location.hash!=='#'+current)history.pushState(null,'','#'+current)
+  if(write&&!editorKey&&location.hash!=='#/'+publicRoutes[current])history.pushState(null,'','#/'+publicRoutes[current])
   if(current==='routing')syncRoute()
+  if(current==='config-panel'){for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed','true');$('config-common').hidden=false;$('api-form').hidden=false}
   window.scrollTo(0,0)
  }
  document.addEventListener('click',e=>{
@@ -23,8 +25,9 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  window.addEventListener('popstate',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
  window.addEventListener('hashchange',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
  function showLogin(){
+  if(!editorKey)history.replaceState(null,'','#/login')
   $('workspace').hidden=true;$('management-login').hidden=false;$('login-origin').textContent=location.origin
-  $('management-key').value='';$('management-key').focus()
+  $('management-key').value='';$('management-key').type='password';$('password-toggle').setAttribute('aria-label','Show management key');$('password-toggle').title='Show management key';$('management-key').focus();paintMatrix()
  }
  async function enter(){
   const response=await fetch('/management/session')
@@ -33,6 +36,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   if(!session.authenticated){showLogin();return}
   $('management-login').hidden=true;$('workspace').hidden=false
   navigate(editorKey?'draft-heading':location.hash.slice(1),false)
+  if(!editorKey&&location.hash==='#/login')history.replaceState(null,'','#/dashboard')
   await loadConfig()
  }
  $('management-form').addEventListener('submit',async e=>{
@@ -50,9 +54,27 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   if($('draft').value.trim()&&!confirm('Lock the workspace and discard the unsaved browser draft?'))return
   try{await post('/management/lock',{});location.reload()}catch(e){$('dashboard-status').textContent=e.message}
  })
+ $('password-toggle').addEventListener('click',()=>{const input=$('management-key'),visible=input.type==='password';input.type=visible?'text':'password';$('password-toggle').setAttribute('aria-label',visible?'Hide management key':'Show management key');$('password-toggle').title=visible?'Hide management key':'Show management key'})
+ const collapse=$('sidebar-toggle')
+ const collapsed=value=>{$('workspace').classList.toggle('collapsed',value);collapse.setAttribute('aria-expanded',String(!value));collapse.setAttribute('aria-label',value?'Expand sidebar':'Collapse sidebar');collapse.title=value?'Expand sidebar':'Collapse sidebar'}
+ collapse.addEventListener('click',()=>collapsed(!$('workspace').classList.contains('collapsed')))
+ function paintMatrix(){
+  const canvas=$('login-matrix'),r=canvas.getBoundingClientRect()
+  if(!r.width||!r.height)return
+  const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d)
+  const ctx=canvas.getContext('2d');ctx.scale(d,d);ctx.fillStyle='#000';ctx.fillRect(0,0,r.width,r.height)
+  const step=10,rand=(x,y)=>{const n=Math.sin(x*127.1+y*311.7+37)*43758.5453;return n-Math.floor(n)}
+  for(let y=0;y<r.height;y+=step)for(let x=0;x<r.width;x+=step){
+   const a=x/step,b=y/step,field=Math.sin(a*.17+Math.sin(b*.12)*2.1)+Math.cos(b*.21+Math.cos(a*.13)*2.6)+.48*Math.sin(a*.53+b*.23)
+   if(field<.48||rand(a,b)<.19)continue
+   const fade=Math.min(1,(r.width-x)/(r.width*.18)),v=Math.floor((32+rand(a+7,b+3)*47)*fade)
+   ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x+1,y+1,7,7)
+  }
+ }
+ window.addEventListener('resize',()=>{if(!$('management-login').hidden)paintMatrix()})
  const toggle=$('theme-toggle')
  try{const saved=localStorage.getItem('ghost-theme');if(['dark','light'].includes(saved))document.documentElement.dataset.theme=saved}catch{}
- const themeText=()=>toggle.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'
+ const themeText=()=>{const name=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';toggle.setAttribute('aria-label',name);toggle.title=name}
  themeText()
  toggle.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';themeText();try{localStorage.setItem('ghost-theme',document.documentElement.dataset.theme)}catch{}})
  function syncRoute(){
@@ -66,20 +88,31 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  for(const [a,b] of [['route-primary','provider'],['route-secondary','secondary'],['route-fallback','fallback'],['route-critique','critique']])$(a).addEventListener('change',()=>{const node=$(b);if(node.type==='checkbox')node.checked=$(a).checked;else node.value=$(a).value;node.dispatchEvent(new Event('change'));syncRoute()})
  function renderLogs(){
   if(!snapshot)return
-  const filter=$('log-filter').value,events=snapshot.management.activity.events.filter(x=>filter==='all'||x.outcome===filter)
+  const filter=$('log-filter').value,q=$('log-search').value.toLowerCase(),events=snapshot.management.activity.events.filter(x=>(filter==='all'||x.outcome===filter)&&[names[x.provider],x.outcome,x.fallback?'fallback':'',x.reviewed?'reviewed':'',new Date(x.time).toLocaleString()].join(' ').toLowerCase().includes(q))
+  for(const tab of document.querySelectorAll('[data-log-view]'))tab.setAttribute('aria-pressed',String(tab.dataset.logView===filter))
   $('log-rows').replaceChildren(...events.map(x=>{const row=el('tr');for(const value of [new Date(x.time).toLocaleString(),names[x.provider]??'Invalid route',x.outcome,x.durationMs+' ms',x.fallback?'Fallback':x.reviewed?'Reviewed':'Standard'])row.append(el('td',value));return row}))
   $('log-empty').textContent=events.length?events.length+' matching events · up to 200 retained':'No matching rewrite events.'
  }
  $('log-filter').addEventListener('change',renderLogs)
+ $('log-search').addEventListener('input',renderLogs)
+ for(const tab of document.querySelectorAll('[data-log-view]'))tab.addEventListener('click',()=>{$('log-filter').value=tab.dataset.logView;renderLogs()})
+ for(const id of ['logs-refresh','quota-refresh'])$(id).addEventListener('click',async()=>{if(!blocked())try{await loadConfig()}catch(e){$('dashboard-status').textContent=e.message}})
  $('clear-logs').addEventListener('click',async()=>{if(blocked()||!confirm('Clear this process’s activity history and counters?'))return;try{await post('/management/clear-activity',{});await loadConfig()}catch(e){$('log-empty').textContent=e.message}})
+ let accountFilter='all'
  function accounts(){
   if(!snapshot)return
-  const a=snapshot.account,q=$('account-search').value.toLowerCase(),items=a.accounts.map(x=>({name:'ChatGPT · '+x.label,status:x.id===a.active?stateLabel(a.status):'Saved registration'}))
-  items.push({name:'Claude Code',status:stateLabel(snapshot.connections.nativeClaude.status)})
-  for(const name of ['openai','anthropic'])items.push({name:names[name],status:stateLabel(snapshot.connections[name].status)})
-  $('account-list').replaceChildren(...items.filter(x=>(x.name+' '+x.status).toLowerCase().includes(q)).map(x=>{const card=el('article',undefined,'provider-card');card.append(el('h3',x.name),el('p',x.status,'detail'));return card}))
+  const a=snapshot.account,q=$('account-search').value.toLowerCase(),state=$('account-state').value,items=a.accounts.map(x=>({name:'ChatGPT · '+x.label,kind:'chatgpt',active:x.id===a.active&&a.status==='connected',status:x.id===a.active?stateLabel(a.status):'Saved registration'}))
+  items.push({name:'Claude Code',kind:'nativeClaude',status:stateLabel(snapshot.connections.nativeClaude.status),active:snapshot.connections.nativeClaude.status==='signed-in'})
+  for(const name of ['openai','anthropic'])items.push({name:names[name],kind:'api',status:stateLabel(snapshot.connections[name].status),active:snapshot.connections[name].status==='verified'})
+  $('account-count').textContent=items.length+' account / provider records · '+items.filter(x=>x.active).length+' authenticated or verified'
+  const filtered=items.filter(x=>(accountFilter==='all'||x.kind===accountFilter)&&(state==='all'||x.active===(state==='active'))&&(x.name+' '+x.status).toLowerCase().includes(q))
+  $('account-list').replaceChildren(...filtered.map(x=>{const card=el('article',undefined,'provider-card');const badge=el('span',x.status,'state');badge.dataset.tone=x.active?'good':'neutral';const link=el('a','Manage','action');link.href=x.kind==='api'?'#config-panel':'#account-heading';card.append(el('h3',x.name),badge,el('p',x.active?'Authenticated or verified at last check':'No verified active access','detail'),link);return card}))
+  if(!filtered.length)$('account-list').append(el('p','No matching account records.','fine'))
  }
  $('account-search').addEventListener('input',accounts)
+ $('account-state').addEventListener('change',accounts)
+ for(const tab of document.querySelectorAll('[data-account-filter]'))tab.addEventListener('click',()=>{accountFilter=tab.dataset.accountFilter;for(const t of document.querySelectorAll('[data-account-filter]'))t.setAttribute('aria-pressed',String(t===tab));accounts()})
+ for(const tab of document.querySelectorAll('[data-config-view]'))tab.addEventListener('click',()=>{for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed',String(t===tab));$('config-common').hidden=tab.dataset.configView!=='common';$('api-form').hidden=tab.dataset.configView!=='api'})
  function skills(){
   if(!snapshot)return
   const q=$('skill-search').value.toLowerCase(),list=snapshot.management.bundle.skills
@@ -102,7 +135,8 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   const first=!snapshot;snapshot=c
   const m=c.management,a=m.activity,b=m.bundle
   $('management-lock').hidden=!m.keyRequired||c.editorMode
-  $('dashboard-version').textContent=b.version+' · Local service connected'
+  $('dashboard-version').textContent=b.version+' · Connected'
+  if(!c.editorMode){const headline=$('headline');headline.replaceChildren(document.createTextNode(a.total?'Activity recorded':'Quiet for now'),el('span','.','hero-period'))}
   $('metric-total').textContent=a.total;$('metric-outcomes').textContent=a.success+' success · '+a.failed+' failure'
   $('metric-rate').textContent=a.total?Math.round(a.success/a.total*100)+'%':'—'
   $('metric-routes').textContent=Object.values(c.providers).filter(Boolean).length
