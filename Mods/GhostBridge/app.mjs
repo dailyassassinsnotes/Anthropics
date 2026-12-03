@@ -1,12 +1,9 @@
+import { setupManagement } from './management-ui.mjs'
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
 let config, undo, running = false, editorEnding=false
 const editorKey=new URLSearchParams(location.hash.slice(1)).get('editor')
 const editorHeaders=editorKey?{'X-Ghost-Editor':editorKey}:{}
-// In draft-editor mode preserve the authorization fragment during in-page navigation.
-if(editorKey)for(const link of document.querySelectorAll('a[href^="#"]'))link.addEventListener('click',event=>{
- event.preventDefault();document.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView()
-})
 const sync = () => { ghost.disabled = editorEnding || running || statusBusy || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding }
 let authBusy=false, timer, nativeTimer, statusBusy=false
 const statusNames={connected:'Connected',configured:'Configured — unverified',verified:'Model access verified','signed-in':'Signed in (native)','signed-out':'Signed out','not-configured':'Not configured','not-installed':'CLI not found','not-checked':'Not checked',checking:'Checking…',disconnected:'Disconnected',pending:'Awaiting login',exchanging:'Authorizing',expired:'Expired','renewal-needed':'Renewal needed','catalog-unavailable':'No model catalog','consent-required':'Consent required','authorization-denied':'Access denied','connection-failed':'Connection failed','model-unavailable':'Model unavailable','check-failed':'Check failed',error:'Authorization failed','request-failed':'Request failed','invalid-model':'Invalid model','invalid-response':'Invalid response'}
@@ -31,7 +28,9 @@ function renderConnections(){
 const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
 async function loadConfig() {
   const res=await fetch('/config',{headers:editorHeaders})
+  if(res.status===401){management.showLogin();throw new Error('Management login required.')}
   if(!res.ok)throw new Error('Cannot reach local Ghost service.')
+  const first=!config
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
   config=await res.json()
   const a=config.account
@@ -56,11 +55,14 @@ async function loadConfig() {
   $('logout').disabled=authBusy||running||['disconnected','expired'].includes(a.status)
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
   renderConnections()
+  management.render(config)
+  if(first)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'
   sync()
 }
 async function post(path,payload) {
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token,...editorHeaders},body:JSON.stringify(payload)})
   const result=await response.json()
+  if(response.status===401)management.showLogin()
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
 }
@@ -84,16 +86,17 @@ $('logout').addEventListener('click',async()=>{
   finally{authBusy=false;$('login').disabled=false}
 })
 provider.addEventListener('change',()=>{for(const option of secondary.options)option.disabled=option.value!==''&&(!config.providers[option.value]||option.value===provider.value);if(secondary.value===provider.value)secondary.value=''})
-try{await loadConfig();if(config.editorMode){
+const management=setupManagement({editorKey,loadConfig,post,getConfig:()=>config,isBusy:()=>running||statusBusy||authBusy||editorEnding,stateLabel})
+try{await management.enter();if(config?.editorMode){
   const initial=await post('/editor/read',{});draft.value=initial.draft
   $('editor-actions').hidden=false;$('editor-hint').hidden=false
   document.title='Ghost — Codex Draft Editor'
   $('headline').textContent='Improve your Codex draft.'
-}status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
+}if(config)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
 sync()
 draft.addEventListener('input', sync)
 ghost.addEventListener('click', async () => {
-  if (running||editorEnding||statusBusy) return
+  if (running||editorEnding||statusBusy||authBusy||!config) return
   const original = draft.value
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
