@@ -15,3 +15,7 @@ Registry now tracks 19 GitHub repositories (seven defensive-only). See [product 
 ## RC.4 runtime independence
 
 `upstream.json` is a development-only monitoring registry, not a source of prompt text. The watcher and registry consistency checks use it; the Claude, Codex and Bridge rewrite paths use packaged local skills. The product research summary omits external website URLs by maintainer preference. A standalone Bridge test verifies the local library works with a mocked model provider even when the entire research directory is absent. Real inference still requires authorized model access.
+
+## RC.5 capability coverage
+
+The development-only capability inventory groups exact duplicate blobs and labels each candidate pending or excerpt-reviewed. The adaptation ledger links only reviewed excerpts to original local skills; it does not imply every source file was read or reproduced. The 11 inventoried repositories contain 2,319 candidate Markdown paths and 2,142 distinct blobs counted per repository; 19 excerpts were reviewed in this pass. Seven defensive-only sources and the provider-reference source have no new prompt-body review in this inventory. The inventory uses a limited filename/path filter, not a claim of exhaustive discovery. Pending items require individual review, scope and license checks before adaptation. No upstream content runs in Ghost and no source links are inserted in ordinary optimized prompts. Live benchmark and release qualification remain separate.

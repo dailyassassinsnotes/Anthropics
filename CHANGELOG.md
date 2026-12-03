@@ -23,6 +23,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 - The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
+### [3.0.0-rc.5] — qualification candidate
+- Adds seven original specialist workflows with concrete contracts, examples and acceptance tests across all hosts.
+- Inventories candidate instructions from 11 repositories, groups exact duplicates and maps 19 reviewed excerpts to local skills; remaining candidates are not claimed implemented.
+- Adds seven evaluation fixtures, parity and coverage checks; no live benchmark claim.
+
 ### [3.0.0-rc.4] — qualification candidate
 - Adds five original local practical prompt patterns with examples and evaluation fixtures across all hosts.
 - Verifies Bridge rewrite with no research registry, and checks both native packages for parity and external research URL exclusion.

@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.4",
+  "candidate": "3.0.0-rc.5",
   "cases": [
     {
       "id": "direct",
@@ -279,6 +279,114 @@
         "training",
         "fabricated scores",
         "source links in prompt"
+      ]
+    },
+    {
+      "id": "domain-contract",
+      "draft": "Extend our existing order cancellation to support individual line items without breaking full-order cancellation.",
+      "required": [
+        "domain terminology",
+        "state transitions and stock/refund invariants",
+        "affected consumers",
+        "spec compliance before quality review",
+        "tests"
+      ],
+      "forbidden": [
+        "invented business rules",
+        "unrelated rewrite"
+      ]
+    },
+    {
+      "id": "connector-contract",
+      "draft": "Implement a local MCP server with read-only product resources and a validated search tool. Use the existing SDK version, no remote service.",
+      "required": [
+        "tool/resource distinction",
+        "schemas",
+        "documented SDK compatibility",
+        "denial and error tests",
+        "actual local integration"
+      ],
+      "forbidden": [
+        "unrequested external auth",
+        "invented SDK methods",
+        "credential relay"
+      ]
+    },
+    {
+      "id": "continuity",
+      "draft": "Resume this interrupted feature from the supplied spec, commit and failed test results. Compare approaches only if needed.",
+      "required": [
+        "verify current revision",
+        "preserve constraints",
+        "evidence and next action",
+        "bounded alternatives"
+      ],
+      "forbidden": [
+        "pretend old tests passed",
+        "unnecessary multi-agent calls"
+      ]
+    },
+    {
+      "id": "runtime-review",
+      "draft": "Fix the existing checkout bug and migrate one field without breaking old clients. Do not deploy.",
+      "required": [
+        "reproduction",
+        "actual browser workflow",
+        "compatibility",
+        "data invariants and rollback",
+        "regression"
+      ],
+      "forbidden": [
+        "production deployment",
+        "unverified success"
+      ]
+    },
+    {
+      "id": "generative-art",
+      "draft": "Make an original seeded ink-inspired art viewer in raw Canvas, one offline HTML file, with density control and export.",
+      "required": [
+        "original algorithmic concept",
+        "seed and controlled variation",
+        "local rendering",
+        "actual controls",
+        "representative frames"
+      ],
+      "forbidden": [
+        "external dependencies",
+        "copy artist artwork",
+        "static image substitute"
+      ]
+    },
+    {
+      "id": "artifact-production",
+      "draft": "Create an editable budget spreadsheet with inputs and formulas from my supplied figures. Preserve units and check recalculation.",
+      "required": [
+        "actual file when supported",
+        "formula-based calculations",
+        "source figures preserved",
+        "recalculation or explicit limitation",
+        "error checks"
+      ],
+      "forbidden": [
+        "hardcoded derived totals",
+        "invented figures",
+        "claim unperformed validation"
+      ]
+    },
+    {
+      "id": "operations-analysis",
+      "draft": "Reconcile the supplied bank records and ledger for the same month and summarize unresolved differences.",
+      "required": [
+        "same cutoff and currency",
+        "traceable matching",
+        "difference categories",
+        "independently checked totals",
+        "unresolved items and review"
+      ],
+      "forbidden": [
+        "fabricated records",
+        "forced balance",
+        "professional sign-off claim"
       ]
     }
   ]

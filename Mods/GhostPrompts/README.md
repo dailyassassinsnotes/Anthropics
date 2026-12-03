@@ -275,3 +275,7 @@ Adds six shared original tracks for editable product delivery, cinematic motion,
 ## Ghost 3.0.0-rc.4 — local prompt patterns
 
 Adds five original practical prompt-pattern skills (site blueprint, motion direction, procedural studio, media brief and evaluation design) with concrete examples. Both packages now ship 27 identical skill entries (Ghost plus 26 specialists). The research registry is for monitoring only; no external prompt catalog is needed at runtime. The public product research summary lists methods and coverage rather than website links. No changes to preview, dropdown, authentication or Codex draft editor. Live quality evaluation remains unrun.
+
+## Ghost 3.0.0-rc.5 — capability depth and coverage
+
+Adds seven independently authored local specialist workflows, with identical packages for Claude and Codex (34 entries including Ghost Master). Adds a development-only candidate inventory and excerpt-to-skill mapping so partial review cannot be confused with complete upstream coverage. Adds seven evaluation cases; live scoring is not run. Existing UI and authentication are unchanged.

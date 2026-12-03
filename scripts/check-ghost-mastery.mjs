@@ -16,7 +16,7 @@ const manifest = JSON.parse(read('Mods/GhostCodex/.codex-plugin/plugin.json'))
 assert.equal(manifest.skills, './skills/')
 const marketplace = JSON.parse(read('.agents/plugins/marketplace.json'))
 assert.equal(marketplace.plugins[0].source.path, './Mods/GhostCodex')
-for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab","site-blueprint","motion-direction","procedural-studio","media-brief","evaluation-design"]) {
+for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab","site-blueprint","motion-direction","procedural-studio","media-brief","evaluation-design","domain-contract","connector-contract","continuity","runtime-review","generative-art","artifact-production","operations-analysis"]) {
   const skill = read('Mods/GhostCodex/skills/ghost-' + id + '/SKILL.md')
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
@@ -48,10 +48,10 @@ const portablePaths=pathsUnder('Mods/GhostCodex/skills')
 const nativePaths=pathsUnder('Mods/GhostPrompts/skills')
 assert.deepEqual(nativePaths,portablePaths)
 for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+name),read('Mods/GhostCodex/skills/'+name))
-assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,27)
+assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,34)
 for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
 assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
-console.log('Both native plugin packages contain all 27 identical skill entry points and full shared completion contract.')
+console.log('Both native plugin packages contain all 34 identical skill entry points and full shared completion contract.')
 assert.ok(catalog.includes("PRODUCT EXPERIENCE AND EDITABLE DELIVERY"))
 assert.ok(catalog.includes("CINEMATIC MOTION AND MEDIA PRODUCTION"))
 assert.ok(catalog.includes("AUTHORIZED SOFTWARE UNDERSTANDING"))
@@ -73,3 +73,42 @@ for (const text of [catalog, ...nativePaths.map(name=>read('Mods/GhostPrompts/sk
   assert.ok(!/https?:\/\/(?:[\w-]+\.)?(?:uichemy\.com|youmind\.com|b12\.io|dribbble\.com|promptbase\.com|huggingface\.co)\b/i.test(text), 'Research source URL leaked into runtime skills')
 }
 for (const file of ['Mods/GhostPrompts/hooks/core.ts','Mods/GhostBridge/engine.mjs']) assert.ok(!read(file).includes('upstream.json'), 'Runtime must not read monitoring registry')
+assert.ok(catalog.includes("DOMAIN CONTRACT AND SPECIFICATION REVIEW"))
+assert.ok(catalog.includes("API AND CONNECTOR CONTRACT ENGINEERING"))
+assert.ok(catalog.includes("CONTEXT CONTINUITY AND BOUNDED EXPLORATION"))
+assert.ok(catalog.includes("REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION"))
+assert.ok(catalog.includes("ORIGINAL GENERATIVE ART AND BRAND PRODUCTION"))
+assert.ok(catalog.includes("EDITABLE DOCUMENT AND DATA ARTIFACT PRODUCTION"))
+assert.ok(catalog.includes("PROFESSIONAL OPERATIONS AND QUANTITATIVE ANALYSIS"))
+
+const inventory = JSON.parse(read('Mods/GhostPrompts/research/capability-inventory.json'))
+const mapping = JSON.parse(read('Mods/GhostPrompts/research/capability-adaptations.json'))
+assert.equal(inventory.records.length,upstream.sources.length)
+const reviewedKeys = new Set()
+for (const [i, record] of inventory.records.entries()) {
+  assert.equal(record.id,'R'+String(i+1).padStart(2,'0'))
+  // Inventory is a historical snapshot. A newer pin is a review gap, not a false claim of review.
+  assert.match(record.revision,/^[a-f0-9]{40}$/)
+  assert.equal(record.mode==='defensive-only',upstream.sources[i].reviewMode==='defensive-only')
+  if(record.mode!=='adaptation') { assert.equal(record.files.length,0); continue }
+  assert.equal(record.files.length,record.uniqueBlobs)
+  assert.equal(record.files.flatMap(x=>x.paths).length,record.candidatePaths)
+  assert.equal(new Set(record.files.map(x=>x.blob)).size,record.uniqueBlobs)
+  for (const file of record.files) {
+    assert.match(file.blob,/^[a-f0-9]{40}$/)
+    assert.ok(['pending','excerpt-reviewed'].includes(file.status))
+    assert.equal(file.status==='excerpt-reviewed',file.reviewedPaths.length>0)
+    for(const p of file.reviewedPaths) {assert.ok(file.paths.includes(p));reviewedKeys.add(record.id+':'+p)}
+  }
+}
+const covered = new Set()
+for(const item of mapping.items) {
+  const key=item.source+':'+item.path
+  assert.ok(reviewedKeys.has(key),'Unreviewed source cannot be marked adapted')
+  assert.ok(!covered.has(key),'Duplicate adaptation record')
+  covered.add(key)
+  assert.ok(item.skills.length>0)
+  for(const skill of item.skills) assert.ok(portablePaths.includes(skill+'/SKILL.md'))
+}
+assert.deepEqual(covered,reviewedKeys)
+console.log('Coverage audit: '+reviewedKeys.size+' reviewed excerpts mapped to local skill files; remaining candidates are pending, not implemented.')

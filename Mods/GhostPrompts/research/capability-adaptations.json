@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "scope": "19 reviewed excerpts in this pass; independent method adaptations, not whole source file coverage",
+  "items": [
+    {
+      "source": "R01",
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "skills": [
+        "ghost-domain-contract"
+      ],
+      "method": "Resolved domain terminology, invariant examples, and separation of domain vocabulary and architectural choices."
+    },
+    {
+      "source": "R01",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "skills": [
+        "ghost-continuity"
+      ],
+      "method": "Minimal handoff, artifact references, state verification and redaction."
+    },
+    {
+      "source": "R02",
+      "path": "agents/writ-reviewer.md",
+      "skills": [
+        "ghost-domain-contract",
+        "ghost-delivery"
+      ],
+      "method": "Requirements compliance before code-quality review; missing context cannot pass."
+    },
+    {
+      "source": "R03",
+      "path": ".agents/skills/mcp-server-patterns/SKILL.md",
+      "skills": [
+        "ghost-connector-contract"
+      ],
+      "method": "Action/resource/template separation, transport contracts and SDK verification."
+    },
+    {
+      "source": "R03",
+      "path": ".agents/skills/context-and-decisions/SKILL.md",
+      "skills": [
+        "ghost-continuity",
+        "ghost-domain-contract"
+      ],
+      "method": "Stable domain terms separated from decisions and work status."
+    },
+    {
+      "source": "R04",
+      "path": ".claude/skills/banner-design/SKILL.md",
+      "skills": [
+        "ghost-generative-art"
+      ],
+      "method": "Format-aware campaign layout, brand, safe zones and variants."
+    },
+    {
+      "source": "R05",
+      "path": "skills/adhd/SKILL.md",
+      "skills": [
+        "ghost-continuity",
+        "ghost-exploration"
+      ],
+      "method": "Gate costly exploration on meaningful alternatives and consequence; no mandatory parallel calls."
+    },
+    {
+      "source": "R06",
+      "path": "skills/i-have-adhd/SKILL.md",
+      "skills": [
+        "ghost-continuity",
+        "ghost-focus"
+      ],
+      "method": "Actionable communication and continuity without diagnosis or rigid mode."
+    },
+    {
+      "source": "R07",
+      "path": "skills/ponytail-audit/SKILL.md",
+      "skills": [
+        "ghost-runtime-review",
+        "ghost-lean"
+      ],
+      "method": "Trace high-impact data flows, distinguish audit from modifications, prioritize actual risks."
+    },
+    {
+      "source": "R08",
+      "path": "skills/algorithmic-art/SKILL.md",
+      "skills": [
+        "ghost-generative-art"
+      ],
+      "method": "Express original art direction in algorithms, controlled variation and reproducible output."
+    },
+    {
+      "source": "R08",
+      "path": "skills/xlsx/SKILL.md",
+      "skills": [
+        "ghost-artifact-production"
+      ],
+      "method": "Editable formulas and format-appropriate validation."
+    },
+    {
+      "source": "R08",
+      "path": "skills/pptx/SKILL.md",
+      "skills": [
+        "ghost-artifact-production"
+      ],
+      "method": "Structured presentation files, template fidelity and render checks."
+    },
+    {
+      "source": "R09",
+      "path": "finance/skills/reconciliation/SKILL.md",
+      "skills": [
+        "ghost-operations-analysis"
+      ],
+      "method": "Aligned cutoff comparisons, discrepancy classification and independent reconciliation."
+    },
+    {
+      "source": "R09",
+      "path": "data/skills/statistical-analysis/SKILL.md",
+      "skills": [
+        "ghost-operations-analysis"
+      ],
+      "method": "Distribution-aware summaries, uncertainty and outlier treatment."
+    },
+    {
+      "source": "R09",
+      "path": "customer-support/skills/ticket-triage/SKILL.md",
+      "skills": [
+        "ghost-operations-analysis"
+      ],
+      "method": "Symptoms, impact, urgency and routing from verified context."
+    },
+    {
+      "source": "R09",
+      "path": "marketing/skills/seo-audit/SKILL.md",
+      "skills": [
+        "ghost-operations-analysis",
+        "ghost-web"
+      ],
+      "method": "Technical and content SEO assessment with prioritized evidence."
+    },
+    {
+      "source": "R18",
+      "path": "skills/karpathy-guidelines/SKILL.md",
+      "skills": [
+        "ghost-continuity",
+        "ghost-lean"
+      ],
+      "method": "Explicit assumptions, narrow edits and verifiable outcomes."
+    },
+    {
+      "source": "R19",
+      "path": "skills/browser-testing-with-devtools/SKILL.md",
+      "skills": [
+        "ghost-runtime-review"
+      ],
+      "method": "DOM, console, network and rendered interaction evidence."
+    },
+    {
+      "source": "R19",
+      "path": "skills/deprecation-and-migration/SKILL.md",
+      "skills": [
+        "ghost-runtime-review"
+      ],
+      "method": "Consumer compatibility, transition strategy and safe retirement."
+    }
+  ]
+}
