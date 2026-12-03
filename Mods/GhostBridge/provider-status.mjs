@@ -17,7 +17,8 @@ export function nativeClaudeStatus({exec=execFile,platform=process.platform,cloc
         if(data?.loggedIn===false)return done({status:'signed-out'})
         if(error||data?.loggedIn!==true)return done({status:'check-failed'})
         const method=['claude.ai','oauth_token','api_key','api_key_helper','third_party'].includes(data.authMethod)?data.authMethod:'unknown'
-        const plan=['free','pro','max','team','enterprise'].includes(data.subscriptionType)?data.subscriptionType:null
+        const reportedPlan=data.subscriptionType??data.planTier
+        const plan=['free','pro','max','team','enterprise'].includes(reportedPlan)?reportedPlan:null
         return done({status:'signed-in',method,plan})
       })
     }catch{return done({status:'check-failed'})}
