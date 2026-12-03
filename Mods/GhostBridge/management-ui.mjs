@@ -8,19 +8,19 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  let current=editorKey?'draft-heading':'overview',snapshot,managementBusy=false
  const blocked=()=>managementBusy||isBusy()
  const publicRoutes={overview:'dashboard','quick-start':'quick-start','draft-heading':'prompt-studio',connections:'ai-providers','auth-files':'auth-files','account-heading':'oauth',routing:'routing',quota:'quota',logs:'logs','config-panel':'config',plugins:'plugins',system:'system'}
- const route=hash=>{hash=hash.replace(/^\//,'');return Object.keys(publicRoutes).find(k=>publicRoutes[k]===hash)??({ 'openai-heading':'connections','claude-heading':'connections','native-heading':'account-heading',collaboration:'routing','': 'overview' }[hash]??(targets.has(hash)?hash:'overview'))}
+ const route=hash=>{hash=hash.replace(/^\//,'');const aliases={'openai-heading':'connections','claude-heading':'connections','native-heading':'account-heading',collaboration:'routing','':'overview'};return Object.keys(publicRoutes).find(k=>publicRoutes[k]===hash)??(Object.hasOwn(aliases,hash)?aliases[hash]:targets.has(hash)?hash:'overview')}
  function navigate(id,write=true){
   current=route(id)
   for(const view of views)view.hidden=view.dataset.view!==current
   for(const link of nav){if(link.dataset.route===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
   if(write&&!editorKey&&location.hash!=='#/'+publicRoutes[current])history.pushState(null,'','#/'+publicRoutes[current])
   if(current==='routing')syncRoute()
-  if(current==='config-panel'){for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed','true');$('config-common').hidden=false;$('api-form').hidden=false}
+  if(current==='config-panel')setConfigView('common')
   window.scrollTo(0,0)
  }
  document.addEventListener('click',e=>{
   const link=e.target.closest('a[href^="#"]');if(!link)return
-  e.preventDefault();navigate(link.getAttribute('href').slice(1))
+  e.preventDefault();navigate(link.getAttribute('href').slice(1));if(link.hasAttribute('data-open-api'))setConfigView('api')
  })
  window.addEventListener('popstate',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
  window.addEventListener('hashchange',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
@@ -104,15 +104,18 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   const a=snapshot.account,q=$('account-search').value.toLowerCase(),state=$('account-state').value,items=a.accounts.map(x=>({name:'ChatGPT · '+x.label,kind:'chatgpt',active:x.id===a.active&&a.status==='connected',status:x.id===a.active?stateLabel(a.status):'Saved registration'}))
   items.push({name:'Claude Code',kind:'nativeClaude',status:stateLabel(snapshot.connections.nativeClaude.status),active:snapshot.connections.nativeClaude.status==='signed-in'})
   for(const name of ['openai','anthropic'])items.push({name:names[name],kind:'api',status:stateLabel(snapshot.connections[name].status),active:snapshot.connections[name].status==='verified'})
-  $('account-count').textContent=items.length+' account / provider records · '+items.filter(x=>x.active).length+' authenticated or verified'
+  const count=items.filter(x=>x.active).length
+  $('account-count').textContent=items.length+' account / provider records · '+count+' authenticated or verified'
+  $('auth-nav-count').textContent=count;$('auth-nav-count').hidden=count===0
   const filtered=items.filter(x=>(accountFilter==='all'||x.kind===accountFilter)&&(state==='all'||x.active===(state==='active'))&&(x.name+' '+x.status).toLowerCase().includes(q))
-  $('account-list').replaceChildren(...filtered.map(x=>{const card=el('article',undefined,'provider-card');const badge=el('span',x.status,'state');badge.dataset.tone=x.active?'good':'neutral';const link=el('a','Manage','action');link.href=x.kind==='api'?'#config-panel':'#account-heading';card.append(el('h3',x.name),badge,el('p',x.active?'Authenticated or verified at last check':'No verified active access','detail'),link);return card}))
+  $('account-list').replaceChildren(...filtered.map(x=>{const card=el('article',undefined,'provider-card');const badge=el('span',x.status,'state');badge.dataset.tone=x.active?'good':'neutral';const link=el('a','Manage','action');link.href=x.kind==='api'?'#config-panel':'#account-heading';if(x.kind==='api')link.setAttribute('data-open-api','');card.append(el('h3',x.name),badge,el('p',x.active?'Authenticated or verified at last check':'No verified active access','detail'),link);return card}))
   if(!filtered.length)$('account-list').append(el('p','No matching account records.','fine'))
  }
  $('account-search').addEventListener('input',accounts)
  $('account-state').addEventListener('change',accounts)
  for(const tab of document.querySelectorAll('[data-account-filter]'))tab.addEventListener('click',()=>{accountFilter=tab.dataset.accountFilter;for(const t of document.querySelectorAll('[data-account-filter]'))t.setAttribute('aria-pressed',String(t===tab));accounts()})
- for(const tab of document.querySelectorAll('[data-config-view]'))tab.addEventListener('click',()=>{for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed',String(t===tab));$('config-common').hidden=tab.dataset.configView!=='common';$('api-form').hidden=tab.dataset.configView!=='api'})
+ function setConfigView(view){for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed',String(t.dataset.configView===view));$('config-common').hidden=view!=='common';$('api-form').hidden=view!=='api';$('config-source').hidden=view!=='source'}
+ for(const tab of document.querySelectorAll('[data-config-view]'))tab.addEventListener('click',()=>setConfigView(tab.dataset.configView))
  function skills(){
   if(!snapshot)return
   const q=$('skill-search').value.toLowerCase(),list=snapshot.management.bundle.skills
@@ -143,7 +146,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   $('metric-keys').textContent=['openai','anthropic'].filter(x=>c.providers[x]).length
   $('metric-models').textContent=c.account.models.length
   $('dashboard-connections').replaceChildren(...Object.entries(c.connections).map(([id,v])=>{const card=el('article',undefined,'provider-card');card.append(el('h3',names[id]),el('p',stateLabel(v.status),'detail'));const a=el('a','Manage','action');a.href=id==='chatgpt'||id==='nativeClaude'?'#account-heading':'#connections';card.append(a);return card}))
-  $('runtime-address').textContent=m.origin;$('runtime-lock').textContent=m.keyRequired?'Management key required':'Local-only mode; management key not configured'
+  $('runtime-address').textContent=m.origin;$('runtime-port').textContent=new URL(m.origin).port;$('config-json').textContent=JSON.stringify({host:'127.0.0.1',port:Number(new URL(m.origin).port),managementKeyRequired:m.keyRequired,providers:{openai:{configured:c.providers.openai,model:c.connections.openai.model},anthropic:{configured:c.providers.anthropic,model:c.connections.anthropic.model},chatgpt:{available:c.providers.chatgpt}},storage:'process-local'},null,2);$('runtime-lock').textContent=m.keyRequired?'Management key required':'Local-only mode; management key not configured'
   $('system-version').textContent=b.version;$('system-claude').textContent=b.claudeVersion;$('system-endpoint').textContent=m.origin;$('system-started').textContent=new Date(a.startedAt).toLocaleString()
   const models=c.account.models.map(x=>'ChatGPT · '+x.id)
   for(const n of ['openai','anthropic']){
