@@ -3,8 +3,31 @@ const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $
 let config, undo, running = false, editorEnding=false
 const editorKey=new URLSearchParams(location.hash.slice(1)).get('editor')
 const editorHeaders=editorKey?{'X-Ghost-Editor':editorKey}:{}
-const sync = () => { ghost.disabled = editorEnding || running || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding }
-let authBusy=false, timer
+// In draft-editor mode preserve the authorization fragment during in-page navigation.
+if(editorKey)for(const link of document.querySelectorAll('a[href^="#"]'))link.addEventListener('click',event=>{
+ event.preventDefault();document.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView()
+})
+const sync = () => { ghost.disabled = editorEnding || running || statusBusy || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding }
+let authBusy=false, timer, nativeTimer, statusBusy=false
+const statusNames={connected:'Connected',configured:'Configured — unverified',verified:'Model access verified','signed-in':'Signed in (native)','signed-out':'Signed out','not-configured':'Not configured','not-installed':'CLI not found','not-checked':'Not checked',checking:'Checking…',disconnected:'Disconnected',pending:'Awaiting login',exchanging:'Authorizing',expired:'Expired','renewal-needed':'Renewal needed','catalog-unavailable':'No model catalog','consent-required':'Consent required','authorization-denied':'Access denied','connection-failed':'Connection failed','model-unavailable':'Model unavailable','check-failed':'Check failed',error:'Authorization failed','request-failed':'Request failed','invalid-model':'Invalid model','invalid-response':'Invalid response'}
+const stateLabel=s=>statusNames[s]??'Unknown'
+function renderConnections(){
+ const c=config?.connections;if(!c)return
+ for(const name of ['chatgpt','openai','anthropic','nativeClaude']){
+  const value=c[name],state=$('state-'+name),detail=$('detail-'+name)
+  state.textContent=stateLabel(value.status)
+  state.dataset.tone=['connected','verified','signed-in'].includes(value.status)?'good':['error','authorization-denied','connection-failed','check-failed','request-failed'].includes(value.status)?'bad':['configured','renewal-needed','pending','exchanging','expired','consent-required','catalog-unavailable'].includes(value.status)?'warn':'neutral'
+  const checked=value.checkedAt?' · Checked '+new Date(value.checkedAt).toLocaleTimeString():''
+  detail.textContent=name==='chatgpt'?value.models+' available models · '+value.registered+' saved registration(s)':name==='nativeClaude'?(value.method?value.method+(value.plan?' · '+value.plan:'')+' · ':'')+'Native only; not usable as a Bridge API'+checked:(value.model||'No key/model configured')+checked+' · Separate API billing'
+ }
+ $('native-status').textContent=stateLabel(c.nativeClaude.status)+(c.nativeClaude.method?' — '+c.nativeClaude.method:'')+(c.nativeClaude.checkedAt?' · '+new Date(c.nativeClaude.checkedAt).toLocaleTimeString():'')
+ $('connection-count').textContent=Object.values(config.providers).filter(Boolean).length+' selectable rewrite route(s)'
+ $('dashboard-status').textContent='Local service online · status from this running Ghost process'
+ $('native-check').disabled=running||statusBusy||config.editorMode
+ $('refresh-status').disabled=running||statusBusy||editorEnding
+ $('openai-check').disabled=running||statusBusy||!config.providers.openai
+ if(c.nativeClaude.status==='checking'&&!nativeTimer&&!editorEnding){nativeTimer=setTimeout(()=>{nativeTimer=undefined;loadConfig().catch(()=>{})},1500)}
+}
 const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
 async function loadConfig() {
   const res=await fetch('/config',{headers:editorHeaders})
@@ -13,7 +36,12 @@ async function loadConfig() {
   config=await res.json()
   const a=config.account
   $('claude-check').disabled=running||!config.providers.anthropic
-  for(const option of provider.options) option.disabled=!config.providers[option.value]
+  const names={chatgpt:'ChatGPT plan',openai:'OpenAI API',anthropic:'Anthropic API'}
+  for(const option of provider.options) {
+    option.disabled=!config.providers[option.value]
+    option.textContent=names[option.value]+' · '+stateLabel(config.connections[option.value].status)
+  }
+  for(const option of secondary.options)if(option.value)option.textContent=names[option.value]+' · '+stateLabel(config.connections[option.value].status)
   const choices=Object.keys(config.providers).filter(x=>config.providers[x])
   provider.value=choices.includes(old)?old:(choices[0]??'')
   for(const option of secondary.options) option.disabled=option.value!=='' && (!config.providers[option.value]||option.value===provider.value)
@@ -27,6 +55,7 @@ async function loadConfig() {
   $('login').disabled=authBusy||running||a.active!==null||['pending','exchanging'].includes(a.status)
   $('logout').disabled=authBusy||running||['disconnected','expired'].includes(a.status)
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
+  renderConnections()
   sync()
 }
 async function post(path,payload) {
@@ -36,7 +65,7 @@ async function post(path,payload) {
   return result
 }
 $('login').addEventListener('click',async()=>{
-  if(authBusy||running||config?.account?.active!==null||['pending','exchanging'].includes(config?.account?.status))return
+  if(authBusy||running||statusBusy||config?.account?.active!==null||['pending','exchanging'].includes(config?.account?.status))return
   authBusy=true;$('login').disabled=true
   try {
     const result=await post('/auth/start',{index:accounts.value===''?null:Number(accounts.value)})
@@ -49,7 +78,7 @@ $('login').addEventListener('click',async()=>{
   finally{authBusy=false;$('login').disabled=config?.account?.active!==null && config?.account?.active!==undefined}
 })
 $('logout').addEventListener('click',async()=>{
-  if(authBusy||running)return
+  if(authBusy||running||statusBusy)return
   authBusy=true
   try{await post('/auth/logout',{});await loadConfig()}catch(e){authStatus.textContent=e.message}
   finally{authBusy=false;$('login').disabled=false}
@@ -64,11 +93,11 @@ try{await loadConfig();if(config.editorMode){
 sync()
 draft.addEventListener('input', sync)
 ghost.addEventListener('click', async () => {
-  if (running||editorEnding) return
+  if (running||editorEnding||statusBusy) return
   const original = draft.value
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
-  running = true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
+  running = true; $('refresh-status').disabled=true; $('native-check').disabled=true; $('openai-check').disabled=true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
     const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
     const result = await response.json()
@@ -88,11 +117,12 @@ $('copy').addEventListener('click', async () => {
 
 $('claude-check').addEventListener('click',async()=>{
   const button=$('claude-check'), line=$('claude-check-status')
-  if(running||!config?.providers?.anthropic)return
+  if(running||statusBusy||!config?.providers?.anthropic)return
   button.disabled=true;line.textContent='Checking official model endpoint…'
   try{
     const result=await post('/claude/api-check',{})
     line.textContent=result.status==='verified'?'API model access verified: '+result.model+'. Generation not tested.':'Claude API: '+result.status
+    await loadConfig()
   }catch(e){line.textContent=e.message}
   finally{button.disabled=running||!config?.providers?.anthropic}
 })
@@ -113,3 +143,22 @@ async function endEditor(save){
 }
 $('editor-save').addEventListener('click',()=>endEditor(true))
 $('editor-cancel').addEventListener('click',()=>endEditor(false))
+
+async function refreshDashboard(nativeCheck){
+ if(running||statusBusy||editorEnding||!config)return
+ statusBusy=true;renderConnections();sync()
+ try{if(nativeCheck&&!config.editorMode)await post('/claude/native-status',{});await loadConfig()}
+ catch(e){$('dashboard-status').textContent=e.message}
+ finally{statusBusy=false;renderConnections();sync()}
+}
+$('refresh-status').addEventListener('click',()=>refreshDashboard(true))
+$('native-check').addEventListener('click',()=>refreshDashboard(true))
+$('openai-check').addEventListener('click',async()=>{
+ if(running||statusBusy||!config?.providers.openai)return
+ statusBusy=true;renderConnections()
+ const line=$('openai-check-status');line.textContent='Checking official model endpoint…'
+ try{const result=await post('/openai/api-check',{});line.textContent=result.status==='verified'?'API model access verified: '+result.model+'. Generation not tested.':'OpenAI API: '+stateLabel(result.status);await loadConfig()}
+ catch(e){line.textContent=e.message}
+ finally{statusBusy=false;renderConnections();sync()}
+})
+window.addEventListener('focus',()=>{if(config&&!running&&!statusBusy&&!editorEnding)loadConfig().catch(()=>{})})

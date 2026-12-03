@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.5",
+  "candidate": "3.0.0-rc.6",
   "cases": [
     {
       "id": "direct",
