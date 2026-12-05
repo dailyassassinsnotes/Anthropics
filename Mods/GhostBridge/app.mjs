@@ -102,7 +102,7 @@ ghost.addEventListener('click', async () => {
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
   running = true; $('refresh-status').disabled=true; $('native-check').disabled=true; $('openai-check').disabled=true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
-    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
+    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, profile: $('optimization-profile').value, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
     if (draft.value === original) { undo = original; draft.value = result.prompt }

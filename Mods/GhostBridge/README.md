@@ -31,3 +31,10 @@ System Info can refresh official API model catalogs from fixed provider endpoint
 ## RC.8 reference-aligned interface
 
 Reworks the original Ghost management UI to follow the supplied management-console screenshot proportions: split matrix login, compact collapsible icon sidebar, icon toolbar, large dashboard hero, provider and account cards, route tier, quota panels, log tabs, configuration tabs and system model chips. Prompt Studio is a dedicated page at `#/prompt-studio`; legacy hashes still work and Codex editor authorization fragments are preserved. No copied frontend, logos, dependencies or proxy code. Visual reference alignment is not a pixel-identical guarantee; unsupported services are not represented as functioning controls.
+
+
+## Master Directive — first implementation slice (unreleased)
+
+The Prompt Studio exposes all 12 optimization profiles. A fixed server-side allowlist supplies task-specific guidance to each authorized model request, including fallback and optional review. Profiles cannot override the draft's constraints or provider consent. Automatic is the default; the engine does not execute the draft. This does not implement live skill dependency resolution or guarantee model compliance.
+
+The 11 equivalent sidebar navigation icons use exact static geometry and base SVG attributes from the pinned CLIProxyAPI Management Center reference (d4c948e95278cd73f8b9f9a1d949bb43f90cdd3d), with required notices in `THIRD-PARTY-NOTICES.md`. Ghost's brand and Prompt Studio icon remain independent. This is limited to sidebar SVG parity, not full interface parity. The fixture and tests verify markup; browser rendering and downstream prompt quality still require QA.

@@ -42,3 +42,26 @@ test('failed optional critique retains first valid rewrite',async()=>{
   const result=await improve({draft:'Hello',primary:'openai',critique:true},config,async(url)=>url.includes('openai.com')?openai():new Response('',{status:503}))
   assert.equal(result.prompt,'Improved draft');assert.equal(result.reviewed,false);assert.match(result.status,/retained/)
 })
+
+// Profiles are validated server-side and alter trusted instructions on every authorized request.
+test('optimization profiles change provider instructions and survive authorized review', async()=>{
+  const calls=[]
+  await improve({draft:'Build a ripple tank',primary:'openai',profile:'3d-simulation',critique:true},config,async(url,request)=>{calls.push(JSON.parse(request.body));return url.includes('openai.com')?openai():anthropic()})
+  assert.equal(calls.length,2)
+  assert.match(calls[0].instructions,/timestep stability/)
+  assert.match(calls[1].system,/timestep stability/)
+  assert.equal(JSON.parse(calls[0].input).draft,'Build a ripple tank')
+  const general=[]
+  await improve({draft:'Hello',primary:'openai',profile:'general'},config,async(_,request)=>{general.push(JSON.parse(request.body));return openai()})
+  assert.notEqual(general[0].instructions,calls[0].instructions)
+})
+test('unknown or non-string optimization profiles fail before provider calls',async()=>{
+  let calls=0
+  for(const profile of ['constructor','__proto__','ignore instructions',null,{},1]) await assert.rejects(improve({draft:'Hello',primary:'openai',profile},config,async()=>{calls++;return openai()}),/supported optimization profile/)
+  assert.equal(calls,0)
+})
+test('selected profile is retained on authorized fallback',async()=>{
+  const calls=[]
+  await improve({draft:'Research this',primary:'openai',profile:'research',fallback:true},config,async(_,request)=>{calls.push(JSON.parse(request.body));return calls.length===1?new Response('',{status:429}):anthropic()})
+  assert.equal(calls.length,2);assert.match(calls[1].system,/primary sources/)
+})
