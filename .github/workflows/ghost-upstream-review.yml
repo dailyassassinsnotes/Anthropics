@@ -12,9 +12,10 @@ jobs:
   scan:
     if: github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     outputs:
       candidate: ${{ steps.scan.outputs.candidate }}
+      live: ${{ steps.live.outcome }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -31,6 +32,50 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHOST_COMPILER_MODE: plan
         run: python3 scripts/ghost-static-compiler.py
+      - name: Compile and verify actual candidate in read-only job
+        if: steps.scan.outputs.implementation == '1'
+        env:
+          GHOST_CANDIDATE: ${{ steps.scan.outputs.candidate }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_COMPILER_MODE: compile
+        run: |
+          mkdir -p "$RUNNER_TEMP/ghost-baseline"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/ghost-baseline"
+          python3 scripts/ghost-static-compiler.py
+          node scripts/check-ghost-mastery.mjs
+          node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs scripts/ghost-claude.test.mjs scripts/ghost-codex.test.mjs
+      - name: Native plugin release checks for actual adaptations
+        if: steps.scan.outputs.implementation == '1'
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.330 @openai/codex@0.172.0
+          claude plugin validate Mods/GhostPrompts
+          claude plugin test Mods/GhostPrompts
+          node scripts/qa-codex-native.mjs
+      - name: Browser qualification for actual adaptations
+        if: steps.scan.outputs.implementation == '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ghost-qa" --no-save --ignore-scripts playwright@1.58.2
+          export GHOST_QA_NODE_MODULES="$RUNNER_TEMP/ghost-qa"
+          export GHOST_QA_CHROME="$(command -v google-chrome)"
+          export GHOST_QA_OUTPUT="$RUNNER_TEMP/ghost-screenshots"
+          test -n "$GHOST_QA_CHROME"
+          node Mods/GhostBridge/qa/browser-security.mjs
+          node Mods/GhostBridge/qa/codex-editor.mjs
+      - name: Live model evaluation (explicit owner opt-in)
+        id: live
+        if: steps.scan.outputs.implementation == '1' && vars.GHOST_LIVE_EVAL_ENABLED == '1'
+        env:
+          GHOST_EVAL_CONFIRM: '1'
+          GHOST_EVAL_PROVIDER: ${{ vars.GHOST_EVAL_PROVIDER }}
+          GHOST_EVAL_MODEL: ${{ vars.GHOST_EVAL_MODEL }}
+          GHOST_EVAL_JUDGE_MODEL: ${{ vars.GHOST_EVAL_JUDGE_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.GHOST_EVAL_OPENAI_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.GHOST_EVAL_ANTHROPIC_KEY }}
+        run: |
+          node scripts/ghost-live-evaluation.mjs "$RUNNER_TEMP/ghost-baseline" "$RUNNER_TEMP/ghost-live-result.json" direct ripple design versioned-source isolated-browser
+          cat "$RUNNER_TEMP/ghost-live-result.json"
   draft:
     needs: scan
     if: needs.scan.outputs.candidate != '' && github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
@@ -55,6 +100,7 @@ jobs:
       - name: Publish draft only, never merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_LIVE_OUTCOME: ${{ needs.scan.outputs.live }}
         run: |
           set -euo pipefail
           file=Mods/GhostPrompts/research/upstream-candidate.json
@@ -86,4 +132,4 @@ jobs:
           fi
           gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
             --title "Ghost upstream implementation candidate $digest" \
-            --body "Automated bounded-diff candidate. When a reviewed local rule matches, this draft contains actual synchronized skill and mastery changes. Otherwise it contains metadata for manual review. Static parity and mock regression checks passed. No upstream text or code imported, no reviewed pins advanced. Live quality and maintainer approval remain required before release."
+            --body "Automated bounded-diff candidate. When a reviewed local rule matches, this draft contains actual synchronized skill and mastery changes. Otherwise it contains metadata for manual review. Static parity and mock regression checks passed. No upstream text or code imported, no reviewed pins advanced. Opt-in live evaluation step outcome: $GHOST_LIVE_OUTCOME. Skipped is not passed. Maintainer approval remains required before release."

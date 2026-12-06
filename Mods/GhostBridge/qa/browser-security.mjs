@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, rmSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
 import { request } from 'node:http'
@@ -128,7 +128,7 @@ try{
   await page.getByText('Saved for this process. Verify model access on AI Providers.',{exact:true}).waitFor()
   assert.equal(await page.locator('#api-key').inputValue(),'')
   await page.getByRole('link',{name:'Plugins',exact:true}).click()
-  await page.getByText(`${(await import('node:fs/promises')).readdir ? (await (await import('node:fs/promises')).readdir(new URL('../../GhostCodex/skills/',import.meta.url),{withFileTypes:true})).filter(x=>x.isDirectory()).length : 0} bundled skill entries`,{exact:true}).waitFor()
+  await page.getByText(`${readdirSync(new URL('../../GhostCodex/skills/',import.meta.url),{withFileTypes:true}).filter(x=>x.isDirectory()).length} bundled skill entries`,{exact:true}).waitFor()
   await page.locator('#skill-search').fill('ghost-domain-contract')
   assert.equal(await page.locator('#skill-list span').count(),1)
   await page.getByRole('link',{name:'Prompt Studio',exact:true}).click()

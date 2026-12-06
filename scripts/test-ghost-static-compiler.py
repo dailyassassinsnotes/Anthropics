@@ -13,7 +13,7 @@ class CompilerTests(unittest.TestCase):
         return {"schema":1,"records":[dict(repo=repo,base=c.scan.sources()[repo]["sha"],head="a"*40,mode="adaptation",license="MIT",status="ahead",ahead=1,reportedFiles=1,disposition="candidate-review",proposedSkills=c.scan.TARGETS[repo])]}
     def api(self,path):
         if "/license?" in path: return {"license":{"spdx_id":"MIT"}}
-        return {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"@@ -1 +1 @@\n+review uncommitted work; EXTERNAL_TEXT_NOT_COPIED"}]}
+        return {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"@@ -1 +1 @@\n+review from a fixed point, including untracked files; EXTERNAL_TEXT_NOT_COPIED"}]}
     def test_actual_diff_evidence_and_no_external_text(self):
         plan=c.candidates(self.report(),self.api)
         self.assertEqual([r["id"] for r in plan],["ghost-review-scope"])
@@ -21,7 +21,7 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual(c.validate(plan),plan)
     def test_missing_evidence_and_wrong_license(self):
         self.assertEqual(c.candidates(self.report(),lambda p:{"license":{"spdx_id":"AGPL-3.0"}}),[])
-        self.assertEqual(c.candidates(self.report(),lambda p:self.api(p) if "/license?" in p else {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"-review uncommitted work\n+format only"}]}),[])
+        self.assertEqual(c.candidates(self.report(),lambda p:self.api(p) if "/license?" in p else {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"-review fixed point and untracked files\n+format only"}]}),[])
     def test_tamper_and_path_traversal(self):
         plan=c.candidates(self.report(),self.api)
         plan[0]["path"]="../../outside"

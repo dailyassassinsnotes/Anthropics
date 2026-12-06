@@ -124,6 +124,7 @@ def main():
         if len(payload)>64000: raise ValueError("oversized plan")
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
             out.write("candidate="+(payload if report["records"] else "")+"\n")
+            out.write("implementation="+("1" if plan else "0")+"\n")
     elif mode=="compile":
         encoded=os.environ["GHOST_CANDIDATE"]
         if len(encoded)>64000: raise ValueError("oversized plan")
