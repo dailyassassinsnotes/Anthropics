@@ -17,6 +17,8 @@ export type GhostView = {
   message?: string
   /** The request Ghost last sent to the model, as sent (likely secrets hidden): the pane's preview. */
   request?: string
+  /** Exact selected trusted system prompt sent with the request. */
+  requestSystem?: string
   /** Which model request of the run that is: 1, or 2 after clarifying questions. */
   requestNo?: number
 }

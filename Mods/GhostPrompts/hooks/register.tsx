@@ -163,11 +163,11 @@ function say($: EngineInterface, text: string): string {
   return text
 }
 
-async function completeWith($: EngineInterface, prompt: string, signal?: AbortSignal): Promise<Completion> {
+async function completeWith($: EngineInterface, prompt: string, system: string, signal?: AbortSignal): Promise<Completion> {
   const r = await $.model.complete(
     {
       model: MODEL,
-      system: [{ text: GHOST_SYSTEM, cache: true }],
+      system: [{ text: system, cache: true }],
       prompt,
       maxTokens: 4096,
       timeoutMs: 120_000,
@@ -209,9 +209,9 @@ async function askWith($: EngineInterface, q: GhostQuestion): Promise<string | u
 // put in the Ghost pane the moment it goes out, and the pane opened without
 // taking the focus. It is shown only: nobody is asked anything, the caller
 // never awaits this, and trouble showing it never holds the request up.
-async function showRequest($: EngineInterface, request: string): Promise<void> {
+async function showRequest($: EngineInterface, request: string, requestSystem: string): Promise<void> {
   try {
-    await update($, view, v => ({ ...v, request, requestNo: (v.requestNo ?? 0) + 1 }))
+    await update($, view, v => ({ ...v, request, requestSystem, requestNo: (v.requestNo ?? 0) + 1 }))
     await $.ui.open({ id: PANE, title: 'Ghost' })
   } catch {
     // a preview only: the request goes out either way
@@ -220,10 +220,10 @@ async function showRequest($: EngineInterface, request: string): Promise<void> {
 
 // One model call of a run. A stopped run makes no call, and a Stop while the
 // call is in flight aborts it and ends the wait at once, whatever becomes of it.
-async function completeOrStop($: EngineInterface, mine: Job, prompt: string): Promise<Completion> {
+async function completeOrStop($: EngineInterface, mine: Job, prompt: string, system: string): Promise<Completion> {
   if (mine.isStopped) return STOPPED_REPLY
-  void showRequest($, prompt)
-  const call = completeWith($, prompt, mine.abort?.signal)
+  void showRequest($, prompt, system)
+  const call = completeWith($, prompt, system, mine.abort?.signal)
   void call.catch(() => undefined) // a call left behind by a Stop fails in silence
   const r = await Promise.race([call, mine.halted.then(() => STOPPED_REPLY)])
   return mine.isStopped ? STOPPED_REPLY : r
@@ -319,7 +319,7 @@ async function runGhost($: EngineInterface, draft: string, source: Source): Prom
     }
     figure = run
     const r = await improve(draft, {
-      complete: prompt => completeOrStop($, mine, prompt),
+      complete: (prompt, system) => completeOrStop($, mine, prompt, system),
       ask: q => askOrStop($, mine, q),
     })
     // Checked after every wait of the pipeline: a stopped run places nothing.
@@ -905,8 +905,8 @@ export const register: Register = on => {
           <Box flexDirection="column">
             <Text dimColor>{`Preview: request ${v.requestNo ?? 1} sent to the model (likely secrets hidden). Nothing waits on this.`}</Text>
             <Code source={v.request} wrap="wrap" />
-            <Text dimColor>Sent with it, Ghost's system prompt (GHOST_SYSTEM in hooks/core.ts):</Text>
-            <Code source={GHOST_SYSTEM} wrap="wrap" />
+            <Text dimColor>Sent with it, Ghost's selected system prompt:</Text>
+            <Code source={v.requestSystem ?? GHOST_SYSTEM} wrap="wrap" />
           </Box>
         ) : null}
         {!isWorking ? (

@@ -145,3 +145,46 @@ export function masteryHint(draft, library = '') {
   const {domains,titles}=selectMastery(draft, library)
   return 'Local routing hints (advisory, not a limit; use any other applicable bundled method, never expand a plain question): '+((domains.length||titles.length>1)?titles.join('; '):'No confident domain match; classify from the actual request.')
 }
+
+// Focused tasks receive complete relevant sections. Uncertain and broad tasks retain the full library.
+const essential = ['DELIVERY AND VERIFICATION','TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS','INTENT MODE AND VERIFIED DELIVERABLE SELECTION']
+const endToEnd = 'END-TO-END COMPLETION CONTRACT (for build, create, implement, repair or modify requests)'
+const linked = [
+  ['simulation', ['INTEGRATION AND ACCEPTANCE','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION']],
+  ['creative', ['PRODUCT EXPERIENCE AND EDITABLE DELIVERY']],
+  ['web', ['PRODUCT EXPERIENCE AND EDITABLE DELIVERY','INTEGRATION AND ACCEPTANCE']],
+  ['engineering', ['SPECIFICATION TO RELEASE','REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION']],
+  ['security', ['AUTHORIZED SOFTWARE UNDERSTANDING']],
+  ['agent-orchestration', ['CONTEXT CONTINUITY AND BOUNDED EXPLORATION']],
+  ['mobile', ['INTEGRATION AND ACCEPTANCE']]
+]
+const focused = /webgl2?|webgpu|ripple tank|wave simulation|blender|sprite|tileset|pixel art|appium|android emulator|knowledge graph|document extraction|generative ui|streaming ui|local inference|quantization|vram|multi.agent|agent dashboard|skill admission|sdk integration|css layout|seo audit|browser compatibility|motion graphics|keyframe/i
+export function compileMastery(draft, library) {
+  const fallback = () => ({mode:'full',library,titles:[],reason:'uncertain, broad or invalid catalog'})
+  if(typeof draft!=='string'||typeof library!=='string'||!library.trim())return fallback()
+  const r=selectMastery(draft,library)
+  if(draft.length>1800||!focused.test(draft)||r.domains.length>4||!r.domains.length)return fallback()
+  const lines=library.split('\n')
+  const sections=new Map()
+  let title=''
+  let preamble=[]
+  let body=[]
+  const isHeading=line=>line===endToEnd||/^[A-Z][A-Z0-9 ,&/().-]{5,100}$/.test(line)
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i]
+    if(i>0&&lines[i-1]===''&&isHeading(line)){
+      if(title){if(sections.has(title)||!body.join('\n').trim())return fallback();sections.set(title,body.join('\n').trimEnd())}
+      else preamble=body
+      title=line;body=[]
+    }else body.push(line)
+  }
+  if(!title||sections.has(title)||!body.join('\n').trim())return fallback()
+  sections.set(title,body.join('\n').trimEnd())
+  const selected=new Set([...essential,endToEnd,...r.titles])
+  for(const [domain,titles] of linked)if(r.domains.includes(domain))for(const t of titles)selected.add(t)
+  if([...selected].some(t=>!sections.has(t)))return fallback()
+  const blocks=[...sections].filter(([t])=>selected.has(t))
+  const text=preamble.join('\n').trimEnd()+'\n\n'+blocks.map(([t,b])=>t+'\n'+b).join('\n\n')+'\n'
+  if(text.length>=library.length*0.85)return fallback()
+  return {mode:'selected',library:text,titles:blocks.map(([t])=>t),reason:'focused domain match'}
+}

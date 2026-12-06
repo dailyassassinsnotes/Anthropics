@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {selectMastery,masteryHint} from './mastery-router.mjs'
+import {selectMastery,masteryHint,compileMastery} from './mastery-router.mjs'
 test('cross-domain routing retains simulation, creative, web and safety',()=>{
  const r=selectMastery('Build a Japanese WebGL2 ripple simulation website with shader and camera')
  for(const d of ['simulation','creative','web','engineering'])assert.ok(r.domains.includes(d))
@@ -11,7 +11,7 @@ test('unknown tasks are not forced into specialist mode',()=>{assert.equal(selec
 test('native and Bridge router table and implementation stay in sync',()=>{
  const native=readFileSync(new URL('../GhostPrompts/hooks/mastery-router.ts',import.meta.url),'utf8')
  const bridge=readFileSync(new URL('./mastery-router.mjs',import.meta.url),'utf8')
- assert.equal(native.replace(': [string,string,string[]][]','').replaceAll("(draft: string, library = '')","(draft, library = '')"),bridge)
+ assert.equal(native.replace(': [string,string,string[]][]','').replaceAll("(draft: string, library = '')","(draft, library = '')").replace(': [string,string[]][]','').replace('(draft: string, library: string)','(draft, library)').replace('new Map<string,string>()','new Map()').replaceAll(': string[]=[]','=[]').replace('(line:string)=>','line=>').replace('const line=lines[i]!','const line=lines[i]'),bridge)
 })
 
 test('new local headings can be routed without upstream access',()=>{
@@ -23,4 +23,32 @@ test('expanded domains route new local capabilities',()=>{
  const cases=[["Design a Blender pixel art sprite atlas","PIXEL ASSET AND SPRITE DELIVERY CONTRACT"],["Build a Blender asset","THREE DIMENSIONAL TECHNICAL ART PIPELINE"],["Test Android on an emulator","AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION"],["Evaluate local inference with limited VRAM","LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE"],["Build an agent dashboard for subagent status","SPECIALIST AGENT DELIVERY AND OBSERVABILITY"],["Audit a skill admission supply chain","BOUNDED SKILL ADMISSION AND REVIEW COMPLETENESS"],["Create a knowledge graph from document extraction","PROVENANCE GRAPH AND DOCUMENT INGESTION"],["Modern web modal and generative UI","SCHEMA BOUND GENERATIVE INTERFACE DELIVERY"]]
  for(const [draft,title] of cases)assert.ok(selectMastery(draft).titles.includes(title),title)
  assert.equal(selectMastery('Translate hello').domains.length,0)
+})
+
+const library=readFileSync(new URL('../GhostCodex/skills/ghost/references/mastery.md',import.meta.url),'utf8')
+test('focused sprite work receives a smaller complete local catalog with trust and verification',()=>{
+ const selected=compileMastery('Create a pixel art sprite atlas with six frames',library)
+ assert.equal(selected.mode,'selected')
+ assert.ok(selected.library.length<library.length*0.85)
+ assert.ok(selected.library.includes('PIXEL ASSET AND SPRITE DELIVERY CONTRACT'))
+ assert.ok(selected.library.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS'))
+ assert.ok(selected.library.includes('END-TO-END COMPLETION CONTRACT'))
+ assert.ok(!selected.library.includes('AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION'))
+})
+test('cross-domain simulation retains physics, rendering, camera and acceptance',()=>{
+ const selected=compileMastery('Build a Japanese WebGL2 ripple tank website with interactive camera',library)
+ for(const title of ['PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION','INTEGRATION AND ACCEPTANCE','WEB PRODUCT, SEO AND ACCESSIBILITY'])assert.ok(selected.library.includes(title),title)
+})
+test('unknown, oversized or invalid catalogs conservatively preserve full library',()=>{
+ assert.equal(compileMastery('Translate hello',library).library,library)
+ assert.equal(compileMastery('Create pixel art '+ 'x'.repeat(2000),library).mode,'full')
+ const bad=library+'\n\nDELIVERY AND VERIFICATION\nDuplicate'
+ assert.equal(compileMastery('Create pixel art',bad).mode,'full')
+})
+test('new compiled heading can enter a focused request without editing route table',()=>{
+ const extra=library+'\n\nCHECKOUT TRANSITION REVIEW METHOD\nUse synthetic interrupted checkout cases.\n'
+ const r=compileMastery('Build a generative UI for checkout transition',extra)
+ assert.equal(r.mode,'selected')
+ assert.ok(r.library.includes('CHECKOUT TRANSITION REVIEW METHOD'))
+ assert.ok(!r.library.includes('Build a generative UI for checkout transition'))
 })

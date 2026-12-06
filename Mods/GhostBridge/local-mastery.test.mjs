@@ -33,5 +33,15 @@ test('Ghost Bridge rewrites with only bundled mastery and no research registry o
       assert.equal(result.prompt,'Original offline railway specification')
     }
     assert.deepEqual(seen,['https://api.openai.com/v1/responses','https://api.anthropic.com/v1/messages'])
+    for(const primary of ['openai','anthropic']){
+      await improve({draft:'Create a pixel art sprite atlas with six frames',primary},cfg,async(url,opts)=>{
+        const body=JSON.parse(opts.body),system=body.instructions??body.system
+        assert.ok(system.includes('PIXEL ASSET AND SPRITE DELIVERY CONTRACT'))
+        assert.ok(system.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS'))
+        assert.ok(!system.includes('AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION'))
+        const wire='<prompt>Sprite contract fixture</prompt><notes>Fixture</notes>'
+        return primary==='openai'?Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:wire}]}]}):Response.json({stop_reason:'end_turn',content:[{type:'text',text:wire}]})
+      })
+    }
   }finally{rmSync(dir,{recursive:true,force:true})}
 })

@@ -2,7 +2,7 @@
 // so tests can drive it with plain functions.
 
 import { GHOST_MASTERY } from './mastery'
-import { masteryHint } from './mastery-router'
+import { masteryHint, compileMastery } from './mastery-router'
 
 export const EMPTY_MESSAGE = 'Type a prompt first, then press Ghost.'
 export const WORKING_MESSAGE = 'Ghost is improving your prompt...'
@@ -76,6 +76,9 @@ the improved prompt only, ready to paste, no commentary
 </prompt>
 <notes>one to three short lines for the user: roles chosen, placeholders left to fill, conflicts found and how they were handled</notes>
 When the request says questions are not possible, you must deliver.`
+
+// Only the approved static library is routed; the draft remains untrusted user data.
+export const systemFor = (draft: string): string => GHOST_SYSTEM.replace(GHOST_MASTERY, () => compileMastery(draft, GHOST_MASTERY).library.trimEnd())
 
 // ---------------------------------------------------------------- secrets
 
@@ -243,7 +246,7 @@ export const finalAsk = (draft: string, nonce: string, answers: Answer[]): strin
 // ---------------------------------------------------------------- pipeline
 
 export type Completion = { ok: true; text: string } | { ok: false; error: string }
-export type Complete = (prompt: string) => Promise<Completion>
+export type Complete = (prompt: string, system: string) => Promise<Completion>
 /** Resolves the answer, or undefined when the person dismissed the question. */
 export type Ask = (q: GhostQuestion) => Promise<string | undefined>
 
@@ -269,7 +272,7 @@ export const improve = async (
   const redactor = makeRedactor()
   const hidden = redactor.hide(draft)
 
-  const first = await deps.complete(firstAsk(hidden, nonce, deps.ask !== undefined))
+  const first = await deps.complete(firstAsk(hidden, nonce, deps.ask !== undefined), systemFor(hidden))
   if (!first.ok) return { ok: false, error: first.error }
   let reply = parseReply(first.text)
   const questions: string[] = []
@@ -291,7 +294,7 @@ export const improve = async (
       }
       answers.push({ q: question.q, a })
     }
-    const second = await deps.complete(finalAsk(hidden, nonce, answers))
+    const second = await deps.complete(finalAsk(hidden, nonce, answers), systemFor(hidden+'\n'+answers.map(x=>x.a).join('\n')))
     if (!second.ok) return { ok: false, error: second.error }
     reply = parseReply(second.text)
   }

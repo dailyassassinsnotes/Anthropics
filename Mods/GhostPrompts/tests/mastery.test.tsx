@@ -1,8 +1,8 @@
 import { expect, test } from 'claude-code/testing'
-import { GHOST_SYSTEM, parseReply } from '../hooks/core'
+import { GHOST_SYSTEM, parseReply, systemFor, improve } from '../hooks/core'
 import { GHOST_MASTERY } from '../hooks/mastery'
 
-test('Ghost includes the authored mastery library in every system request', async () => {
+test('Ghost retains the complete authored mastery library as a conservative fallback', async () => {
   expect(GHOST_SYSTEM.includes(GHOST_MASTERY)).toBe(true)
   for (const section of ["DELIVERY AND VERIFICATION","ENGINEERING AND SYSTEMS","VISUAL SCIENCE, PHYSICS AND INTERACTION","ART DIRECTION AND DESIGN CRAFT","WEB PRODUCT, SEO AND ACCESSIBILITY","AI APIS, CONNECTORS AND INTEROPERABILITY","RESEARCH, SCIENCE AND DECISION QUALITY","HUMAN SKILLS AND PROFESSIONAL COMMUNICATION","PRODUCT DESIGN SYSTEMS","DIVERGENT EXPLORATION AND EVIDENCE","ACTIONABLE FOCUS AND CONTINUITY","MINIMAL COMPLETE ENGINEERING","KNOWLEDGE WORK AND ARTIFACT DELIVERY","SKILL AND PROMPT EVALUATION","TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS","PRODUCT EXPERIENCE AND EDITABLE DELIVERY","CINEMATIC MOTION AND MEDIA PRODUCTION","AUTHORIZED SOFTWARE UNDERSTANDING","DEFENSIVE ASSURANCE AND EVIDENCE","SPECIFICATION TO RELEASE","PROMPT PRODUCT AND DATA EVALUATION","WEBSITE BUILD BLUEPRINT","MOTION SYSTEM AND SHOT CONTINUITY","PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS","MULTIMODAL CREATIVE BRIEF AND REUSABLE VARIABLES","PROMPT EVALUATION DESIGN AND COVERAGE","DOMAIN CONTRACT AND SPECIFICATION REVIEW","API AND CONNECTOR CONTRACT ENGINEERING","CONTEXT CONTINUITY AND BOUNDED EXPLORATION","REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION","ORIGINAL GENERATIVE ART AND BRAND PRODUCTION","EDITABLE DOCUMENT AND DATA ARTIFACT PRODUCTION","PROFESSIONAL OPERATIONS AND QUANTITATIVE ANALYSIS"]) {
     expect(GHOST_SYSTEM.includes(section)).toBe(true)
@@ -16,4 +16,16 @@ test('Ghost includes the authored mastery library in every system request', asyn
 test('mastery leaves the existing reply parser contract intact', async () => {
   expect(parseReply('<prompt>Ready for review</prompt><notes>Verified format</notes>')).toEqual({kind:'prompt', prompt:'Ready for review', notes:'Verified format'})
   expect(parseReply('<questions>[{"q":"Audience?","header":"Audience","options":["A","B"]}]</questions>').kind).toBe('questions')
+})
+
+test('focused native rewrite selects local methods while retaining the trust contract',async()=>{
+ const draft='Create a pixel art sprite atlas with six frames'
+ const selected=systemFor(draft)
+ expect(selected.length<GHOST_SYSTEM.length).toBe(true)
+ expect(selected.includes('PIXEL ASSET AND SPRITE DELIVERY CONTRACT')).toBe(true)
+ expect(selected.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS')).toBe(true)
+ expect(selected.includes('AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION')).toBe(false)
+ const calls:string[]=[]
+ await improve(draft,{complete:async(_prompt,system)=>{calls.push(system);return {ok:true,text:'<prompt>Sprite contract fixture</prompt><notes>Fixture</notes>'}}})
+ expect(calls).toEqual([selected])
 })
