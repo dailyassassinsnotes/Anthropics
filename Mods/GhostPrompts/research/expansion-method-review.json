@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "baseline": "402e751471d4a6626573aadf89bbe95e6cf162f2",
+  "scope": "Five pinned opening excerpts re-opened; original local methods, not full repository review. Licenses are prior repository metadata observations, not file-level clearance. No upstream code or prompt bodies copied.",
+  "records": [
+    {
+      "id": "ghost-pixel-production",
+      "title": "PIXEL ASSET AND SPRITE DELIVERY CONTRACT",
+      "repo": "gykim80/perfectpixel-studio",
+      "revision": "a1385cc99eb4b6983c945adb8cca7b2b71f53d0f",
+      "path": "README.md",
+      "blob": "ab313e12044faea49be56cdb7b4ba660e349174a",
+      "license": "MIT",
+      "coverage": "opening excerpt",
+      "fixture": "expansion-verified-ghost-pixel-production",
+      "decision": "extend-existing-local-skill"
+    },
+    {
+      "id": "ghost-technical-art",
+      "title": "THREE DIMENSIONAL TECHNICAL ART PIPELINE",
+      "repo": "arjun988/blender-skills",
+      "revision": "904f095d8f36a6e72adaebb08d07f884a074743d",
+      "path": "SKILLS_GUIDE.md",
+      "blob": "ca65d39a3bcd68d05ad6803818cae97190fe7472",
+      "license": "MIT",
+      "coverage": "opening excerpt",
+      "fixture": "expansion-verified-ghost-technical-art",
+      "decision": "extend-existing-local-skill"
+    },
+    {
+      "id": "ghost-knowledge-ingestion",
+      "title": "PROVENANCE GRAPH AND DOCUMENT INGESTION",
+      "repo": "microsoft/markitdown",
+      "revision": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+      "path": "README.md",
+      "blob": "8395168cb81caaf198c7c78a63b46447168287d2",
+      "license": "MIT",
+      "coverage": "opening excerpt",
+      "fixture": "expansion-verified-ghost-knowledge-ingestion",
+      "decision": "extend-existing-local-skill"
+    },
+    {
+      "id": "ghost-structured-interface",
+      "title": "SCHEMA BOUND GENERATIVE INTERFACE DELIVERY",
+      "repo": "thesysdev/openui",
+      "revision": "73b7d49938b38d1df25f61ec31e1497953254399",
+      "path": "README.md",
+      "blob": "b609e3c75939ae9308206a6b7eff59c573165cf7",
+      "license": "MIT",
+      "coverage": "opening excerpt",
+      "fixture": "expansion-verified-ghost-structured-interface",
+      "decision": "extend-existing-local-skill"
+    },
+    {
+      "id": "ghost-skill-admission",
+      "title": "BOUNDED SKILL ADMISSION AND REVIEW COMPLETENESS",
+      "repo": "NVIDIA/skillspector",
+      "revision": "9af01233e8f77a83c230829787e243e56d5c24e7",
+      "path": "README.md",
+      "blob": "8ec2e9ced08ca1305c908126002e6c1be60394b7",
+      "license": "Apache-2.0",
+      "coverage": "opening excerpt",
+      "fixture": "expansion-verified-ghost-skill-admission",
+      "decision": "extend-existing-local-skill"
+    }
+  ]
+}
