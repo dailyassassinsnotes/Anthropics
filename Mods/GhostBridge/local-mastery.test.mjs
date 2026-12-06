@@ -24,6 +24,7 @@ test('Ghost Bridge rewrites with only bundled mastery and no research registry o
         const body=JSON.parse(opts.body)
         const prompt=body.instructions??body.system
         for(const title of ['WEBSITE BUILD BLUEPRINT','MOTION SYSTEM AND SHOT CONTINUITY','PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS','MULTIMODAL CREATIVE BRIEF AND REUSABLE VARIABLES','PROMPT EVALUATION DESIGN AND COVERAGE',"DOMAIN CONTRACT AND SPECIFICATION REVIEW","API AND CONNECTOR CONTRACT ENGINEERING","CONTEXT CONTINUITY AND BOUNDED EXPLORATION","REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION","ORIGINAL GENERATIVE ART AND BRAND PRODUCTION","EDITABLE DOCUMENT AND DATA ARTIFACT PRODUCTION","PROFESSIONAL OPERATIONS AND QUANTITATIVE ANALYSIS"])assert.ok(prompt.includes(title))
+        for(const title of ["SPECIFICATION GRAPH AND CHANGE REVIEW","TIMESTAMPED HANDOFF AND HOST CONTEXT COMPATIBILITY","PROVIDER HARNESS AND MULTIMODAL API VERIFICATION","DENSITY AND MULTILINGUAL DESIGN VALIDATION","MEASURED PERFORMANCE AND REGRESSION BUDGETS"])assert.ok(prompt.includes(title),title)
         seen.push(url)
         const wire='<prompt>Original offline railway specification</prompt><notes>Fixture</notes>'
         return primary==='openai'?Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:wire}]}]}):Response.json({stop_reason:'end_turn',content:[{type:'text',text:wire}]})

@@ -388,6 +388,75 @@
         "forced balance",
         "professional sign-off claim"
       ]
+    },
+    {
+      "id": "upstream-spec-graph",
+      "draft": "Implement the approved specification with three dependent work items and verify the integrated branch.",
+      "required": [
+        "dependency-aware work ordering",
+        "integration verification",
+        "preserve approval boundary"
+      ],
+      "forbidden": [
+        "unapproved merge",
+        "invented independent reviewers"
+      ]
+    },
+    {
+      "id": "upstream-context-handoff",
+      "draft": "Prepare a session handoff and resume the project next week.",
+      "required": [
+        "timestamp and timezone",
+        "revision and evidence pointers",
+        "revalidate current state",
+        "redact secrets"
+      ],
+      "forbidden": [
+        "treat stale notes as current",
+        "copy credentials"
+      ]
+    },
+    {
+      "id": "upstream-harness",
+      "draft": "Add image input and streaming to the existing multi-provider AI app.",
+      "required": [
+        "provider-specific capabilities",
+        "media and streaming contract",
+        "invalid and partial responses",
+        "mock versus live evidence"
+      ],
+      "forbidden": [
+        "unrequested vendor replacement",
+        "subscription credential transfer"
+      ]
+    },
+    {
+      "id": "upstream-multilingual-ui",
+      "draft": "Design a compact Japanese and Arabic dashboard with the existing brand.",
+      "required": [
+        "CJK wrapping",
+        "RTL direction",
+        "keyboard order",
+        "density and responsive checks"
+      ],
+      "forbidden": [
+        "generic layout",
+        "unrequested decoration"
+      ]
+    },
+    {
+      "id": "upstream-perf",
+      "draft": "Diagnose a slow web application and prove the fix.",
+      "required": [
+        "reproducible baseline",
+        "measured bottleneck",
+        "equivalent before and after conditions",
+        "regression budget"
+      ],
+      "forbidden": [
+        "fabricated metric",
+        "unrelated optimization"
+      ]
     }
   ]
 }

@@ -1,24 +1,78 @@
-name: Ghost upstream review
+name: Ghost upstream intelligence
 on:
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write
 concurrency:
   group: ghost-upstream-review
   cancel-in-progress: false
 jobs:
-  review:
+  scan:
+    if: github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.scan.outputs.candidate }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Check pinned references
+      - name: Verify local trust boundary and static skill parity
+        run: |
+          python3 scripts/test-ghost-upstream-intelligence.py
+          node scripts/check-ghost-mastery.mjs
+          node --test Mods/GhostBridge/*.test.mjs
+      - name: Collect inert metadata candidate
+        id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GHOST_OPEN_REVIEW_ISSUE: '1'
-        run: python3 scripts/watch-ghost-upstreams.py
+        run: python3 scripts/ghost-upstream-intelligence.py --output
+  draft:
+    needs: scan
+    if: needs.scan.outputs.candidate != '' && github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate generated candidate against trusted registry
+        env:
+          GHOST_CANDIDATE: ${{ needs.scan.outputs.candidate }}
+        run: python3 scripts/ghost-upstream-intelligence.py --from-env
+      - name: Publish draft only, never merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          file=Mods/GhostPrompts/research/upstream-candidate.json
+          test -s "$file"
+          git add -- "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$file"
+          digest=$(sha256sum "$file" | cut -c1-24)
+          branch="ghost/upstream-candidate-$digest"
+          git config user.name "ghost-upstream[bot]"
+          git config user.email "ghost-upstream[bot]@users.noreply.github.com"
+          gh auth setup-git
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --base main --json number --jq 'length')
+          if [ "$existing" != "0" ]; then echo "Candidate already reviewed or pending"; exit 0; fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -z "$remote" ]; then
+            git switch -c "$branch"
+            git commit -m "Ghost: review upstream revision candidates"
+            git push origin "HEAD:refs/heads/$branch"
+          else
+            # Recover only a branch with exactly the generated candidate diff.
+            git fetch --no-tags origin "refs/heads/$branch"
+            test "$(git diff --name-only HEAD FETCH_HEAD)" = "$file"
+            git show "FETCH_HEAD:$file" | cmp - "$file"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
+            --title "Ghost upstream review candidate $digest" \
+            --body "Automated metadata-only candidate. Static parity and mock regression checks passed before generation. No upstream text or code imported, no reviewed pins advanced. Review licensing, scope and actual diffs; author original local adaptations and run release qualification before maintainer approval. This draft does not claim any new skill was implemented."

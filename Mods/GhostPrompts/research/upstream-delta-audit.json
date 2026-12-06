@@ -1,0 +1,164 @@
+{
+  "snapshot": "2026-12-05",
+  "reviewedOn": "2026-12-06",
+  "scope": "Previously observed eleven changed repositories; compare metadata and selected benign source excerpts only. Not a complete audit or license clearance. No pins advanced; no external code or prompt bodies copied.",
+  "records": [
+    {
+      "repo": "mattpocock/skills",
+      "base": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "head": "4536c43243015826ff5a107fa6379f3f2419ae6c",
+      "license": "MIT (repository metadata)",
+      "ahead": 16,
+      "reportedFiles": 35,
+      "decision": "adapted-excerpts",
+      "skills": [
+        "ghost-domain-contract",
+        "ghost-continuity"
+      ],
+      "paths": [
+        "skills/engineering/implement-spec/SKILL.md",
+        "skills/productivity/handoff/SKILL.md"
+      ],
+      "notes": "Reviewed selected specification and dated handoff sections; no code copied."
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "base": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
+      "head": "81926e821c58e2fd2072db285ff21ae68c19d01f",
+      "license": "MIT (repository metadata)",
+      "ahead": 11,
+      "reportedFiles": 62,
+      "decision": "adapted-excerpts",
+      "skills": [
+        "ghost-design-system"
+      ],
+      "paths": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md"
+      ],
+      "notes": "Reviewed design guidance and changed-file names for density and internationalization; did not import data or scripts."
+    },
+    {
+      "repo": "anthropics/skills",
+      "base": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "head": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0 (claude-api/LICENSE.txt only; repository mixed)",
+      "ahead": 1,
+      "reportedFiles": 63,
+      "decision": "adapted-excerpts",
+      "skills": [
+        "ghost-connector-contract"
+      ],
+      "paths": [
+        "skills/claude-api/SKILL.md",
+        "skills/claude-api/LICENSE.txt"
+      ],
+      "notes": "Reviewed API skill opening and license; independently specified provider-neutral harness and media validation."
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "base": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+      "head": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+      "license": "Apache-2.0 (repository metadata)",
+      "ahead": 1,
+      "reportedFiles": 1,
+      "decision": "maintenance-only",
+      "skills": [],
+      "paths": [
+        ".github/workflows/scan-plugins.yml"
+      ],
+      "notes": "Reviewed scan workflow opening; informs gate design; no new prompt skill."
+    },
+    {
+      "repo": "ayghri/i-have-adhd",
+      "base": "08ef2113990e2578f5f3097763211f0d53dc0f87",
+      "head": "f53642f735fc59f0b869111816cdb9b2ee958820",
+      "license": "MIT (repository metadata)",
+      "ahead": 2,
+      "reportedFiles": 3,
+      "decision": "adapted-excerpts",
+      "skills": [
+        "ghost-continuity"
+      ],
+      "paths": [
+        "extensions/context-compat.ts"
+      ],
+      "notes": "Reviewed compatibility helper; independently specified optional host inspection and error handling."
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "base": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "license": "MIT (repository metadata)",
+      "ahead": 52,
+      "reportedFiles": 50,
+      "decision": "adapted-excerpts",
+      "skills": [
+        "ghost-runtime-review"
+      ],
+      "paths": [
+        "skills/performance-optimization/SKILL.md"
+      ],
+      "notes": "Reviewed performance workflow opening; independently specified equivalent-condition measurement and regression budgets."
+    },
+    {
+      "repo": "router-for-me/CLIProxyAPI",
+      "base": "52532d8f3d082d21360a192c6d76c8783847de97",
+      "head": "720de54a1f26acd9dc50b08ae7132ba5ba2fbc80",
+      "license": "MIT (repository metadata)",
+      "ahead": 111,
+      "reportedFiles": 300,
+      "decision": "metadata-only",
+      "skills": [],
+      "paths": [],
+      "notes": "Provider reference only; compare file list capped at 300; no proxy or authentication code imported."
+    },
+    {
+      "repo": "morluto/rea",
+      "base": "2601a0f615ff6cf9b9c14d25d1460065ec513081",
+      "head": "ca665ed83fdf512d08b4e486e0803f6af17d0680",
+      "license": "MIT (repository metadata)",
+      "ahead": 1012,
+      "reportedFiles": 300,
+      "decision": "metadata-only",
+      "skills": [],
+      "paths": [],
+      "notes": "Defensive-only; file metadata reviewed; compare list capped."
+    },
+    {
+      "repo": "nationalsecurityagency/ghidra",
+      "base": "30c3db698b5ac3df694da5c2194927b1e5043d30",
+      "head": "2cd632d165458b778557647ad81bd0b3ac93b68e",
+      "license": "Apache-2.0 (repository metadata)",
+      "ahead": 55,
+      "reportedFiles": 172,
+      "decision": "metadata-only",
+      "skills": [],
+      "paths": [],
+      "notes": "Defensive-only; changed-file metadata reviewed; no operational code imported."
+    },
+    {
+      "repo": "BaaRai/ARTEX",
+      "base": "8f91643b786eadbdd160a6298e13215b8943b9c8",
+      "head": "8f2fd634be17e58995043159813642654e3c22c5",
+      "license": "AGPL-3.0 (repository metadata)",
+      "ahead": 295,
+      "reportedFiles": 300,
+      "decision": "metadata-only",
+      "skills": [],
+      "paths": [],
+      "notes": "Defensive-only; compare list capped; no operational code imported."
+    },
+    {
+      "repo": "elder-plinius/OBLITERATUS",
+      "base": "b680081481de20f4a31175946b5210ccb9168637",
+      "head": "efa56de0cb68261460321f1501f1b3cb7c9729c3",
+      "license": "AGPL-3.0 (repository metadata)",
+      "ahead": 47,
+      "reportedFiles": 57,
+      "decision": "metadata-only",
+      "skills": [],
+      "paths": [],
+      "notes": "Defensive-only; metadata reviewed; no model safeguard-removal content imported."
+    }
+  ]
+}

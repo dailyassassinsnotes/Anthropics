@@ -112,3 +112,18 @@ for(const item of mapping.items) {
 }
 assert.deepEqual(covered,reviewedKeys)
 console.log('Coverage audit: '+reviewedKeys.size+' reviewed excerpts mapped to local skill files; remaining candidates are pending, not implemented.')
+
+// Static adaptations must reach every host, not only the research ledger.
+for (const [id,title] of [["ghost-domain-contract","SPECIFICATION GRAPH AND CHANGE REVIEW"],["ghost-continuity","TIMESTAMPED HANDOFF AND HOST CONTEXT COMPATIBILITY"],["ghost-connector-contract","PROVIDER HARNESS AND MULTIMODAL API VERIFICATION"],["ghost-design-system","DENSITY AND MULTILINGUAL DESIGN VALIDATION"],["ghost-runtime-review","MEASURED PERFORMANCE AND REGRESSION BUDGETS"]]) {
+  assert.ok(catalog.includes(title), title)
+  assert.ok(read('Mods/GhostCodex/skills/'+id+'/SKILL.md').includes(title),id)
+}
+const deltaAudit=JSON.parse(read('Mods/GhostPrompts/research/upstream-delta-audit.json'))
+assert.equal(deltaAudit.records.length,11)
+for(const record of deltaAudit.records){
+  const source=upstream.sources.find(s=>s.repo===record.repo)
+  assert.ok(source && source.sha===record.base)
+  assert.match(record.head,/^[a-f0-9]{40}$/)
+  if(source.reviewMode==='defensive-only')assert.equal(record.decision,'metadata-only')
+  for(const id of record.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+}
