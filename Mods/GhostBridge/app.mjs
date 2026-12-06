@@ -130,8 +130,8 @@ $('claude-check').addEventListener('click',async()=>{
   finally{button.disabled=running||!config?.providers?.anthropic}
 })
 $('copy-claude-login').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('node scripts/ghost-claude.mjs login');$('claude-check-status').textContent='Native login command copied.'}
-  catch{$('claude-check-status').textContent='Copy the displayed command manually.'}
+  try{await navigator.clipboard.writeText('node scripts/ghost-claude.mjs login');$('native-status').textContent='Native login command copied.'}
+  catch{$('native-status').textContent='Copy the displayed command manually.'}
 })
 
 async function endEditor(save){
