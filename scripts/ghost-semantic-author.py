@@ -146,6 +146,7 @@ def propose(report,api,mastery,ledger,call=None,settings=None,limit=2):
     if settings is None:
         return []
     provider,model,reviewer,key=settings
+    if len(mastery)>100000: raise ValueError("Mastery exceeds bounded semantic review context; manual review required")
     invoke=call or model_call
     known={(r.get("repo"),r.get("head"),r.get("path")) for r in ledger.get("records",[])}
     result=[]

@@ -19,3 +19,11 @@ test('scheduled evaluation selects every newly compiled skill plus core regressi
  assert.deepEqual(selectedCases(['--adaptations'],after,before).map(x=>x.id),['direct','ripple','adapt-new-a','adapt-new-b'])
  assert.throws(()=>selectedCases(['--adaptations'],before,before))
 })
+
+test('equal aggregate scores cannot conceal a lost requirement',async()=>{
+ const c={id:'swap-check',draft:'safe synthetic request',required:['preserved','other'],forbidden:['unsafe']}
+ const judge=async data=>JSON.stringify(Object.fromEntries(['a','b'].map(k=>[k,{required:data[k]==='old'?[true,false]:[false,true],forbidden:[false]}])))
+ const result=await evaluateCase(c,async()=>'old',async()=>'new',judge)
+ assert.equal(result.baseline.required,result.candidate.required)
+ assert.equal(result.nonRegression,false)
+})

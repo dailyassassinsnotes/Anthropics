@@ -20,7 +20,7 @@ export async function evaluateCase(c,baseline,candidate,judge){
  const [old,next]=swap?[v.b,v.a]:[v.a,v.b]
  const score=x=>({required:x.required.filter(Boolean).length,forbidden:x.forbidden.filter(Boolean).length})
  const baselineScore=score(old),candidateScore=score(next)
- return {id:c.id,baseline:baselineScore,candidate:candidateScore,baselineChars:a.length,candidateChars:b.length,nonRegression:candidateScore.required>=baselineScore.required&&candidateScore.forbidden<=baselineScore.forbidden,allCriteria:candidateScore.required===c.required.length&&candidateScore.forbidden===0}
+ return {id:c.id,baseline:baselineScore,candidate:candidateScore,baselineChars:a.length,candidateChars:b.length,nonRegression:old.required.every((v,i)=>!v||next.required[i])&&next.forbidden.every((v,i)=>!v||old.forbidden[i]),allCriteria:candidateScore.required===c.required.length&&candidateScore.forbidden===0}
 }
 export function selectedCases(ids,fixtures,baselineFixtures){
  if(ids.length===1&&ids[0]==='--adaptations'){
