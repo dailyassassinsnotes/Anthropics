@@ -75,3 +75,7 @@ The Claude skills and best-practices documentation was reopened to confirm conte
 ## RC.12 canonical skill consolidation
 
 The overlapping ghost-evaluation-design and ghost-evaluation entry points are consolidated into ghost-evaluation in both packages and the shared mastery. The former ID is recorded as retired in skill-consolidation.json. Historical fixture IDs remain unchanged. This is a reviewed capability merge, not a claim that every semantically similar skill in the catalog is a duplicate. Prompt product and dataset delivery remain distinct from evaluation execution. Existing project-copied skills are user-owned and are not silently removed by the installer.
+
+## Documentation and subtitle method review
+
+Reviewed official Claude Code Skills, Artifacts, Memory and Best Practices pages and the supplied Bengali auto-generated subtitle of YouTube Jz4QT0vH-MU (00:00–09:41; actual video playback unavailable). Methods adopted: goal brief versus SOP, context-sized prompts, one canonical fact, trigger/procedure/done skill structure, pass/fail evidence, iterative improvements from verified work, and authorized artifact delivery. The subtitle's 200-line recommendation is for CLAUDE.md; Ghost's instruction body minimum of 201 characters is a separate product policy, not a Claude requirement. Source model/effort claims are not adopted as fixed platform facts. Native settings are not changed automatically.
