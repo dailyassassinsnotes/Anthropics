@@ -14,7 +14,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   for(const view of views)view.hidden=view.dataset.view!==current
   for(const link of nav){if(link.dataset.route===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
   if(write&&!editorKey&&location.hash!=='#/'+publicRoutes[current])history.pushState(null,'','#/'+publicRoutes[current])
-  if($('provider-drawer').open)$('provider-drawer').close()
+  if($('provider-drawer').open)closeDrawer()
   if(current==='routing')syncRoute()
   if(current==='config-panel')setConfigView('common')
   if(current==='account-heading'){if(id==='native-heading')openOAuth('nativeClaude');else if(id==='account-heading'&&snapshot?.account.active!==null)openOAuth('chatgpt')}
@@ -27,7 +27,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  window.addEventListener('popstate',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
  window.addEventListener('hashchange',()=>{if(!editorKey)navigate(location.hash.slice(1),false)})
  function showLogin(){
-  if($('provider-drawer').open)$('provider-drawer').close()
+  if($('provider-drawer').open)closeDrawer()
   if(!editorKey)history.replaceState(null,'','#/login')
   $('workspace').hidden=true;$('management-login').hidden=false;$('login-origin').textContent=location.origin
   $('management-key').value='';$('management-key').type='password';$('password-toggle').setAttribute('aria-label','Show management key');$('password-toggle').title='Show management key';$('management-key').focus();paintMatrix()
@@ -88,15 +88,18 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  for(const b of document.querySelectorAll('[data-oauth-panel]'))b.addEventListener('click',()=>openOAuth(b.dataset.oauthPanel))
  function drawerList(){drawerProvider=null;$('drawer-list').hidden=false;$('drawer-api-form').hidden=true;$('drawer-key').value='';$('drawer-status').textContent='';$('drawer-heading').textContent='Add provider'}
  function openDrawer(){if(!drawer.open)drawer.showModal();drawerList()}
+ function closeDrawer(){drawerList();if(drawer.open)drawer.close()}
  $('add-provider').addEventListener('click',openDrawer)
- for(const id of ['drawer-x','drawer-close'])$(id).addEventListener('click',()=>drawer.close())
+ for(const id of ['drawer-x','drawer-close'])$(id).addEventListener('click',closeDrawer)
  $('drawer-back').addEventListener('click',drawerList)
- drawer.addEventListener('close',drawerList)
- drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}})
+ // Native cancel fires before the dialog closes; clear sensitive unsaved input synchronously.
+ drawer.addEventListener('cancel',drawerList)
+ drawer.addEventListener('close',()=>{if(!drawer.open)drawerList()})
+ drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer()}})
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-provider-connect]');if(!b)return
   const n=b.dataset.providerConnect;if(blocked())return
-  if(n==='chatgpt'||n==='nativeClaude'){if(drawer.open)drawer.close();navigate('account-heading');openOAuth(n);return}
+  if(n==='chatgpt'||n==='nativeClaude'){if(drawer.open)closeDrawer();navigate('account-heading');openOAuth(n);return}
   if(!['openai','anthropic'].includes(n))return
   if(!drawer.open)drawer.showModal()
   drawerProvider=n;$('drawer-heading').textContent='Configure '+names[n];$('drawer-list').hidden=true;$('drawer-api-form').hidden=false
@@ -105,7 +108,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  $('drawer-api-form').addEventListener('submit',async e=>{
   e.preventDefault();if(blocked()||!drawerProvider)return
   managementBusy=true;const provider=drawerProvider,key=$('drawer-key').value; $('drawer-key').value='';const submit=e.target.querySelector('button[type=submit]');submit.disabled=true
-  try{await post('/management/api-config',{provider,model:$('drawer-model').value,key});await loadConfig();drawer.close()}
+  try{await post('/management/api-config',{provider,model:$('drawer-model').value,key});await loadConfig();closeDrawer()}
   catch(e){$('drawer-status').textContent=e.message}
   finally{managementBusy=false;submit.disabled=false;if(snapshot)render(snapshot)}
  })
@@ -125,14 +128,29 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  let visibleEvents=[]
  function renderLogs(){
   if(!snapshot)return
-  const filter=$('log-filter').value,q=$('log-search').value.toLowerCase(),events=snapshot.management.activity.events.filter(x=>(filter==='all'||x.outcome===filter)&&[names[x.provider],x.outcome,x.fallback?'fallback':'',x.reviewed?'reviewed':'',new Date(x.time).toLocaleString()].join(' ').toLowerCase().includes(q))
+  const filter=$('log-filter').value,q=$('log-search').value.trim().toLowerCase(),provider=$('log-provider').value,route=$('log-route').value
+  const events=snapshot.management.activity.events.filter(x=>(filter==='all'||x.outcome===filter)&&(provider==='all'||x.provider===provider)&&(route==='all'||(route==='fallback'&&x.fallback)||(route==='reviewed'&&x.reviewed)||(route==='standard'&&!x.fallback&&!x.reviewed))&&[names[x.provider],x.outcome,x.fallback?'fallback':'',x.reviewed?'reviewed':'',new Date(x.time).toLocaleString()].join(' ').toLowerCase().includes(q))
   for(const tab of document.querySelectorAll('[data-log-view]'))tab.setAttribute('aria-pressed',String(tab.dataset.logView===filter))
   visibleEvents=events;$('log-placeholder').hidden=events.length>0;$('activity-table').hidden=events.length===0
   $('log-rows').replaceChildren(...events.map(x=>{const row=el('tr');for(const value of [new Date(x.time).toLocaleString(),names[x.provider]??'Invalid route',x.outcome,x.durationMs+' ms',x.fallback?'Fallback':x.reviewed?'Reviewed':'Standard'])row.append(el('td',value));return row}))
   $('log-empty').textContent=events.length?events.length+' matching events · up to 200 retained':'No matching rewrite events.'
  }
- $('log-filter').addEventListener('change',renderLogs)
+ for(const id of ['log-filter','log-provider','log-route'])$(id).addEventListener('change',renderLogs)
  $('log-search').addEventListener('input',renderLogs)
+ $('log-reset').addEventListener('click',()=>{for(const id of ['log-filter','log-provider','log-route'])$(id).value='all';$('log-search').value='';renderLogs()})
+ // Opt-in, bounded local snapshots only. Never probe providers or start inference.
+ let logTimer,logRefreshing=false
+ const refreshLogs=async()=>{
+  if(current!=='logs'||document.hidden||$('workspace').hidden||blocked()||logRefreshing)return
+  logRefreshing=true
+  try{await loadConfig()}catch(e){$('log-empty').textContent=e.message}
+  finally{logRefreshing=false}
+ }
+ $('log-auto-refresh').addEventListener('change',()=>{
+  if(logTimer!==undefined){clearInterval(logTimer);logTimer=undefined}
+  if($('log-auto-refresh').checked){void refreshLogs();logTimer=setInterval(refreshLogs,5000)}
+ })
+ window.addEventListener('pagehide',()=>{if(logTimer!==undefined)clearInterval(logTimer)})
  $('log-export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(visibleEvents,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='ghost-activity.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
  for(const tab of document.querySelectorAll('[data-log-view]'))tab.addEventListener('click',()=>{$('log-filter').value=tab.dataset.logView;renderLogs()})
  for(const id of ['logs-refresh','quota-refresh'])$(id).addEventListener('click',async()=>{if(!blocked())try{await loadConfig()}catch(e){$('dashboard-status').textContent=e.message}})
