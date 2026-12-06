@@ -132,6 +132,20 @@ def compile_plan(plan,semantic_plan=None):
     state["records"].extend(new)
     writes[LEDGER]=json.dumps(state,indent=2,ensure_ascii=False)+"\n"
     writes[evaluation]=json.dumps(suite,indent=2,ensure_ascii=False)+"\n"
+    manifests=[PROMPTS/'.claude-plugin/plugin.json',CODEX/'.codex-plugin/plugin.json']
+    versions=[json.loads(p.read_text(encoding='utf-8')) for p in manifests]
+    old_version=versions[0]['version']
+    if versions[1]['version']!=old_version: raise ValueError('plugin release mismatch')
+    match_version=re.fullmatch(r'(\d+\.\d+\.\d+)-rc\.(\d+)',old_version)
+    if not match_version: raise ValueError('Set an explicit next release candidate version before compiling')
+    next_version=match_version.group(1)+'-rc.'+str(int(match_version.group(2))+1)
+    release=PROMPTS/'hooks/release-version.ts'
+    old_release=release.read_text(encoding='utf-8')
+    if old_release.count("GHOST_VERSION = '"+old_version+"'")!=1: raise ValueError('loaded version mismatch')
+    writes[release]=old_release.replace("GHOST_VERSION = '"+old_version+"'","GHOST_VERSION = '"+next_version+"'")
+    for p,v in zip(manifests,versions):
+        v['version']=next_version
+        writes[p]=json.dumps(v,indent=2,ensure_ascii=False)+'\n'
     for path,text in writes.items():
         if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
             raise ValueError("unsafe output")

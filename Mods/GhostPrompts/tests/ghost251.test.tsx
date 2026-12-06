@@ -414,7 +414,7 @@ test('2.5.1 desktop: the row is the ghost, the pill, then the dropdown directly 
   expect(menu?.type).toBe('Select')
   expect(Object.keys(menu?.props ?? {}).includes('label')).toBe(false)
   expect(await menuCaption(ui)).toBe(undefined)
-  expect(((menu?.props?.['options'] ?? []) as { label?: string }[]).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show'])
+  expect(((menu?.props?.['options'] ?? []) as { label?: string }[]).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show', 'Update'])
   const bare = (await kids()).filter(k => k.type === 'Text' || (k.type === 'Box' && (k.children ?? []).length === 0))
   expect(bare.length).toBe(0)
 

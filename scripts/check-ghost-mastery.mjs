@@ -141,3 +141,5 @@ for(const rec of compiled.records){
     for(const item of rec.checks)assert.ok(catalog.includes(item))
   }
 }
+
+assert.ok(read('Mods/GhostPrompts/hooks/release-version.ts').includes("GHOST_VERSION = '"+manifest.version+"'"),'Loaded update version must match both native manifests')

@@ -40,19 +40,25 @@ class CompilerTests(unittest.TestCase):
             ledger=prompts/"research/compiled-capabilities.json";ledger.parent.mkdir()
             ledger.write_text('{"schema":1,"records":[]}',encoding="utf-8")
             (prompts/"research/evaluation-cases.json").write_text('{"cases":[]}',encoding="utf-8")
+            for pkg,filename in [(prompts,".claude-plugin"),(codex,".codex-plugin")]:
+                (pkg/filename).mkdir()
+                (pkg/filename/"plugin.json").write_text('{"name":"ghost","version":"3.0.0-rc.9"}',encoding="utf-8")
+            (prompts/"hooks/release-version.ts").write_text("export const GHOST_VERSION = '3.0.0-rc.9'\n",encoding="utf-8")
             with patch.multiple(c,ROOT=root,PROMPTS=prompts,CODEX=codex,LEDGER=ledger):
                 writes=c.compile_plan(plan)
-                self.assertEqual(len(writes),7)
+                self.assertEqual(len(writes),10)
                 self.assertEqual(json.loads((prompts/"research/evaluation-cases.json").read_text())["cases"][0]["id"],"adapt-ghost-review-scope")
                 a=prompts/"skills/ghost-review-scope/SKILL.md";b=codex/"skills/ghost-review-scope/SKILL.md"
                 self.assertEqual(a.read_bytes(),b.read_bytes())
                 self.assertNotIn("EXTERNAL_TEXT_NOT_COPIED",a.read_text())
+                self.assertEqual(json.loads((prompts/".claude-plugin/plugin.json").read_text())["version"],"3.0.0-rc.10")
+                self.assertEqual(json.loads((codex/".codex-plugin/plugin.json").read_text())["version"],"3.0.0-rc.10")
                 self.assertEqual(c.compile_plan(plan),[])
                 # A screened semantic record must produce actual matching local skill and fixture files.
                 proposal={"title":"LOCAL WORKFLOW ACCEPTANCE METHOD","description":"Apply to a product workflow with observable transitions.","body":"Trace the steps a user follows in a representative product flow, then compare each observed state with the expected behavior before reporting completion.","checks":["Record the actual observed intermediate state.","Verify a controlled interruption and recovery."],"example":"Build a checkout workflow with a working recovery path."}
                 row={**proposal,"id":c.semantic.identity(proposal),"method":"semantic-draft","repo":"mattpocock/skills","base":"b"*40,"head":"a"*40,"path":"skills/example/SKILL.md","license":"MIT","patchSha256":"c"*64,"authorModel":"fixture","reviewModel":"fixture"}
                 writes=c.compile_plan([], [row])
-                self.assertEqual(len(writes),7)
+                self.assertEqual(len(writes),10)
                 name=row["id"]
                 self.assertEqual((prompts/"skills"/name/"SKILL.md").read_bytes(),(codex/"skills"/name/"SKILL.md").read_bytes())
                 self.assertIn(proposal["body"],(prompts/"skills/ghost/references/mastery.md").read_text())

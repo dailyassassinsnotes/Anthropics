@@ -115,11 +115,11 @@ jobs:
           set -euo pipefail
           file=Mods/GhostPrompts/research/upstream-candidate.json
           test -s "$file"
-          git add -- "$file" Mods/GhostPrompts/research/compiled-capabilities.json Mods/GhostPrompts/research/evaluation-cases.json Mods/GhostPrompts/hooks/mastery.ts Mods/GhostPrompts/skills Mods/GhostCodex/skills
+          git add -- "$file" Mods/GhostPrompts/research/compiled-capabilities.json Mods/GhostPrompts/research/evaluation-cases.json Mods/GhostPrompts/hooks/mastery.ts Mods/GhostPrompts/hooks/release-version.ts Mods/GhostPrompts/.claude-plugin/plugin.json Mods/GhostCodex/.codex-plugin/plugin.json Mods/GhostPrompts/skills Mods/GhostCodex/skills
           if git diff --cached --quiet; then exit 0; fi
           while IFS= read -r changed; do
             case "$changed" in
-              Mods/GhostPrompts/research/upstream-candidate.json|Mods/GhostPrompts/research/compiled-capabilities.json|Mods/GhostPrompts/research/evaluation-cases.json|Mods/GhostPrompts/hooks/mastery.ts|Mods/GhostPrompts/skills/ghost/references/mastery.md|Mods/GhostCodex/skills/ghost/references/mastery.md|Mods/GhostPrompts/skills/ghost-*/SKILL.md|Mods/GhostCodex/skills/ghost-*/SKILL.md) ;;
+              Mods/GhostPrompts/research/upstream-candidate.json|Mods/GhostPrompts/research/compiled-capabilities.json|Mods/GhostPrompts/research/evaluation-cases.json|Mods/GhostPrompts/hooks/mastery.ts|Mods/GhostPrompts/hooks/release-version.ts|Mods/GhostPrompts/.claude-plugin/plugin.json|Mods/GhostCodex/.codex-plugin/plugin.json|Mods/GhostPrompts/skills/ghost/references/mastery.md|Mods/GhostCodex/skills/ghost/references/mastery.md|Mods/GhostPrompts/skills/ghost-*/SKILL.md|Mods/GhostCodex/skills/ghost-*/SKILL.md) ;;
               *) echo "Unexpected staged file"; exit 1;;
             esac
           done < <(git diff --cached --name-only)

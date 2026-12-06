@@ -300,8 +300,8 @@ test('2.5 desktop: the Ghost control is a dropdown with no caption, directly aft
   expect(rest !== undefined && !('label' in rest)).toBe(true)
   expect(await menuCaption(ui)).toBe(undefined)
   // The two choices, Ghost and Show, under the resting row the dropdown shows when closed.
-  expect((rest?.options ?? []).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show'])
-  expect((rest?.options ?? []).slice(1).map(o => o.value)).toEqual(['ghost', 'show'])
+  expect((rest?.options ?? []).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show', 'Update'])
+  expect((rest?.options ?? []).slice(1).map(o => o.value)).toEqual(['ghost', 'show', 'update'])
   expect(rest?.value).toBe(rest?.options?.[0]?.value)
   // No Ghost button, no Show button, no Crew button beside it.
   expect((await pillNow(ui)).row).toEqual(['Svg:', 'Box:', 'Select:ghost-menu'])
@@ -313,7 +313,7 @@ test('2.5 desktop: the Ghost control is a dropdown with no caption, directly aft
   const afterShow = await menu()
   expect(afterShow?.value).toBe(afterShow?.options?.[0]?.value)
   expect(afterShow?.value !== rest?.value).toBe(true)
-  expect((afterShow?.options ?? []).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show'])
+  expect((afterShow?.options ?? []).map(o => o.label)).toEqual(['Choice', 'Ghost', 'Show', 'Update'])
   // The same choice again works at once.
   await ui.select({ key: 'ghost-menu', value: 'show' })
   expect(opened).toEqual(['ghost', 'ghost'])

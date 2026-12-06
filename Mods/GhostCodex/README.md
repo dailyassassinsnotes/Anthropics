@@ -19,3 +19,7 @@ RC.3 adds six product/creative/engineering/data tracks to the same shared librar
 RC.4 adds five local practical prompt-pattern skills and concrete original examples. No remote catalog or monitoring registry is required for rewriting.
 
 RC.5 adds seven concrete local workflows with a development-only capability inventory and adaptation ledger. Live comparative evaluation remains pending.
+
+## Synchronized updates
+
+The Ghost upstream compiler advances the Claude and Codex manifest versions together when a new static skill candidate is generated. After an approved publication, update Ghost through Codex's native plugin marketplace/picker. Claude's dropdown Update does not install or modify Codex plugins. Native Codex Desktop custom pre-submit dropdown support remains unverified.

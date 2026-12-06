@@ -25,6 +25,7 @@ import type { GhostView } from '../types'
 import { GHOST_BAND_SVG, GHOST_IDLE_SVG, GHOST_SLOT, GHOST_WORKING_SVG, GOLD } from './art'
 import { EMPTY_MESSAGE, GHOST_SYSTEM, WORKING_MESSAGE, fence, improve, makeRedactor } from './core'
 import type { Completion, GhostQuestion, Improved } from './core'
+import { hostUpdate } from './plugin-update'
 import {
   CREW_TITLE,
   beginStep,
@@ -67,6 +68,8 @@ const PILL_MIN_COLS = 24
 const MENU_REST = 'Choice'
 const MENU_RUN = 'ghost'
 const MENU_SHOW = 'show'
+const MENU_UPDATE = 'update'
+let updateInProgress = false
 const menu = atom({ plugin: 'ghost', key: 'menu' } as const, 0)
 const PLACED = 'Improved prompt is in your prompt box. Review it, then press Enter yourself. Nothing was sent.'
 const RESTORED = 'Your original draft is back in the prompt box.'
@@ -372,6 +375,15 @@ async function pickMenu($: EngineInterface, value: string): Promise<void> {
   }
   if (value === MENU_RUN) await pressGhost($)
   else if (value === MENU_SHOW) await openPane($)
+  else if (value === MENU_UPDATE) await pressUpdate($)
+}
+
+async function pressUpdate($: EngineInterface): Promise<void> {
+  if (updateInProgress || job !== undefined) { say($, 'Ghost is busy. Finish the current action before updating.'); return }
+  updateInProgress = true
+  try { await hostUpdate($) }
+  catch { say($, 'Ghost update could not complete. Your draft is unchanged.') }
+  finally { updateInProgress = false }
 }
 
 // The role the running-step line shows: the newest running step, the main
@@ -669,6 +681,10 @@ export const register: Register = on => {
   // press's own `$`: its model and dialog calls then stop the hook's 10 s
   // clock, which a `$` captured while drawing does not. Answered here, the
   // elements' own onPress / onSubmit (no-ops) never run.
+  on('ui.press', { element: 'ghost-update' }, async ($, e) => {
+    await pressUpdate($)
+    return { element: e.element }
+  })
   on('ui.press', { element: 'ghost' }, async ($, e) => {
     await pressGhost($)
     return { element: e.element }
@@ -807,6 +823,7 @@ export const register: Register = on => {
           { value: rest, label: MENU_REST },
           { value: MENU_RUN, label: 'Ghost' },
           { value: MENU_SHOW, label: 'Show' },
+          { value: MENU_UPDATE, label: 'Update' },
         ]}
         onSelect={() => undefined}
       />
@@ -902,6 +919,7 @@ export const register: Register = on => {
             onSubmit={() => undefined}
           />
         ) : null}
+        {!isWorking ? <Button key="ghost-update" label="Update" onPress={() => undefined} /> : null}
         <Button key="close" role="dismiss" label="Close" onPress={() => closePane($)} />
       </Box>
     )
