@@ -24,6 +24,7 @@ jobs:
         run: |
           python3 scripts/test-ghost-upstream-intelligence.py
           python3 scripts/test-ghost-static-compiler.py
+          python3 scripts/test-ghost-semantic-author.py
           node scripts/check-ghost-mastery.mjs
           node --test Mods/GhostBridge/*.test.mjs scripts/ghost-live-evaluation.test.mjs
       - name: Collect bounded diff and skill implementation plan
@@ -31,6 +32,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHOST_COMPILER_MODE: plan
+          GHOST_SEMANTIC_AUTHOR_ENABLED: ${{ vars.GHOST_SEMANTIC_AUTHOR_ENABLED }}
+          GHOST_AUTHOR_PROVIDER: ${{ vars.GHOST_AUTHOR_PROVIDER }}
+          GHOST_AUTHOR_MODEL: ${{ vars.GHOST_AUTHOR_MODEL }}
+          GHOST_AUTHOR_REVIEW_MODEL: ${{ vars.GHOST_AUTHOR_REVIEW_MODEL }}
+          GHOST_AUTHOR_OPENAI_KEY: ${{ secrets.GHOST_AUTHOR_OPENAI_KEY }}
+          GHOST_AUTHOR_ANTHROPIC_KEY: ${{ secrets.GHOST_AUTHOR_ANTHROPIC_KEY }}
         run: python3 scripts/ghost-static-compiler.py
       - name: Compile and verify actual candidate in read-only job
         if: steps.scan.outputs.implementation == '1'

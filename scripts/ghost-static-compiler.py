@@ -7,6 +7,10 @@ import os
 import re
 from pathlib import Path
 
+semantic_spec=importlib.util.spec_from_file_location('semantic',Path(__file__).with_name('ghost-semantic-author.py'))
+semantic=importlib.util.module_from_spec(semantic_spec)
+semantic_spec.loader.exec_module(semantic)
+
 ROOT=Path(__file__).resolve().parents[1]
 PROMPTS=ROOT/"Mods/GhostPrompts"
 CODEX=ROOT/"Mods/GhostCodex"
@@ -73,9 +77,15 @@ def validate(plan):
             raise ValueError("untrusted evidence")
         seen.add(row["id"])
     return sorted(plan,key=lambda r:r["id"])
-def compile_plan(plan):
+def compile_plan(plan,semantic_plan=None):
     plan=validate(plan)
     local=rules()
+    semantic_plan=semantic_plan or []
+    # Semantic plans have been independently verified against immutable source evidence by main.
+    for record in semantic_plan:
+        if record['id'] in local: raise ValueError('duplicate local rule')
+        local[record['id']]={**record,'body':semantic.skill_body(record)}
+    plan=plan+semantic_plan
     state=ledger()
     known={r["id"] for r in state["records"]}
     new=[r for r in plan if r["id"] not in known]
@@ -120,22 +130,26 @@ def main():
     if mode=="plan":
         report=scan.collect()
         plan=candidates(report)
-        payload=base64.b64encode(json.dumps({"report":report,"plan":plan},separators=(",",":")).encode()).decode()
+        mastery=(PROMPTS/'skills/ghost/references/mastery.md').read_text(encoding='utf-8')
+        semantic_plan=semantic.propose(report,scan.watch.api,mastery,ledger())
+        payload=base64.b64encode(json.dumps({"report":report,"plan":plan,"semantic":semantic_plan},separators=(",",":")).encode()).decode()
         if len(payload)>64000: raise ValueError("oversized plan")
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
             out.write("candidate="+(payload if report["records"] else "")+"\n")
-            out.write("implementation="+("1" if plan else "0")+"\n")
+            out.write("implementation="+("1" if plan or semantic_plan else "0")+"\n")
     elif mode=="compile":
         encoded=os.environ["GHOST_CANDIDATE"]
         if len(encoded)>64000: raise ValueError("oversized plan")
         envelope=json.loads(base64.b64decode(encoded,validate=True))
-        if set(envelope)!={"report","plan"}: raise ValueError("unexpected envelope")
+        if set(envelope)!={"report","plan","semantic"}: raise ValueError("unexpected envelope")
         report=scan.validate(envelope["report"])
         plan=validate(envelope["plan"])
         # Independently recheck evidence at immutable revision before writing.
         if candidates(report)!=plan: raise ValueError("candidate evidence mismatch")
+        mastery=(PROMPTS/"skills/ghost/references/mastery.md").read_text(encoding="utf-8")
+        semantic_plan=semantic.verify(envelope["semantic"],report,scan.watch.api,mastery,ledger())
         if report["records"]: scan.REPORT.write_text(scan.canonical(report),encoding="utf-8")
-        print("\n".join(compile_plan(plan)))
+        print("\n".join(compile_plan(plan,semantic_plan)))
     else:
         raise ValueError("Select explicit plan or compile mode")
 if __name__=="__main__": main()

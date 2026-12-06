@@ -131,4 +131,13 @@ for(const record of deltaAudit.records){
 const compiled=JSON.parse(read('Mods/GhostPrompts/research/compiled-capabilities.json'))
 const rules=JSON.parse(read('scripts/ghost-capability-rules.json')).rules
 assert.equal(new Set(compiled.records.map(x=>x.id)).size,compiled.records.length)
-for(const rec of compiled.records){const r=rules.find(x=>x.id===rec.id);assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body));}
+for(const rec of compiled.records){
+  const r=rec.method==='semantic-draft'?rec:rules.find(x=>x.id===rec.id)
+  assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
+  if(rec.method==='semantic-draft'){
+    assert.match(rec.id,/^ghost-research-[a-f0-9]{16}$/)
+    assert.match(rec.patchSha256,/^[a-f0-9]{64}$/)
+    assert.ok(Array.isArray(rec.checks)&&rec.checks.length>=2)
+    for(const item of rec.checks)assert.ok(catalog.includes(item))
+  }
+}
