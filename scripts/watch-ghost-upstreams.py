@@ -10,8 +10,14 @@ ALLOWED = {"mattpocock/skills","infinri/Writ","affaan-m/ECC","nextlevelbuilder/u
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TARGET = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE = "Ghost upstream review needed"
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
 def api(path, data=None):
+    if not isinstance(path,str) or not path.startswith("/repos/") or any(c in path for c in "\r\n\\"):
+        raise ValueError("Invalid GitHub API path")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "ghost-upstream-review", "X-GitHub-Api-Version": "2022-11-28"}
     if TOKEN:
         headers["Authorization"] = "Bearer " + TOKEN
@@ -20,8 +26,11 @@ def api(path, data=None):
                                      method="GET" if data is None else "POST")
     if data is not None:
         request.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
+        raw = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("Upstream response exceeds review budget; manual review required")
+    return json.loads(raw)
 
 def main():
     lock = json.loads((ROOT / "Mods/GhostPrompts/research/upstream.json").read_text(encoding="utf-8"))

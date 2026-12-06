@@ -18,6 +18,22 @@ class CandidateTests(unittest.TestCase):
                     return {"status":status,"ahead_by":1,"files":files if files is not None else [{"filename":"untrusted text; never copied"}]}
             raise AssertionError(path)
         return api
+    def test_api_response_bound_and_path(self):
+        from unittest.mock import patch, MagicMock
+        with self.assertRaises(ValueError):
+            engine.watch.api("https://example.com/")
+        response=MagicMock()
+        response.__enter__.return_value=response
+        response.read.return_value=b"{}"
+        opener=MagicMock()
+        opener.open.return_value=response
+        with patch.object(engine.watch.urllib.request,"build_opener",return_value=opener):
+            self.assertEqual(engine.watch.api("/repos/example/project"),{})
+            response.read.assert_called_with(engine.watch.MAX_RESPONSE_BYTES+1)
+            with patch.object(engine.watch,"MAX_RESPONSE_BYTES",4):
+                response.read.return_value=b"12345"
+                with self.assertRaises(ValueError):
+                    engine.watch.api("/repos/example/project")
     def test_unchanged(self):
         self.assertEqual(engine.collect(self.fake(set()))["records"],[])
     def test_original_review_targets_no_untrusted_content(self):

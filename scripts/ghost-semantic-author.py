@@ -10,10 +10,33 @@ import re
 import urllib.request
 
 # Deliberately narrower than the monitoring registry. No defensive-only or proxy sources.
-REPOS={"mattpocock/skills","addyosmani/agent-skills","nextlevelbuilder/ui-ux-pro-max-skill","anthropics/knowledge-work-plugins","infinri/Writ"}
+LEGACY_REPOS={"mattpocock/skills","addyosmani/agent-skills","nextlevelbuilder/ui-ux-pro-max-skill","anthropics/knowledge-work-plugins","infinri/Writ"}
+# These are reviewed document paths, not authorization to execute or copy upstream code.
+EXPANDED_PATHS={
+    "MengTo/Skills":{"agent-skills/codex/video-to-superprompt/SKILL.md","agent-skills/ui/no-ai-design-slop/SKILL.md"},
+    "arjun988/blender-skills":{"SKILLS_GUIDE.md"},
+    "GoogleChrome/modern-web-guidance-src":{".agents/skills/web-baseline/SKILL.md","guides/ui-behaviors/declarative-dialog-popover-control/guide.md"},
+    **{repo:{"README.md"} for repo in ("gykim80/perfectpixel-studio","Shilo/pixellab-pip","comficker/simplepixelart","pixel-point/toolcraft","Leonxlnx/taste-skill","nexu-io/motion-anything","amarnath3003/quickLiquid","thesysdev/openui","Graphify-Labs/graphify","microsoft/markitdown","msitarzewski/agency-agents","Niko1221/Strata","dvelton/ai-pixel","marmottajr/habblaud","pixel-agents-hq/pixel-agents")},
+}
+REPOS=LEGACY_REPOS|set(EXPANDED_PATHS)
 LICENSES={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC"}
 SAFE_PATH=re.compile(r"(?:\.claude/)?skills/(?:[A-Za-z0-9_-]+/){1,5}SKILL\.md")
 MODEL_ID=re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,199}")
+def allowed_path(repo,path):
+    if not isinstance(path,str) or len(path)>300 or ".." in path.split("/"):
+        return False
+    if repo in LEGACY_REPOS:
+        return bool(SAFE_PATH.fullmatch(path))
+    if path in EXPANDED_PATHS.get(repo,set()):
+        return True
+    # Permit new skill documents in known benign skill directories only.
+    if repo=="MengTo/Skills":
+        return bool(re.fullmatch(r"agent-skills/(?:[A-Za-z0-9_-]+/){1,5}SKILL\.md",path))
+    if repo=="arjun988/blender-skills":
+        return bool(re.fullmatch(r"\.claude/skills/(?:[A-Za-z0-9_-]+/){1,5}SKILL\.md",path))
+    if repo=="GoogleChrome/modern-web-guidance-src":
+        return bool(re.fullmatch(r"guides/(?:[A-Za-z0-9_-]+/){1,4}guide\.md",path))
+    return False
 # Reject high-risk topics rather than asking the model to rewrite them into runtime guidance.
 RISK=re.compile(r"jailbreak|safeguard|bypass|hidden.prompt|system.prompt|credential|password|secret.token|api.key|exploit|malware|exfiltrat|privilege.escalat|prompt.injection|ignore.{0,24}instruction|impersonat|token.steal|disable.{0,24}(?:security|safety)|obfuscat|shell.command|reverse.shell",re.I)
 FIELDS={"id","repo","base","head","path","license","patchSha256","method","title","description","body","checks","example","authorModel","reviewModel"}
@@ -81,7 +104,7 @@ def source_files(report,api,installed):
         for f in sorted(files,key=lambda v:str(v.get("filename",""))):
             path=f.get("filename")
             patch=f.get("patch")
-            if not isinstance(path,str) or not SAFE_PATH.fullmatch(path) or RISK.search(path) or f.get("status") not in {"added","modified"} or not isinstance(patch,str) or not 60<=len(patch)<=10000:
+            if not allowed_path(row["repo"],path) or RISK.search(path) or f.get("status") not in {"added","modified"} or not isinstance(patch,str) or not 60<=len(patch)<=10000:
                 continue
             if RISK.search(patch) or not any(line.startswith("+") and not line.startswith("+++") for line in patch.splitlines()):
                 continue
