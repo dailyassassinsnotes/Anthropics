@@ -210,7 +210,7 @@ export const firstAsk = (draft: string, nonce: string, canAsk: boolean): string 
   const tag = tagFor(nonce)
   return [
     'Improve this draft prompt.',
-    masteryHint(draft),
+    masteryHint(draft, GHOST_MASTERY),
     `<${tag}>`,
     draft,
     `</${tag}>`,
@@ -229,7 +229,7 @@ export const finalAsk = (draft: string, nonce: string, answers: Answer[]): strin
   )
   return [
     'Improve this draft prompt.',
-    masteryHint(draft),
+    masteryHint(draft, GHOST_MASTERY),
     `<${tag}>`,
     draft,
     `</${tag}>`,

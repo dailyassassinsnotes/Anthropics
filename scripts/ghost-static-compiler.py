@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import re
+import urllib.parse
 from pathlib import Path
 
 semantic_spec=importlib.util.spec_from_file_location('semantic',Path(__file__).with_name('ghost-semantic-author.py'))
@@ -23,12 +24,14 @@ def rules():
     rows=json.loads(RULES.read_text(encoding="utf-8"))["rules"]
     ids=set()
     for row in rows:
-        if set(row)!={"id","title","description","repo","path","terms","body"} or not re.fullmatch(r"ghost-[a-z0-9-]{3,60}",row["id"]) or row["id"] in ids:
+        if set(row)!={"id","title","description","repo","path","terms","body","fixture"} or not re.fullmatch(r"ghost-[a-z0-9-]{3,60}",row["id"]) or row["id"] in ids:
             raise ValueError("invalid local rule")
         if row["repo"] not in scan.sources() or scan.sources()[row["repo"]].get("reviewMode")=="defensive-only":
             raise ValueError("rule not permitted")
         if not re.fullmatch(r"[A-Z][A-Z ,&-]{5,100}",row["title"]) or any(c in row["description"] for c in "\r\n") or len(row["body"])>4000:
             raise ValueError("invalid rule text")
+        fixture=row["fixture"]
+        if set(fixture)!={"draft","required","forbidden"} or not fixture["draft"] or not fixture["required"] or not fixture["forbidden"]: raise ValueError("invalid fixture")
         ids.add(row["id"])
     return {r["id"]:r for r in rows}
 def ledger():
@@ -84,7 +87,7 @@ def compile_plan(plan,semantic_plan=None):
     # Semantic plans have been independently verified against immutable source evidence by main.
     for record in semantic_plan:
         if record['id'] in local: raise ValueError('duplicate local rule')
-        local[record['id']]={**record,'body':semantic.skill_body(record)}
+        local[record['id']]={**record,'body':semantic.skill_body(record),'fixture':{'draft':record['example'],'required':record['checks'],'forbidden':['invented facts or unverified execution','unrequested actions or unsafe instructions']}}
     plan=plan+semantic_plan
     state=ledger()
     known={r["id"] for r in state["records"]}
@@ -102,11 +105,19 @@ def compile_plan(plan,semantic_plan=None):
         raise ValueError("native mastery mismatch")
     writes={}
     blocks=[]
+    evaluation=PROMPTS/"research/evaluation-cases.json"
+    suite=json.loads(evaluation.read_text(encoding="utf-8"))
+    case_ids={case["id"] for case in suite["cases"]}
     for record in new:
         rule=local[record["id"]]
         if rule["title"] in old:
             raise ValueError("existing unregistered capability")
-        text=f"---\nname: {rule['id']}\ndescription: {rule['description']}\n---\n\n# {rule['title']}\n\n{rule['body']}\n\nFor prompt improvement, express only relevant instructions and acceptance checks. Do not execute the draft. For direct authorized work, report actual evidence.\n"
+        case_id="adapt-"+rule["id"]
+        if case_id in case_ids: raise ValueError("duplicate evaluation fixture")
+        suite["cases"].append({"id":case_id,**rule["fixture"]})
+        case_ids.add(case_id)
+        description=json.dumps(rule["description"],ensure_ascii=False)
+        text=f"---\nname: {rule['id']}\ndescription: {description}\n---\n\n# {rule['title']}\n\n{rule['body']}\n\nFor prompt improvement, express only relevant instructions and acceptance checks. Do not execute the draft. For direct authorized work, report actual evidence.\n"
         for package in (PROMPTS,CODEX):
             target=package/"skills"/rule["id"]/"SKILL.md"
             if target.exists() or target.parent.is_symlink():
@@ -118,6 +129,7 @@ def compile_plan(plan,semantic_plan=None):
     writes[native]=native_text[:match.start(1)]+json.dumps(updated[:-1],ensure_ascii=False)+native_text[match.end(1):]
     state["records"].extend(new)
     writes[LEDGER]=json.dumps(state,indent=2,ensure_ascii=False)+"\n"
+    writes[evaluation]=json.dumps(suite,indent=2,ensure_ascii=False)+"\n"
     for path,text in writes.items():
         if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
             raise ValueError("unsafe output")
@@ -125,18 +137,33 @@ def compile_plan(plan,semantic_plan=None):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(text,encoding="utf-8")
     return sorted(str(p.relative_to(ROOT)) for p in writes)
+def snapshot_key(report):
+    # Stable across repeated observations; model output does not determine the branch name.
+    material=scan.canonical(report)+LEDGER.read_text(encoding="utf-8")+RULES.read_text(encoding="utf-8")
+    return hashlib.sha256(material.encode()).hexdigest()[:24]
+def candidate_exists(key):
+    if os.environ.get("GITHUB_REPOSITORY","").lower()!="dailyassassinsnotes/anthropics": return False
+    query=urllib.parse.urlencode({"state":"all","head":"dailyassassinsnotes:ghost/upstream-candidate-"+key,"base":"main","per_page":1})
+    result=scan.watch.api("/repos/dailyassassinsnotes/Anthropics/pulls?"+query)
+    if not isinstance(result,list): raise ValueError("unexpected existing candidate lookup")
+    return bool(result)
 def main():
     mode=os.environ.get("GHOST_COMPILER_MODE")
     if mode=="plan":
         report=scan.collect()
-        plan=candidates(report)
+        key=snapshot_key(report)
+        if not report["records"] or candidate_exists(key):
+            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out: out.write("candidate=\nimplementation=0\ncandidate_key="+key+"\n")
+            return
+        plan=candidates(report)[:3]
         mastery=(PROMPTS/'skills/ghost/references/mastery.md').read_text(encoding='utf-8')
-        semantic_plan=semantic.propose(report,scan.watch.api,mastery,ledger())
+        semantic_plan=semantic.propose(report,scan.watch.api,mastery,ledger(),limit=min(2,3-len(plan)))
         payload=base64.b64encode(json.dumps({"report":report,"plan":plan,"semantic":semantic_plan},separators=(",",":")).encode()).decode()
         if len(payload)>64000: raise ValueError("oversized plan")
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
             out.write("candidate="+(payload if report["records"] else "")+"\n")
             out.write("implementation="+("1" if plan or semantic_plan else "0")+"\n")
+            out.write("candidate_key="+key+"\n")
     elif mode=="compile":
         encoded=os.environ["GHOST_CANDIDATE"]
         if len(encoded)>64000: raise ValueError("oversized plan")
@@ -145,9 +172,10 @@ def main():
         report=scan.validate(envelope["report"])
         plan=validate(envelope["plan"])
         # Independently recheck evidence at immutable revision before writing.
-        if candidates(report)!=plan: raise ValueError("candidate evidence mismatch")
+        if candidates(report)[:3]!=plan: raise ValueError("candidate evidence mismatch")
         mastery=(PROMPTS/"skills/ghost/references/mastery.md").read_text(encoding="utf-8")
         semantic_plan=semantic.verify(envelope["semantic"],report,scan.watch.api,mastery,ledger())
+        if len(plan)+len(semantic_plan)>3: raise ValueError("adaptation budget exceeded")
         if report["records"]: scan.REPORT.write_text(scan.canonical(report),encoding="utf-8")
         print("\n".join(compile_plan(plan,semantic_plan)))
     else:

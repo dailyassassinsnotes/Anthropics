@@ -22,6 +22,16 @@ export async function evaluateCase(c,baseline,candidate,judge){
  const baselineScore=score(old),candidateScore=score(next)
  return {id:c.id,baseline:baselineScore,candidate:candidateScore,baselineChars:a.length,candidateChars:b.length,nonRegression:candidateScore.required>=baselineScore.required&&candidateScore.forbidden<=baselineScore.forbidden,allCriteria:candidateScore.required===c.required.length&&candidateScore.forbidden===0}
 }
+export function selectedCases(ids,fixtures,baselineFixtures){
+ if(ids.length===1&&ids[0]==='--adaptations'){
+  const prior=new Set(baselineFixtures.map(x=>x.id))
+  const additions=fixtures.filter(x=>x.id.startsWith('adapt-')&&!prior.has(x.id)).map(x=>x.id)
+  if(!additions.length||additions.length>3)throw new Error('Expected one to three new adaptation fixtures')
+  ids=['direct','ripple',...additions]
+ }
+ if(ids.length<1||ids.length>5||new Set(ids).size!==ids.length)throw new Error('Select one to five distinct fixture IDs')
+ return ids.map(id=>{const c=fixtures.find(x=>x.id===id);if(!c)throw new Error('Unknown fixture');return c})
+}
 async function main(){
  if(process.env.GHOST_EVAL_CONFIRM!=='1')throw new Error('Set GHOST_EVAL_CONFIRM=1 only after approving paid API evaluation.')
  const provider=process.env.GHOST_EVAL_PROVIDER
@@ -36,7 +46,8 @@ async function main(){
  if(!output||ids.length<1||ids.length>5||new Set(ids).size!==ids.length)throw new Error('Usage: node scripts/ghost-live-evaluation.mjs BASELINE_CHECKOUT OUTPUT_JSON CASE_ID [CASE_ID ... max 5]')
  const root=fileURLToPath(new URL('../',import.meta.url))
  const fixtures=JSON.parse(readFileSync(path.join(root,'Mods/GhostPrompts/research/evaluation-cases.json'),'utf8')).cases
- const selected=ids.map(id=>{const c=fixtures.find(x=>x.id===id);if(!c)throw new Error('Unknown fixture');return c})
+ const baselineFixtures=JSON.parse(readFileSync(path.join(baselineRoot,'Mods/GhostPrompts/research/evaluation-cases.json'),'utf8')).cases
+ const selected=selectedCases(ids,fixtures,baselineFixtures)
  const base=await import(pathToFileURL(path.join(baselineRoot,'Mods/GhostBridge/engine.mjs')).href)
  const current=await import(new URL('../Mods/GhostBridge/engine.mjs',import.meta.url).href)
  const config={[provider]:{key,model}}

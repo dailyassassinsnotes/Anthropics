@@ -11,5 +11,10 @@ test('unknown tasks are not forced into specialist mode',()=>{assert.equal(selec
 test('native and Bridge router table and implementation stay in sync',()=>{
  const native=readFileSync(new URL('../GhostPrompts/hooks/mastery-router.ts',import.meta.url),'utf8')
  const bridge=readFileSync(new URL('./mastery-router.mjs',import.meta.url),'utf8')
- assert.equal(native.replace(': [string,string,string[]][]','').replaceAll('(draft: string)','(draft)'),bridge)
+ assert.equal(native.replace(': [string,string,string[]][]','').replaceAll("(draft: string, library = '')","(draft, library = '')"),bridge)
+})
+
+test('new local headings can be routed without upstream access',()=>{
+ const r=selectMastery('Investigate checkout transition behavior','MEASURABLE CHECKOUT TRANSITION REVIEW\nLocal instructions only.')
+ assert.ok(r.titles.includes('MEASURABLE CHECKOUT TRANSITION REVIEW'))
 })

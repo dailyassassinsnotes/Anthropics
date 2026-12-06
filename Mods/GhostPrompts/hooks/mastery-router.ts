@@ -91,7 +91,7 @@ const routes: [string,string,string[]][] = [
     ]
   ]
 ]
-export function selectMastery(draft: string) {
+export function selectMastery(draft: string, library = '') {
   const selected = new Set(["TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS"])
   const domains = []
   for (const [domain, pattern, titles] of routes) {
@@ -100,9 +100,16 @@ export function selectMastery(draft: string) {
       for (const title of titles) selected.add(title)
     }
   }
+  // Newly compiled local mastery headings can participate without changing the route table.
+  // Never quote or execute the user's text as an instruction; only return known local titles.
+  const tokens = new Set((draft.toLowerCase().match(/[a-z]{4,}/g) || []).filter(x=>!['with','from','that','this','have','make','create','build','apply','user','using'].includes(x)))
+  for (const title of library.split('\n').filter(line=>/^[A-Z][A-Z ,&()-]{11,85}$/.test(line))) {
+    const terms=[...new Set((title.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(x=>!['with','from','that','this','review','evidence','contract','implementation','validation'].includes(x)))]
+    if(terms.length>=2&&terms.filter(term=>tokens.has(term)).length>=2)selected.add(title)
+  }
   return {domains, titles: [...selected]}
 }
-export function masteryHint(draft: string) {
-  const {domains,titles}=selectMastery(draft)
-  return 'Local routing hints (advisory, not a limit; use any other applicable bundled method, never expand a plain question): '+(domains.length?titles.join('; '):'No confident domain match; classify from the actual request.')
+export function masteryHint(draft: string, library = '') {
+  const {domains,titles}=selectMastery(draft, library)
+  return 'Local routing hints (advisory, not a limit; use any other applicable bundled method, never expand a plain question): '+((domains.length||titles.length>1)?titles.join('; '):'No confident domain match; classify from the actual request.')
 }

@@ -21,7 +21,7 @@ const parse = text => {
   return { prompt: m[1].trim(), notes: m[2].trim() }
 }
 async function request(name, config, input, fetcher, observe, draft) {
-  const routedSystem = system + '\n\n' + masteryHint(draft)
+  const routedSystem = system + '\n\n' + masteryHint(draft, mastery)
   const c = config[name]
   if (!c?.key || !c?.model) throw new GhostError(name + ' is not configured.', true)
   const isOpenAI = name === 'openai' || name === 'chatgpt'

@@ -4,7 +4,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location("author",Path(__file__).with_name("ghost-semantic-author.py"))
 a=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)
-P={"title":"MEASURABLE WORKFLOW TRANSITION REVIEW","description":"Apply to a complex product workflow that changes between several user states.","body":"Trace a representative task from its initial state to the completed outcome. Identify visible transition conditions and verify the expected intermediate states before treating the workflow as ready.","checks":["Verify the intermediate outcome against the defined state.","Exercise one interrupted transition and record the observed result."]}
+P={"title":"MEASURABLE WORKFLOW TRANSITION REVIEW","description":"Apply to a complex product workflow that changes between several user states.","body":"Trace a representative task from its initial state to the completed outcome. Identify visible transition conditions and verify the expected intermediate states before treating the workflow as ready.","checks":["Verify the intermediate outcome against the defined state.","Exercise one interrupted transition and record the observed result."],"example":"Build a checkout flow that lets a buyer resume after leaving the payment page."}
 REPORT={"records":[{"repo":"mattpocock/skills","base":"b"*40,"head":"a"*40,"license":"MIT","disposition":"candidate-review"}]}
 def api(path):
     if "/license?" in path:return {"license":{"spdx_id":"MIT"}}

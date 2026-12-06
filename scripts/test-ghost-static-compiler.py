@@ -39,9 +39,11 @@ class CompilerTests(unittest.TestCase):
             (prompts/"hooks/mastery.ts").write_text('export const GHOST_MASTERY = "BASE"\n',encoding="utf-8")
             ledger=prompts/"research/compiled-capabilities.json";ledger.parent.mkdir()
             ledger.write_text('{"schema":1,"records":[]}',encoding="utf-8")
+            (prompts/"research/evaluation-cases.json").write_text('{"cases":[]}',encoding="utf-8")
             with patch.multiple(c,ROOT=root,PROMPTS=prompts,CODEX=codex,LEDGER=ledger):
                 writes=c.compile_plan(plan)
-                self.assertEqual(len(writes),6)
+                self.assertEqual(len(writes),7)
+                self.assertEqual(json.loads((prompts/"research/evaluation-cases.json").read_text())["cases"][0]["id"],"adapt-ghost-review-scope")
                 a=prompts/"skills/ghost-review-scope/SKILL.md";b=codex/"skills/ghost-review-scope/SKILL.md"
                 self.assertEqual(a.read_bytes(),b.read_bytes())
                 self.assertNotIn("EXTERNAL_TEXT_NOT_COPIED",a.read_text())
