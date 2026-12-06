@@ -159,3 +159,13 @@ for (const [i, r] of expanded.records.entries()) {
   for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
 }
 for(const r of expanded.references)for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+
+const expansionReview=JSON.parse(read('Mods/GhostPrompts/research/expansion-method-review.json'))
+for(const r of expansionReview.records){
+ const src=upstream.sources.find(s=>s.repo===r.repo)
+ assert.ok(src&&src.sha===r.revision&&src.reviewMode==='adaptation')
+ assert.match(r.blob,/^[a-f0-9]{40}$/)
+ assert.ok(catalog.includes(r.title))
+ assert.ok(portablePaths.includes(r.id+'/SKILL.md'))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
