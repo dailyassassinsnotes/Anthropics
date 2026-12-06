@@ -18,3 +18,9 @@ test('new local headings can be routed without upstream access',()=>{
  const r=selectMastery('Investigate checkout transition behavior','MEASURABLE CHECKOUT TRANSITION REVIEW\nLocal instructions only.')
  assert.ok(r.titles.includes('MEASURABLE CHECKOUT TRANSITION REVIEW'))
 })
+
+test('expanded domains route new local capabilities',()=>{
+ const cases=[["Design a Blender pixel art sprite atlas","PIXEL ASSET AND SPRITE DELIVERY CONTRACT"],["Build a Blender asset","THREE DIMENSIONAL TECHNICAL ART PIPELINE"],["Test Android on an emulator","AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION"],["Evaluate local inference with limited VRAM","LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE"],["Build an agent dashboard for subagent status","SPECIALIST AGENT DELIVERY AND OBSERVABILITY"],["Audit a skill admission supply chain","BOUNDED SKILL ADMISSION AND REVIEW COMPLETENESS"],["Create a knowledge graph from document extraction","PROVENANCE GRAPH AND DOCUMENT INGESTION"],["Modern web modal and generative UI","SCHEMA BOUND GENERATIVE INTERFACE DELIVERY"]]
+ for(const [draft,title] of cases)assert.ok(selectMastery(draft).titles.includes(title),title)
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})

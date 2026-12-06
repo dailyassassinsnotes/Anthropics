@@ -26,7 +26,7 @@ def rules():
     for row in rows:
         if set(row)!={"id","title","description","repo","path","terms","body","fixture"} or not re.fullmatch(r"ghost-[a-z0-9-]{3,60}",row["id"]) or row["id"] in ids:
             raise ValueError("invalid local rule")
-        if row["repo"] not in scan.sources() or scan.sources()[row["repo"]].get("reviewMode")=="defensive-only":
+        if row["repo"] not in scan.sources() or scan.sources()[row["repo"]].get("reviewMode","adaptation")!="adaptation":
             raise ValueError("rule not permitted")
         if not re.fullmatch(r"[A-Z][A-Z ,&-]{5,100}",row["title"]) or any(c in row["description"] for c in "\r\n") or len(row["body"])>4000:
             raise ValueError("invalid rule text")

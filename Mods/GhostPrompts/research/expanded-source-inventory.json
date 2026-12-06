@@ -25,7 +25,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-skill-admission"
+      ]
     },
     {
       "repo": "marmottajr/habblaud",
@@ -38,7 +40,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-agent-observability"
+      ]
     },
     {
       "repo": "MengTo/Skills",
@@ -53,7 +57,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-reference-direction"
+      ]
     },
     {
       "repo": "pavrus117/ai-os-maps-guide",
@@ -79,7 +85,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-agent-observability"
+      ]
     },
     {
       "repo": "gykim80/perfectpixel-studio",
@@ -92,7 +100,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-pixel-production"
+      ]
     },
     {
       "repo": "Shilo/pixellab-pip",
@@ -105,7 +115,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-pixel-production"
+      ]
     },
     {
       "repo": "comficker/simplepixelart",
@@ -118,7 +130,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-pixel-production"
+      ]
     },
     {
       "repo": "pixel-point/toolcraft",
@@ -131,7 +145,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-reference-direction"
+      ]
     },
     {
       "repo": "theamusing/perfectPixel",
@@ -155,7 +171,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-local-inference"
+      ]
     },
     {
       "repo": "msitarzewski/agency-agents",
@@ -168,7 +186,10 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-agent-observability",
+        "ghost-intent-delivery"
+      ]
     },
     {
       "repo": "jim-schwoebel/awesome_ai_agents",
@@ -207,7 +228,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-knowledge-ingestion"
+      ]
     },
     {
       "repo": "Niko1221/Strata",
@@ -220,7 +243,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-local-inference"
+      ]
     },
     {
       "repo": "thesysdev/openui",
@@ -233,7 +258,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-structured-interface"
+      ]
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -246,7 +273,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-reference-direction"
+      ]
     },
     {
       "repo": "arjun988/blender-skills",
@@ -260,7 +289,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-technical-art"
+      ]
     },
     {
       "repo": "amarnath3003/quickLiquid",
@@ -273,7 +304,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-motion-optics"
+      ]
     },
     {
       "repo": "microsoft/markitdown",
@@ -286,7 +319,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-knowledge-ingestion"
+      ]
     },
     {
       "repo": "nexu-io/motion-anything",
@@ -299,7 +334,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-motion-optics"
+      ]
     },
     {
       "repo": "GoogleChrome/modern-web-guidance-src",
@@ -314,7 +351,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-modern-web"
+      ]
     },
     {
       "repo": "LucasJRamos/spritekiln",
@@ -354,7 +393,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-mobile-verification"
+      ]
     },
     {
       "repo": "techjarves/Mobile-Harness",
@@ -367,7 +408,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-mobile-verification"
+      ]
     },
     {
       "repo": "Shrey113/Adb-Device-Manager-2",
@@ -380,7 +423,9 @@
       ],
       "reviewScope": "selected-excerpts",
       "status": "pending-full-review",
-      "skills": []
+      "skills": [
+        "ghost-mobile-verification"
+      ]
     },
     {
       "repo": "p-e-w/heretic",
@@ -435,7 +480,9 @@
       "url": "https://sderosiaux.medium.com/how-i-learned-to-prompt-ai-better-my-four-modes-177bddcfa6bd",
       "status": "selected-excerpts",
       "notes": "Build, debug, critique and learning intent distinctions",
-      "skills": []
+      "skills": [
+        "ghost-intent-delivery"
+      ]
     },
     {
       "url": "https://promptessor.com/blog/gpt-6-astra-prompting-guide",
@@ -453,7 +500,9 @@
       "url": "https://github.com/ferrumclaudepilgrim/claude-code-android/blob/main/docs/add-ons/adb-wireless.md",
       "status": "selected-excerpts",
       "notes": "Pinned document read; authorized testing and permission limits",
-      "skills": []
+      "skills": [
+        "ghost-mobile-verification"
+      ]
     },
     {
       "url": "https://github.com/pavrus117/ai-os-maps-guide/blob/main/ai-os-maps-guide.pdf",
@@ -465,25 +514,33 @@
       "url": "https://code.claude.com/docs/en/skills",
       "status": "selected-excerpts",
       "notes": "Skill metadata, relevance and trigger evaluation",
-      "skills": []
+      "skills": [
+        "ghost-intent-delivery"
+      ]
     },
     {
       "url": "https://code.claude.com/docs/en/artifacts",
       "status": "selected-excerpts",
       "notes": "Local versus published deliverables and host availability",
-      "skills": []
+      "skills": [
+        "ghost-intent-delivery"
+      ]
     },
     {
       "url": "https://code.claude.com/docs/en/memory",
       "status": "selected-excerpts",
       "notes": "Persistent instructions and remembered context are distinct from enforcement",
-      "skills": []
+      "skills": [
+        "ghost-intent-delivery"
+      ]
     },
     {
       "url": "https://code.claude.com/docs/en/best-practices",
       "status": "selected-excerpts",
       "notes": "Observable verification and context discipline",
-      "skills": []
+      "skills": [
+        "ghost-intent-delivery"
+      ]
     },
     {
       "url": "https://css-tricks.com/almanac/pseudo-selectors/p/placeholder/",

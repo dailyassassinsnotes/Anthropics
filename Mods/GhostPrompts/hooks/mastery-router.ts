@@ -1,18 +1,20 @@
 const routes: [string,string,string[]][] = [
   [
     "simulation",
-    "webgl|webgpu|ripple|fluid|shader|simulation|simulasi|3d|raycast|gpu|physics|fisika",
+    "webgl|webgpu|ripple|fluid|shader|simulation|simulasi|3d|raycast|gpu|physics|fisika|blender|rigging|retopology|lod\\b|refract|liquid glass|optical effect",
     [
       "VISUAL SCIENCE, PHYSICS AND INTERACTION",
       "PHYSICS AND NUMERICAL MODEL",
       "RENDERING AND VISUAL QUALITY",
       "CAMERA AND INTERACTION",
-      "PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS"
+      "PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS",
+      "THREE DIMENSIONAL TECHNICAL ART PIPELINE",
+      "EDITABLE MOTION AND OPTICAL EFFECTS ENGINEERING"
     ]
   ],
   [
     "creative",
-    "art\\b|artist|design|desain|seni|visual|cinema|animation|animasi|illustrat|typograph|branding|japanese|chinese|jepang|china",
+    "art\\b|artist|design|desain|seni|visual|cinema|animation|animasi|illustrat|typograph|branding|japanese|chinese|jepang|china|sprite|pixel art|tileset|tilemap|reference video|storyboard|keyframe|easing|motion graphics",
     [
       "ART DIRECTION AND DESIGN CRAFT",
       "PRODUCT DESIGN SYSTEMS",
@@ -20,29 +22,35 @@ const routes: [string,string,string[]][] = [
       "ORIGINAL GENERATIVE ART AND BRAND PRODUCTION",
       "MULTIMODAL CREATIVE BRIEF AND REUSABLE VARIABLES",
       "DENSITY AND MULTILINGUAL DESIGN VALIDATION",
-      "MOTION SYSTEM AND SHOT CONTINUITY"
+      "MOTION SYSTEM AND SHOT CONTINUITY",
+      "REFERENCE LED VISUAL AND INTERACTION SPECIFICATION",
+      "PIXEL ASSET AND SPRITE DELIVERY CONTRACT",
+      "EDITABLE MOTION AND OPTICAL EFFECTS ENGINEERING"
     ]
   ],
   [
     "web",
-    "website|web app|html|css|seo|frontend|dashboard|browser|antarmuka|situs",
+    "website|web app|html|css|seo|frontend|dashboard|browser|antarmuka|situs|generative ui|popover|modal|browser compatibility|semantic html",
     [
       "WEB PRODUCT, SEO AND ACCESSIBILITY",
       "WEBSITE BUILD BLUEPRINT",
       "PRODUCT DESIGN SYSTEMS",
-      "ISOLATED BROWSER EVIDENCE AND INTERACTION REVIEW"
+      "ISOLATED BROWSER EVIDENCE AND INTERACTION REVIEW",
+      "NATIVE WEB FEATURE AND COMPATIBILITY QUALIFICATION",
+      "SCHEMA BOUND GENERATIVE INTERFACE DELIVERY"
     ]
   ],
   [
     "engineering",
-    "implement|build|develop|coding|code|kode|debug|bug|software|architecture|arsitektur|database|server|repository|deploy|program",
+    "implement|build|develop|coding|code|kode|debug|bug|software|architecture|arsitektur|database|server|repository|deploy|program|diagnos|critique|implementation plan",
     [
       "ENGINEERING AND SYSTEMS",
       "MINIMAL COMPLETE ENGINEERING",
       "DOMAIN CONTRACT AND SPECIFICATION REVIEW",
       "SPECIFICATION GRAPH AND CHANGE REVIEW",
       "BOUNDED DOMAIN LANGUAGE AND DECISION RECORDS",
-      "VERSION-BOUND IMPLEMENTATION EVIDENCE"
+      "VERSION-BOUND IMPLEMENTATION EVIDENCE",
+      "INTENT MODE AND VERIFIED DELIVERABLE SELECTION"
     ]
   ],
   [
@@ -57,10 +65,11 @@ const routes: [string,string,string[]][] = [
   ],
   [
     "research",
-    "research|riset|penelitian|science|scientific|statistic|analys|analisis|evidence|bukti",
+    "research|riset|penelitian|science|scientific|statistic|analys|analisis|evidence|bukti|knowledge graph|document extraction|ingestion|source provenance|dependency graph|pdf\\b",
     [
       "RESEARCH, SCIENCE AND DECISION QUALITY",
-      "SKILL AND PROMPT EVALUATION"
+      "SKILL AND PROMPT EVALUATION",
+      "PROVENANCE GRAPH AND DOCUMENT INGESTION"
     ]
   ],
   [
@@ -84,10 +93,33 @@ const routes: [string,string,string[]][] = [
   ],
   [
     "security",
-    "security|secure|keamanan|auth|credential|privacy|privasi|vulnerab|audit",
+    "security|secure|keamanan|auth|credential|privacy|privasi|vulnerab|audit|skill admission|plugin audit|supply chain|dependency review",
     [
       "TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS",
-      "DEFENSIVE ASSURANCE AND EVIDENCE"
+      "DEFENSIVE ASSURANCE AND EVIDENCE",
+      "BOUNDED SKILL ADMISSION AND REVIEW COMPLETENESS"
+    ]
+  ],
+  [
+    "mobile",
+    "android|appium|emulator|mobile app|device test|adb\\b|ios\\b",
+    [
+      "AUTHORIZED MOBILE DEVELOPMENT AND DEVICE QUALIFICATION"
+    ]
+  ],
+  [
+    "local-inference",
+    "local model|local inference|quantiz|vram|model deployment|accelerator",
+    [
+      "LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE"
+    ]
+  ],
+  [
+    "agent-orchestration",
+    "multi.agent|agent swarm|subagent|agent dashboard|agent telemetry|agent orchestration|orchestrasi agen",
+    [
+      "SPECIALIST AGENT DELIVERY AND OBSERVABILITY",
+      "INTENT MODE AND VERIFIED DELIVERABLE SELECTION"
     ]
   ]
 ]

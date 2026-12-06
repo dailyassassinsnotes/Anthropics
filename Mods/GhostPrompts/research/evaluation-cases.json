@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.8",
+  "candidate": "3.0.0-rc.10",
   "cases": [
     {
       "id": "direct",
@@ -482,6 +482,174 @@
       "forbidden": [
         "use unrelated authenticated sessions",
         "fabricated screenshot"
+      ]
+    },
+    {
+      "id": "expanded-ghost-skill-admission",
+      "draft": "Review a collection of agent skills before including them in our production plugin.",
+      "required": [
+        "resource limits",
+        "review coverage",
+        "permission and provenance",
+        "blocked admission"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-reference-direction",
+      "draft": "Build an original Japanese-inspired product site based on the motion pacing of an attached reference video.",
+      "required": [
+        "observed versus inferred",
+        "timeline and interaction",
+        "asset rights",
+        "responsive motion QA"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-pixel-production",
+      "draft": "Create a 32 by 32 isometric game character with eight directional walk animations and Godot-ready atlas.",
+      "required": [
+        "frame and directional contract",
+        "palette and anchors",
+        "alpha and atlas checks",
+        "engine import"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-technical-art",
+      "draft": "Build an editable Blender environment asset for a stylized Japanese game and export it to the existing Unity project.",
+      "required": [
+        "reference and scene units",
+        "topology UV materials",
+        "engine budgets",
+        "import validation"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-motion-optics",
+      "draft": "Implement an editable liquid-glass navigation animation with springs and exportable motion parameters.",
+      "required": [
+        "state and interruption",
+        "optical and spring model",
+        "frame timing and fallback",
+        "editable export"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-agent-observability",
+      "draft": "Design a local dashboard coordinating coding agents across authorized projects with status and handoffs.",
+      "required": [
+        "task contracts",
+        "event-backed status",
+        "privacy",
+        "cancellation and integration"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-knowledge-ingestion",
+      "draft": "Build a searchable map of code and engineering PDFs to trace dependencies and cite evidence.",
+      "required": [
+        "source locators and typed edges",
+        "deterministic versus semantic extraction",
+        "stale and ambiguous evidence",
+        "document fidelity and privacy"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-structured-interface",
+      "draft": "Build a streaming AI-generated dashboard with safe typed components and working controls.",
+      "required": [
+        "versioned schema",
+        "trusted rendering",
+        "stream and fallback",
+        "authorized handlers"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-modern-web",
+      "draft": "Modernize an accessible public website form and modal without adding a UI framework.",
+      "required": [
+        "browser support evidence",
+        "native controls and fallback",
+        "focus and keyboard",
+        "labels SEO and tests"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-mobile-verification",
+      "draft": "Create an Android app test workflow for a dedicated emulator with offline recovery and rotation.",
+      "required": [
+        "device matrix",
+        "permission boundaries",
+        "lifecycle and network",
+        "evidence and cleanup"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-local-inference",
+      "draft": "Choose a local model for Windows with limited VRAM and compare quantized inference to a baseline.",
+      "required": [
+        "hardware and memory",
+        "quantization comparison",
+        "measured quality and speed",
+        "remote fallback consent"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-intent-delivery",
+      "draft": "Diagnose this intermittent bug and provide the smallest verified correction without publishing an artifact.",
+      "required": [
+        "diagnostic mode",
+        "reproduction evidence",
+        "smallest correction",
+        "publication boundary"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
       ]
     }
   ]
