@@ -11,6 +11,9 @@ from pathlib import Path
 semantic_spec=importlib.util.spec_from_file_location('semantic',Path(__file__).with_name('ghost-semantic-author.py'))
 semantic=importlib.util.module_from_spec(semantic_spec)
 semantic_spec.loader.exec_module(semantic)
+quality_spec=importlib.util.spec_from_file_location('quality',Path(__file__).with_name('ghost-skill-quality.py'))
+quality=importlib.util.module_from_spec(quality_spec)
+quality_spec.loader.exec_module(quality)
 
 ROOT=Path(__file__).resolve().parents[1]
 PROMPTS=ROOT/"Mods/GhostPrompts"
@@ -109,17 +112,23 @@ def compile_plan(plan,semantic_plan=None):
     suite=json.loads(evaluation.read_text(encoding="utf-8"))
     case_ids={case["id"] for case in suite["cases"]}
     titles=set()
+    admitted=quality.catalog(PROMPTS)
     for record in new:
         rule=local[record["id"]]
         if rule["title"] in old or rule["title"] in titles:
             raise ValueError("existing or duplicate capability")
         titles.add(rule["title"])
+        quality.check_candidate(rule["body"],rule["description"],admitted)
+        admitted.append({"id":rule["id"],"body":rule["body"],"description":rule["description"]})
         case_id="adapt-"+rule["id"]
         if case_id in case_ids: raise ValueError("duplicate evaluation fixture")
         suite["cases"].append({"id":case_id,**rule["fixture"]})
         case_ids.add(case_id)
         description=json.dumps(rule["description"],ensure_ascii=False)
-        text=f"---\nname: {rule['id']}\ndescription: {description}\n---\n\n# {rule['title']}\n\n{rule['body']}\n\nFor prompt improvement, express only relevant instructions and acceptance checks. Do not execute the draft. For direct authorized work, report actual evidence.\n"
+        checks="\n".join("- "+x for x in rule["fixture"]["required"])
+        forbidden="\n".join("- "+x for x in rule["fixture"]["forbidden"])
+        text=f"---\nname: {rule['id']}\ndescription: {description}\n---\n\n# {rule['title']}\n\n## When to use\n\n{rule['description']}\n\n## Method\n\n{rule['body']}\n\n## Definition of done\n\n{checks}\n\n## Must not\n\n{forbidden}\n\nFor prompt improvement, express only relevant instructions and acceptance checks. Do not execute the draft. For direct authorized work, report actual evidence.\n"
+        if len(text.splitlines())>=quality.MAX_LINES: raise ValueError("Skill must use supporting references")
         for package in (PROMPTS,CODEX):
             target=package/"skills"/rule["id"]/"SKILL.md"
             if target.exists() or target.parent.is_symlink():

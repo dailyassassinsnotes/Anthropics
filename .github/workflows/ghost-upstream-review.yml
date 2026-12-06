@@ -26,8 +26,11 @@ jobs:
         run: |
           python3 scripts/test-ghost-upstream-intelligence.py
           python3 scripts/test-ghost-static-compiler.py
+          python3 scripts/test-ghost-skill-quality.py
+          python3 scripts/ghost-skill-quality.py
           python3 scripts/test-ghost-semantic-author.py
           node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
           node --test Mods/GhostBridge/*.test.mjs scripts/ghost-live-evaluation.test.mjs
       - name: Collect bounded diff and skill implementation plan
         id: scan
@@ -52,6 +55,7 @@ jobs:
           git archive HEAD | tar -x -C "$RUNNER_TEMP/ghost-baseline"
           python3 scripts/ghost-static-compiler.py
           node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
           node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs scripts/ghost-claude.test.mjs scripts/ghost-codex.test.mjs
       - name: Native plugin release checks for actual adaptations
         if: steps.scan.outputs.implementation == '1'
@@ -105,6 +109,7 @@ jobs:
         run: |
           python3 scripts/ghost-static-compiler.py
           node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
           node --test Mods/GhostBridge/*.test.mjs
       - name: Publish draft only, never merge
         env:
