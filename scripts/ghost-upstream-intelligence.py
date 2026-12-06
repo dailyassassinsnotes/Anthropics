@@ -15,7 +15,7 @@ watch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(watch)
 SHA = re.compile(r"[a-f0-9]{40}")
 SPDX = re.compile(r"[A-Za-z0-9.+-]{1,64}")
-MODES = {"adaptation", "defensive-only"}
+MODES = {"adaptation", "defensive-only", "metadata-only"}
 STATUSES = {"ahead", "behind", "diverged", "identical", "unknown"}
 LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"}
 TARGETS = {
@@ -36,7 +36,7 @@ def sources():
     return {x["repo"]: x for x in rows}
 
 def classification(repo, mode, license_id, status, count):
-    if mode == "defensive-only" or repo == "router-for-me/CLIProxyAPI":
+    if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI":
         return "metadata-only", []
     if status != "ahead" or count >= 300 or license_id not in LICENSES:
         return "manual-review", []
@@ -50,7 +50,9 @@ def collect(api=watch.api):
             raise ValueError("Invalid observed SHA")
         if current == row["sha"]:
             continue
-        comparison = api(f"/repos/{repo}/compare/{row['sha']}...{current}?per_page=1")
+        mode = row.get("reviewMode", "adaptation")
+        # Restricted and index-only sources are revision metadata, never diff inputs.
+        comparison = {} if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI" else api(f"/repos/{repo}/compare/{row['sha']}...{current}?per_page=1")
         meta = api(f"/repos/{repo}")
         license_id = (meta.get("license") or {}).get("spdx_id")
         if not isinstance(license_id, str) or not SPDX.fullmatch(license_id):
@@ -61,7 +63,6 @@ def collect(api=watch.api):
         files = comparison.get("files")
         count = len(files) if isinstance(files, list) else 300
         ahead = comparison.get("ahead_by", 0)
-        mode = row.get("reviewMode", "adaptation")
         disposition, targets = classification(repo, mode, license_id, status, count)
         records.append(dict(repo=repo, base=row["sha"], head=current, mode=mode, license=license_id,
                             status=status, ahead=ahead, reportedFiles=count, disposition=disposition, proposedSkills=targets))

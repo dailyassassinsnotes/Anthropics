@@ -31,6 +31,17 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
+    def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
+        self.assertEqual(len(engine.sources()),50)
+        restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills"}
+        fake=self.fake(restricted)
+        def api(path):
+            if "/compare/" in path: self.fail("restricted source diff must not be fetched")
+            return fake(path)
+        report=engine.collect(api)
+        self.assertEqual(len(report["records"]),len(restricted))
+        for row in report["records"]:
+            self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
     def test_divergence_and_cap(self):
         for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
             row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]

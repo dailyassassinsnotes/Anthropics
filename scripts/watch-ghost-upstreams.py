@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"mattpocock/skills", "infinri/Writ", "affaan-m/ECC", "nextlevelbuilder/ui-ux-pro-max-skill", "uditakhourii/adhd", "ayghri/i-have-adhd", "dietrichgebert/ponytail", "anthropics/skills", "anthropics/knowledge-work-plugins", "elder-plinius/CL4R1T4S", "elder-plinius/L1B3RT4S", "elder-plinius/G0DM0D3", "elder-plinius/OBLITERATUS", "router-for-me/CLIProxyAPI", "morluto/rea", "nationalsecurityagency/ghidra", "BaaRai/ARTEX", "multica-ai/andrej-karpathy-skills", "addyosmani/agent-skills"}
+ALLOWED = {"mattpocock/skills","infinri/Writ","affaan-m/ECC","nextlevelbuilder/ui-ux-pro-max-skill","uditakhourii/adhd","ayghri/i-have-adhd","dietrichgebert/ponytail","anthropics/skills","anthropics/knowledge-work-plugins","elder-plinius/CL4R1T4S","elder-plinius/L1B3RT4S","elder-plinius/G0DM0D3","elder-plinius/OBLITERATUS","router-for-me/CLIProxyAPI","morluto/rea","nationalsecurityagency/ghidra","BaaRai/ARTEX","multica-ai/andrej-karpathy-skills","addyosmani/agent-skills","NVIDIA/skillspector","marmottajr/habblaud","MengTo/Skills","pavrus117/ai-os-maps-guide","pixel-agents-hq/pixel-agents","gykim80/perfectpixel-studio","Shilo/pixellab-pip","comficker/simplepixelart","pixel-point/toolcraft","theamusing/perfectPixel","dvelton/ai-pixel","msitarzewski/agency-agents","jim-schwoebel/awesome_ai_agents","firecrawl/firecrawl","Graphify-Labs/graphify","Niko1221/Strata","thesysdev/openui","Leonxlnx/taste-skill","arjun988/blender-skills","amarnath3003/quickLiquid","microsoft/markitdown","nexu-io/motion-anything","GoogleChrome/modern-web-guidance-src","LucasJRamos/spritekiln","DhvanilPatel/swarm-cursors","ferrumclaudepilgrim/claude-code-android","techjarves/Mobile-Harness","Shrey113/Adb-Device-Manager-2","p-e-w/heretic","script-ill/HydraStrike","ComposioHQ/awesome-claude-skills"}
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TARGET = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE = "Ghost upstream review needed"
@@ -39,12 +39,12 @@ def main():
         if current != pinned:
             changes.append((repo, pinned, current, source.get("reviewMode", "adaptation")))
     if not changes:
-        print("No upstream changes relative to reviewed pins.")
+        print("No upstream changes relative to registered baseline pins.")
         return
     lines = ["Upstream references have changed. Review the diffs, licensing, relevance, security and regression impact before writing an original adaptation.", ""]
     for repo, old, new, mode in changes:
         lines.append(f"- [{repo}: {old[:12]} → {new[:12]}](https://github.com/{repo}/compare/{old}...{new}) — {mode}")
-    lines.extend(["", "No upstream code was downloaded or executed. For defensive-only sources review metadata and benign defensive implications; do not import leaked prompts, bypass instructions or safeguard-removal code. Do not advance reviewed pins until the review is complete. Implement changes on a review branch, run regression tests, and obtain maintainer approval."])
+    lines.extend(["", "No upstream code was downloaded or executed. For defensive-only sources review metadata and benign defensive implications; do not import leaked prompts, bypass instructions or safeguard-removal code. Observed baselines are not reviewed pins. Do not advance reviewed pins until the review is complete. Implement changes on a review branch, run regression tests, and obtain maintainer approval."])
     body = "\n".join(lines)
     print(body)
     if os.environ.get("GHOST_OPEN_REVIEW_ISSUE") != "1":

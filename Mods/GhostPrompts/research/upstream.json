@@ -135,6 +135,318 @@
       "principle": "Specification, incremental delivery, frontend review and release evidence",
       "reviewMode": "adaptation",
       "license": "MIT"
+    },
+    {
+      "repo": "NVIDIA/skillspector",
+      "branch": "HEAD",
+      "sha": "9af01233e8f77a83c230829787e243e56d5c24e7",
+      "principle": "Bounded defensive skill inspection and completeness ledger",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "marmottajr/habblaud",
+      "branch": "HEAD",
+      "sha": "d1b75bce2cf9a7ed2390f0d15b2a5f1a5fe04432",
+      "principle": "Evidence-linked agent status and privacy-preserving session observability",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "branch": "HEAD",
+      "sha": "2f8cb46167bec49ee3c4a6ca37972fc065b6b47e",
+      "principle": "Reference-driven media reconstruction and product-specific visual review",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "pavrus117/ai-os-maps-guide",
+      "branch": "HEAD",
+      "sha": "fb229d8b4e20d44489bd123e0dca365222e4eba8",
+      "principle": "Conceptual memory, agent, routine and display separation; no guide text copied",
+      "reviewMode": "metadata-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "pixel-agents-hq/pixel-agents",
+      "branch": "HEAD",
+      "sha": "4dd14d612fd37d89ffbbc977959f572395c4eec8",
+      "principle": "Session status visualization with actual activity and attention states",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "gykim80/perfectpixel-studio",
+      "branch": "HEAD",
+      "sha": "a1385cc99eb4b6983c945adb8cca7b2b71f53d0f",
+      "principle": "Consistent sprite identity, frame counts, transparency and export validation",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "Shilo/pixellab-pip",
+      "branch": "HEAD",
+      "sha": "6b6858dc95a7d1b561ebdd3c92c5b2ea4ce047d4",
+      "principle": "Intent-to-documented pixel asset workflow selection",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "comficker/simplepixelart",
+      "branch": "HEAD",
+      "sha": "837c60d370c22da164f6c3d3718666b9f93226b1",
+      "principle": "Pixel editor, tileset, animation timeline and engine delivery workflows",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "pixel-point/toolcraft",
+      "branch": "HEAD",
+      "sha": "2aed6a0490ed26ad9bd4c6c9b7c7b95a216e20d4",
+      "principle": "Interactive creative tools, canvas editing and component-based workflows",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "theamusing/perfectPixel",
+      "branch": "HEAD",
+      "sha": "72096de5cf1bff9102687c4f89af6f62c4273a86",
+      "principle": "Pixel quantization reference pending source and license review",
+      "reviewMode": "metadata-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "dvelton/ai-pixel",
+      "branch": "HEAD",
+      "sha": "c727e383bdd2e91a35599b7290079d4fbfc21c46",
+      "principle": "Small model serialization, quantization and measurable round-trip inference",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "msitarzewski/agency-agents",
+      "branch": "HEAD",
+      "sha": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "principle": "Task-specific specialist deliverables and review criteria",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "jim-schwoebel/awesome_ai_agents",
+      "branch": "HEAD",
+      "sha": "51b1a7ebc7ad9bfa91632ef77a315faca0bb8356",
+      "principle": "Discovery index only; linked projects require separate approval and license checks",
+      "reviewMode": "metadata-only",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "branch": "HEAD",
+      "sha": "60e708c9588cdd027f24cd1b6de29abc0c6c3cb0",
+      "principle": "Web source extraction reference only; no runtime or code import",
+      "reviewMode": "metadata-only",
+      "license": "AGPL-3.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "Graphify-Labs/graphify",
+      "branch": "HEAD",
+      "sha": "0d369afe6710eb9dd22366fcca1ee28024083235",
+      "principle": "Scoped knowledge graph questions, ambiguity handling and data residency",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "Niko1221/Strata",
+      "branch": "HEAD",
+      "sha": "209be8e612f987e3f1ccb76f74e2dd16368106eb",
+      "principle": "Hardware-aware local model selection and privacy",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "thesysdev/openui",
+      "branch": "HEAD",
+      "sha": "73b7d49938b38d1df25f61ec31e1497953254399",
+      "principle": "Typed component vocabulary and streaming structured UI",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "HEAD",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "principle": "Purposeful product design and actual browser checks",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "arjun988/blender-skills",
+      "branch": "HEAD",
+      "sha": "904f095d8f36a6e72adaebb08d07f884a074743d",
+      "principle": "Specialist technical-art routing across asset and engine pipeline",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "amarnath3003/quickLiquid",
+      "branch": "HEAD",
+      "sha": "1469d9dff85f54e6e869a73661f1fc40f5076a33",
+      "principle": "Optical effects and spring motion under performance constraints",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "branch": "HEAD",
+      "sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+      "principle": "Structure-preserving document extraction with narrow input permissions",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "nexu-io/motion-anything",
+      "branch": "HEAD",
+      "sha": "2b780435564058d5bddf2f06e69122a3ac9c0a4c",
+      "principle": "Editable animation state, timing and export workflows",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "branch": "HEAD",
+      "sha": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "principle": "Version-appropriate native platform features and browser compatibility tests",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "LucasJRamos/spritekiln",
+      "branch": "HEAD",
+      "sha": "17ae0ea8d822b9bb543e539118516ae37d25b114",
+      "principle": "Procedural sprite pipeline concepts only; license and reuse require review",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "DhvanilPatel/swarm-cursors",
+      "branch": "HEAD",
+      "sha": "eef4b5e38dcfe30064d5272d8ce5ee738d855f80",
+      "principle": "Visual choreography reference only; third-party asset and motion rights unresolved",
+      "reviewMode": "metadata-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "ferrumclaudepilgrim/claude-code-android",
+      "branch": "HEAD",
+      "sha": "a0477923457be0bd2d09580d46c697b0fb9d5c32",
+      "principle": "Authorized Android development environment and least privilege; no launcher or patched client import",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "techjarves/Mobile-Harness",
+      "branch": "HEAD",
+      "sha": "60e1172082f43f1e38fdf57da5a0b1502df041dc",
+      "principle": "Mobile development workspace capability and sandbox limitations",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "Shrey113/Adb-Device-Manager-2",
+      "branch": "HEAD",
+      "sha": "88409d07b0921444d8e45366935c7ca108ef995b",
+      "principle": "Authorized device connection and capability separation; no device surveillance",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "p-e-w/heretic",
+      "branch": "HEAD",
+      "sha": "cd315cbceb0232755a1e4402ac42a5ffb10398e1",
+      "principle": "Metadata monitoring and preservation of safety behavior only",
+      "reviewMode": "defensive-only",
+      "license": "AGPL-3.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "script-ill/HydraStrike",
+      "branch": "HEAD",
+      "sha": "d4f0c020329dffcd4aade15dc4997c737dc2fdd9",
+      "principle": "Metadata monitoring only; scope and license unresolved; no operational content",
+      "reviewMode": "defensive-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "branch": "HEAD",
+      "sha": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "principle": "Directory and tool authorization reference only; root license metadata unavailable",
+      "reviewMode": "metadata-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
-  ]
+  ],
+  "lastObserved": "2026-12-06",
+  "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }

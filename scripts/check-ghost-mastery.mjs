@@ -21,9 +21,9 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 19)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 19)
-assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 7)
+assert.equal(upstream.sources.length, 50)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 50)
+assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 9)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')
@@ -83,7 +83,7 @@ assert.ok(catalog.includes("PROFESSIONAL OPERATIONS AND QUANTITATIVE ANALYSIS"))
 
 const inventory = JSON.parse(read('Mods/GhostPrompts/research/capability-inventory.json'))
 const mapping = JSON.parse(read('Mods/GhostPrompts/research/capability-adaptations.json'))
-assert.equal(inventory.records.length,upstream.sources.length)
+assert.equal(inventory.records.length,19) // preserve the historical R01–R19 inventory
 const reviewedKeys = new Set()
 for (const [i, record] of inventory.records.entries()) {
   assert.equal(record.id,'R'+String(i+1).padStart(2,'0'))
@@ -143,3 +143,19 @@ for(const rec of compiled.records){
 }
 
 assert.ok(read('Mods/GhostPrompts/hooks/release-version.ts').includes("GHOST_VERSION = '"+manifest.version+"'"),'Loaded update version must match both native manifests')
+
+const expanded = JSON.parse(read('Mods/GhostPrompts/research/expanded-source-inventory.json'))
+assert.equal(expanded.records.length,31)
+assert.equal(expanded.references.length,13)
+assert.equal(expanded.alreadyRegistered.length,1)
+for (const [i, r] of expanded.records.entries()) {
+  const source=upstream.sources[i+19]
+  assert.equal(source.repo,r.repo)
+  assert.equal(source.sha,r.sha)
+  assert.equal(source.reviewMode,r.reviewMode)
+  assert.equal(source.baselineKind,'observed')
+  assert.equal(r.status,'pending-full-review')
+  if(r.reviewMode==='defensive-only')assert.equal(r.skills.length,0)
+  for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+}
+for(const r of expanded.references)for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
