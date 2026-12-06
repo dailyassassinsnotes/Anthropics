@@ -2,6 +2,7 @@
 // so tests can drive it with plain functions.
 
 import { GHOST_MASTERY } from './mastery'
+import { masteryHint } from './mastery-router'
 
 export const EMPTY_MESSAGE = 'Type a prompt first, then press Ghost.'
 export const WORKING_MESSAGE = 'Ghost is improving your prompt...'
@@ -209,6 +210,7 @@ export const firstAsk = (draft: string, nonce: string, canAsk: boolean): string 
   const tag = tagFor(nonce)
   return [
     'Improve this draft prompt.',
+    masteryHint(draft),
     `<${tag}>`,
     draft,
     `</${tag}>`,
@@ -227,6 +229,7 @@ export const finalAsk = (draft: string, nonce: string, answers: Answer[]): strin
   )
   return [
     'Improve this draft prompt.',
+    masteryHint(draft),
     `<${tag}>`,
     draft,
     `</${tag}>`,

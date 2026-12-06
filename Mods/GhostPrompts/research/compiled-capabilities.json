@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "ghost-context-boundaries",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "head": "4536c43243015826ff5a107fa6379f3f2419ae6c",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    },
+    {
+      "id": "ghost-versioned-source",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/source-driven-development/SKILL.md",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    },
+    {
+      "id": "ghost-browser-evidence",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/browser-testing-with-devtools/SKILL.md",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    }
+  ]
+}

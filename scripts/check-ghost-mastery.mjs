@@ -48,7 +48,7 @@ const portablePaths=pathsUnder('Mods/GhostCodex/skills')
 const nativePaths=pathsUnder('Mods/GhostPrompts/skills')
 assert.deepEqual(nativePaths,portablePaths)
 for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+name),read('Mods/GhostCodex/skills/'+name))
-assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,34)
+assert.ok(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length>=34)
 for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
 assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
 console.log('Both native plugin packages contain all 34 identical skill entry points and full shared completion contract.')
@@ -127,3 +127,8 @@ for(const record of deltaAudit.records){
   if(source.reviewMode==='defensive-only')assert.equal(record.decision,'metadata-only')
   for(const id of record.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
 }
+
+const compiled=JSON.parse(read('Mods/GhostPrompts/research/compiled-capabilities.json'))
+const rules=JSON.parse(read('scripts/ghost-capability-rules.json')).rules
+assert.equal(new Set(compiled.records.map(x=>x.id)).size,compiled.records.length)
+for(const rec of compiled.records){const r=rules.find(x=>x.id===rec.id);assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body));}

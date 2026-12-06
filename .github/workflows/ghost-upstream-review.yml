@@ -22,13 +22,15 @@ jobs:
       - name: Verify local trust boundary and static skill parity
         run: |
           python3 scripts/test-ghost-upstream-intelligence.py
+          python3 scripts/test-ghost-static-compiler.py
           node scripts/check-ghost-mastery.mjs
           node --test Mods/GhostBridge/*.test.mjs
-      - name: Collect inert metadata candidate
+      - name: Collect bounded diff and skill implementation plan
         id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/ghost-upstream-intelligence.py --output
+          GHOST_COMPILER_MODE: plan
+        run: python3 scripts/ghost-static-compiler.py
   draft:
     needs: scan
     if: needs.scan.outputs.candidate != '' && github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
@@ -41,10 +43,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate generated candidate against trusted registry
+      - name: Revalidate immutable diff evidence and compile local skills
         env:
           GHOST_CANDIDATE: ${{ needs.scan.outputs.candidate }}
-        run: python3 scripts/ghost-upstream-intelligence.py --from-env
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_COMPILER_MODE: compile
+        run: |
+          python3 scripts/ghost-static-compiler.py
+          node scripts/check-ghost-mastery.mjs
+          node --test Mods/GhostBridge/*.test.mjs
       - name: Publish draft only, never merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -52,10 +59,15 @@ jobs:
           set -euo pipefail
           file=Mods/GhostPrompts/research/upstream-candidate.json
           test -s "$file"
-          git add -- "$file"
+          git add -- "$file" Mods/GhostPrompts/research/compiled-capabilities.json Mods/GhostPrompts/hooks/mastery.ts Mods/GhostPrompts/skills Mods/GhostCodex/skills
           if git diff --cached --quiet; then exit 0; fi
-          test "$(git diff --cached --name-only)" = "$file"
-          digest=$(sha256sum "$file" | cut -c1-24)
+          while IFS= read -r changed; do
+            case "$changed" in
+              Mods/GhostPrompts/research/upstream-candidate.json|Mods/GhostPrompts/research/compiled-capabilities.json|Mods/GhostPrompts/hooks/mastery.ts|Mods/GhostPrompts/skills/ghost/references/mastery.md|Mods/GhostCodex/skills/ghost/references/mastery.md|Mods/GhostPrompts/skills/ghost-*/SKILL.md|Mods/GhostCodex/skills/ghost-*/SKILL.md) ;;
+              *) echo "Unexpected staged file"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only)
+          digest=$(git diff --cached --binary | sha256sum | cut -c1-24)
           branch="ghost/upstream-candidate-$digest"
           git config user.name "ghost-upstream[bot]"
           git config user.email "ghost-upstream[bot]@users.noreply.github.com"
@@ -65,14 +77,13 @@ jobs:
           remote=$(git ls-remote --heads origin "refs/heads/$branch")
           if [ -z "$remote" ]; then
             git switch -c "$branch"
-            git commit -m "Ghost: review upstream revision candidates"
+            git commit -m "Ghost: compile reviewed capability candidates"
             git push origin "HEAD:refs/heads/$branch"
           else
             # Recover only a branch with exactly the generated candidate diff.
             git fetch --no-tags origin "refs/heads/$branch"
-            test "$(git diff --name-only HEAD FETCH_HEAD)" = "$file"
-            git show "FETCH_HEAD:$file" | cmp - "$file"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git write-tree)"
           fi
           gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
-            --title "Ghost upstream review candidate $digest" \
-            --body "Automated metadata-only candidate. Static parity and mock regression checks passed before generation. No upstream text or code imported, no reviewed pins advanced. Review licensing, scope and actual diffs; author original local adaptations and run release qualification before maintainer approval. This draft does not claim any new skill was implemented."
+            --title "Ghost upstream implementation candidate $digest" \
+            --body "Automated bounded-diff candidate. When a reviewed local rule matches, this draft contains actual synchronized skill and mastery changes. Otherwise it contains metadata for manual review. Static parity and mock regression checks passed. No upstream text or code imported, no reviewed pins advanced. Live quality and maintainer approval remain required before release."

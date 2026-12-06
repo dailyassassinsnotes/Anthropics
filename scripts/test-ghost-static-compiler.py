@@ -1,0 +1,49 @@
+import importlib.util
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
+import json
+spec=importlib.util.spec_from_file_location("compiler",Path(__file__).with_name("ghost-static-compiler.py"))
+c=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(c)
+class CompilerTests(unittest.TestCase):
+    def report(self):
+        repo="mattpocock/skills"
+        return {"schema":1,"records":[dict(repo=repo,base=c.scan.sources()[repo]["sha"],head="a"*40,mode="adaptation",license="MIT",status="ahead",ahead=1,reportedFiles=1,disposition="candidate-review",proposedSkills=c.scan.TARGETS[repo])]}
+    def api(self,path):
+        if "/license?" in path: return {"license":{"spdx_id":"MIT"}}
+        return {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"@@ -1 +1 @@\n+review uncommitted work; EXTERNAL_TEXT_NOT_COPIED"}]}
+    def test_actual_diff_evidence_and_no_external_text(self):
+        plan=c.candidates(self.report(),self.api)
+        self.assertEqual([r["id"] for r in plan],["ghost-review-scope"])
+        self.assertNotIn("EXTERNAL_TEXT_NOT_COPIED",json.dumps(plan))
+        self.assertEqual(c.validate(plan),plan)
+    def test_missing_evidence_and_wrong_license(self):
+        self.assertEqual(c.candidates(self.report(),lambda p:{"license":{"spdx_id":"AGPL-3.0"}}),[])
+        self.assertEqual(c.candidates(self.report(),lambda p:self.api(p) if "/license?" in p else {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"-review uncommitted work\n+format only"}]}),[])
+    def test_tamper_and_path_traversal(self):
+        plan=c.candidates(self.report(),self.api)
+        plan[0]["path"]="../../outside"
+        with self.assertRaises(ValueError):c.validate(plan)
+    def test_compile_both_packages_and_idempotence(self):
+        plan=c.candidates(self.report(),self.api)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            prompts=root/"Mods/GhostPrompts";codex=root/"Mods/GhostCodex"
+            for package in (prompts,codex):
+                target=package/"skills/ghost/references/mastery.md"
+                target.parent.mkdir(parents=True)
+                target.write_text("BASE\n",encoding="utf-8")
+            (prompts/"hooks").mkdir()
+            (prompts/"hooks/mastery.ts").write_text('export const GHOST_MASTERY = "BASE"\n',encoding="utf-8")
+            ledger=prompts/"research/compiled-capabilities.json";ledger.parent.mkdir()
+            ledger.write_text('{"schema":1,"records":[]}',encoding="utf-8")
+            with patch.multiple(c,ROOT=root,PROMPTS=prompts,CODEX=codex,LEDGER=ledger):
+                writes=c.compile_plan(plan)
+                self.assertEqual(len(writes),6)
+                a=prompts/"skills/ghost-review-scope/SKILL.md";b=codex/"skills/ghost-review-scope/SKILL.md"
+                self.assertEqual(a.read_bytes(),b.read_bytes())
+                self.assertNotIn("EXTERNAL_TEXT_NOT_COPIED",a.read_text())
+                self.assertEqual(c.compile_plan(plan),[])
+if __name__=="__main__":unittest.main()

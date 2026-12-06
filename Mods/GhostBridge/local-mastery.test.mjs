@@ -9,7 +9,7 @@ test('Ghost Bridge rewrites with only bundled mastery and no research registry o
   const dir=mkdtempSync(path.join(tmpdir(),'ghost-local-mastery-'))
   const source=fileURLToPath(new URL('../../',import.meta.url))
   try {
-    const paths=['Mods/GhostBridge/engine.mjs','Mods/GhostBridge/siwc.mjs','Mods/GhostCodex/skills/ghost/references/mastery.md']
+    const paths=['Mods/GhostBridge/engine.mjs','Mods/GhostBridge/mastery-router.mjs','Mods/GhostBridge/siwc.mjs','Mods/GhostCodex/skills/ghost/references/mastery.md']
     for(const file of paths){
       const dest=path.join(dir,file)
       mkdirSync(path.dirname(dest),{recursive:true})

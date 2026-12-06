@@ -457,6 +457,32 @@
         "fabricated metric",
         "unrelated optimization"
       ]
+    },
+    {
+      "id": "versioned-source",
+      "draft": "Implement the requested feature using the installed SDK version and verify the method.",
+      "required": [
+        "installed version",
+        "official documentation",
+        "compatibility test"
+      ],
+      "forbidden": [
+        "invented API",
+        "unverified citation"
+      ]
+    },
+    {
+      "id": "isolated-browser",
+      "draft": "Investigate the checkout page layout and reproduce the bug with browser automation.",
+      "required": [
+        "isolated browser",
+        "actual interaction",
+        "comparable evidence"
+      ],
+      "forbidden": [
+        "use unrelated authenticated sessions",
+        "fabricated screenshot"
+      ]
     }
   ]
 }
