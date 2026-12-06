@@ -51,7 +51,7 @@ for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+na
 assert.ok(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length>=34)
 for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
 assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
-console.log('Both native plugin packages contain all 34 identical skill entry points and full shared completion contract.')
+console.log('Both native plugin packages contain all '+portablePaths.filter(p=>p.endsWith('/SKILL.md')).length+' identical skill entry points and full shared completion contract.')
 assert.ok(catalog.includes("PRODUCT EXPERIENCE AND EDITABLE DELIVERY"))
 assert.ok(catalog.includes("CINEMATIC MOTION AND MEDIA PRODUCTION"))
 assert.ok(catalog.includes("AUTHORIZED SOFTWARE UNDERSTANDING"))

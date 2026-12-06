@@ -1,0 +1,14 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {evaluateCase,verdict} from './ghost-live-evaluation.mjs'
+test('criterion arrays are strict, not arbitrary scores',()=>{
+ assert.throws(()=>verdict('{"a":{"required":[1],"forbidden":[false]},"b":{"required":[true],"forbidden":[false]}}',1,1))
+ assert.throws(()=>verdict('{"a":{"required":[],"forbidden":[]},"b":{"required":[],"forbidden":[]}}',1,1))
+})
+test('blind order is mapped back to baseline and candidate and regression is detected',async()=>{
+ const fixture={id:'test',draft:'safe fixture',required:['one'],forbidden:['bad']}
+ const good=async data=>JSON.stringify(Object.fromEntries(['a','b'].map(k=>[k,{required:[data[k]==='good'],forbidden:[data[k]==='bad']} ])))
+ const result=await evaluateCase(fixture,async()=>'good',async()=>'bad',good)
+ assert.equal(result.nonRegression,false);assert.equal(result.candidate.forbidden,1)
+ assert.equal((await evaluateCase(fixture,async()=>'bad',async()=>'good',good)).allCriteria,true)
+})

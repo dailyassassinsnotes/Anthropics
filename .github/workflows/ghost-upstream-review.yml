@@ -24,7 +24,7 @@ jobs:
           python3 scripts/test-ghost-upstream-intelligence.py
           python3 scripts/test-ghost-static-compiler.py
           node scripts/check-ghost-mastery.mjs
-          node --test Mods/GhostBridge/*.test.mjs
+          node --test Mods/GhostBridge/*.test.mjs scripts/ghost-live-evaluation.test.mjs
       - name: Collect bounded diff and skill implementation plan
         id: scan
         env:

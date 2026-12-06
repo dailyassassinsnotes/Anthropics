@@ -128,7 +128,7 @@ try{
   await page.getByText('Saved for this process. Verify model access on AI Providers.',{exact:true}).waitFor()
   assert.equal(await page.locator('#api-key').inputValue(),'')
   await page.getByRole('link',{name:'Plugins',exact:true}).click()
-  await page.getByText('34 bundled skill entries',{exact:true}).waitFor()
+  await page.getByText(`${(await import('node:fs/promises')).readdir ? (await (await import('node:fs/promises')).readdir(new URL('../../GhostCodex/skills/',import.meta.url),{withFileTypes:true})).filter(x=>x.isDirectory()).length : 0} bundled skill entries`,{exact:true}).waitFor()
   await page.locator('#skill-search').fill('ghost-domain-contract')
   assert.equal(await page.locator('#skill-list span').count(),1)
   await page.getByRole('link',{name:'Prompt Studio',exact:true}).click()
