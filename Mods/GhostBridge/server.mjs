@@ -1,6 +1,9 @@
 import { createServer } from 'node:http'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { collectionStore } from './collections.mjs'
 import { spawn } from 'node:child_process'
 import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
@@ -8,7 +11,7 @@ import { nativeClaudeStatus,checkOpenAI,connectionSummary } from './provider-sta
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { listApiModels,rateSnapshot } from './catalog.mjs'
 import { managementGate,createActivity,updateApi,bundleInfo } from './management.mjs'
-import { available, providers, improve, GhostError } from './engine.mjs'
+import { available, providers, improve, GhostError, containsSecret } from './engine.mjs'
 const args=process.argv.slice(2)
 if(args.length && (args.length!==2||args[0]!=='--codex-editor'))throw Error('Usage: node server.mjs [--codex-editor DRAFT_FILE]')
 const editor=args.length?createEditorSession(args[1]):null
@@ -19,6 +22,7 @@ let closing=false
 const token = randomBytes(32).toString('hex')
 const config = providers(process.env)
 const gate=managementGate(editor?'':process.env.GHOST_MANAGEMENT_KEY)
+const collections=collectionStore(join(homedir(),'.ghost-collections'),text=>containsSecret(text,config))
 const activity=createActivity(),bundle=bundleInfo()
 const store=registrationStore()
 const checks={},catalogs={},rateLimits={}
@@ -74,7 +78,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/studio/collections','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || (req.url!=='/management/unlock'&&!isToken(req.headers['x-ghost-token'])) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if(req.url!=='/management/unlock'&&!gate.authorized(req))return send(res,401,{error:'Management login required.'})
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
@@ -95,6 +99,10 @@ const server = createServer(async (req, res) => {
       return send(res,result.status==='unlocked'?200:result.status==='rate-limited'?429:401,{status:result.status})
     }
     if(req.url==='/management/lock'){res.setHeader('Set-Cookie',gate.lock());return send(res,200,{locked:gate.required})}
+    if(req.url==='/studio/collections'){
+      if(editor||!gate.required)return send(res,403,{error:'Persistent collections require management authentication and are disabled in native editor mode.'})
+      try{return send(res,200,{entries:payload.action==='list'?collections.list():collections.change(payload)})}catch(e){throw new GhostError('Collection operation failed. Check entry validity, capacity and local storage.')}
+    }
     if(req.url==='/management/api-config'){try{updateApi(config,checks,payload);delete catalogs[payload.provider];delete rateLimits[payload.provider]}catch(e){throw new GhostError(e.message)}return send(res,200,{saved:true})}
     if(req.url==='/management/models'){
       const name=payload.provider

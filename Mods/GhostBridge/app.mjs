@@ -2,6 +2,52 @@ import { setupManagement } from './management-ui.mjs'
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
 let config, undo, running = false, editorEnding=false
+let attachments=[],entries=[],attachmentEpoch=0
+const clearAttachments=()=>{attachmentEpoch++;attachments=[];$('attachment-files').value='';$('attachment-list').textContent='';$('attachment-consent').checked=false}
+$('attachment-clear').addEventListener('click',()=>{if(!running)clearAttachments()})
+$('attachment-files').addEventListener('change',async()=>{
+ if(running)return
+ const chosen=[...$('attachment-files').files]
+ clearAttachments();const epoch=attachmentEpoch
+ try{
+  if(chosen.length>5||chosen.reduce((n,f)=>n+f.size,0)>48000)throw Error('Choose at most five text files, 48 KB total.')
+  const next=[]
+  for(const f of chosen){
+   if(!/^[-a-zA-Z0-9_. ()]{1,120}$/.test(f.name)||!/\.(txt|md|csv|json|log|xml|html|css|js|ts|py)$/i.test(f.name))throw Error('Unsupported attachment name or format.')
+   const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+   if(!text.trim()||text.includes('\0'))throw Error('Empty or binary attachment.')
+   next.push({name:f.name,text})
+  }
+  if(epoch!==attachmentEpoch||running)return
+  attachments=next;$('attachment-list').textContent=next.map(x=>x.name).join(', ')
+ }catch(e){if(epoch===attachmentEpoch){clearAttachments();$('attachment-list').textContent=e.message}}
+})
+const selectedCollection=()=>entries.find(x=>x.id===$('collection-entry').value)
+function renderCollections(){
+ const value=$('collection-entry').value,q=$('collection-search').value.toLowerCase()
+ $('collection-entry').replaceChildren(new Option('Choose a saved prompt',''),...entries.filter(x=>(!$('collection-favorites').checked||x.favorite)&&(x.title.toLowerCase().includes(q)||x.prompt.toLowerCase().includes(q))).map(x=>new Option(x.title,x.id)))
+ $('collection-entry').value=value
+}
+function clearCollections(){entries=[];renderCollections();$('collection-title').value='';$('collection-favorite').checked=false}
+$('collection-search').addEventListener('input',renderCollections)
+$('collection-favorites').addEventListener('change',renderCollections)
+$('collection-entry').addEventListener('change',()=>{const x=selectedCollection();$('collection-title').value=x?.title??'';$('collection-favorite').checked=!!x?.favorite})
+let collectionBusy=false
+async function collectionAction(action){
+ if(running||collectionBusy||!config||config.editorMode||!config.management.keyRequired)return
+ const entry=selectedCollection()
+ if(['update','delete'].includes(action)&&!entry)return
+ if(action==='delete'&&!confirm('Delete this saved prompt?'))return
+ if(['save','update'].includes(action)&&!confirm('Save this prompt unencrypted to your local user home?'))return
+ collectionBusy=true
+ try{
+  const payload=action==='list'?{action}:action==='delete'?{action,id:entry.id}:{action:'save',...(action==='update'?{id:entry.id}:{}),title:$('collection-title').value,prompt:draft.value,favorite:$('collection-favorite').checked}
+  entries=(await post('/studio/collections',payload)).entries;renderCollections();$('collection-status').textContent='Collection updated.'
+ }catch(e){$('collection-status').textContent=e.message}
+ finally{collectionBusy=false}
+}
+for(const [id,action] of [['collection-save','save'],['collection-update','update'],['collection-delete','delete'],['collection-refresh','list']])$(id).addEventListener('click',()=>collectionAction(action))
+$('collection-load').addEventListener('click',()=>{const x=selectedCollection();if(x&&!running){undo=draft.value;draft.value=x.prompt;preview.hidden=true;sync()}})
 const history=[]
 let nextHistoryId=0
 const historyChoice=$('history-entry')
@@ -50,7 +96,7 @@ function renderConnections(){
 const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
 async function loadConfig() {
   const res=await fetch('/config',{headers:editorHeaders})
-  if(res.status===401){clearHistory();management.showLogin();throw new Error('Management login required.')}
+  if(res.status===401){clearHistory();clearCollections();clearAttachments();management.showLogin();throw new Error('Management login required.')}
   if(!res.ok)throw new Error('Cannot reach local Ghost service.')
   const first=!config
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
@@ -78,13 +124,15 @@ async function loadConfig() {
   if(!['pending','exchanging'].includes(a.status)){clearInterval(timer);timer=undefined;$('auth-link').hidden=true}
   renderConnections()
   management.render(config)
+  $('studio-collections').hidden=config.editorMode||!config.management.keyRequired
+  $('studio-attachments').hidden=config.editorMode
   if(first)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'
   sync()
 }
 async function post(path,payload) {
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token,...editorHeaders},body:JSON.stringify(payload)})
   const result=await response.json()
-  if(response.status===401){clearHistory();management.showLogin()}
+  if(response.status===401){clearHistory();clearCollections();clearAttachments();management.showLogin()}
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
 }
@@ -120,19 +168,20 @@ draft.addEventListener('input', sync)
 ghost.addEventListener('click', async () => {
   if (running||editorEnding||statusBusy||authBusy||!config) return
   const original = draft.value
+  if(attachments.length&&!$('attachment-consent').checked){status.textContent='Confirm attachment transmission first.';return}
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
   running = true; $('refresh-status').disabled=true; $('native-check').disabled=true; $('openai-check').disabled=true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
-    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked, profile: $('optimization-profile').value }) })
+    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked, profile: $('optimization-profile').value, attachments, attachmentConsent: $('attachment-consent').checked }) })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
-    remember(original,result)
+    clearAttachments();remember(original,result)
     if (draft.value === original) { undo = original; draft.value = result.prompt }
     else { candidate.value = result.prompt; preview.hidden = false }
     status.textContent = ['Rewrite ready for review. Nothing was submitted to another chat.', 'Provider: ' + result.provider + (result.reviewed ? '; reviewed by ' + result.reviewProvider : ''), result.status, result.notes].filter(Boolean).join(' ')
   } catch (error) { status.textContent = (error.message || 'Request failed.') + ' Your draft was not overwritten.' }
-  finally { running = false; await loadConfig().catch(()=>{}); sync() }
+  finally { $('attachment-consent').checked=false;running = false; await loadConfig().catch(()=>{}); sync() }
 })
 $('undo').addEventListener('click', () => { const old = draft.value; draft.value = undo; undo = old; sync(); status.textContent = 'Previous draft restored.' })
 $('apply').addEventListener('click', () => { undo = draft.value; draft.value = candidate.value; preview.hidden = true; sync(); status.textContent = 'Rewrite placed in draft. Review before using.' })
