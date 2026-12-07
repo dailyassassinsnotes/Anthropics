@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, mkdirSync, rmSync, readdirSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, rmSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
 import { request } from 'node:http'
@@ -188,6 +188,15 @@ try{
   await page.locator('#api-form button[type=submit]').click()
   await page.getByText('Saved for this process. Verify model access on AI Providers.',{exact:true}).waitFor()
   assert.equal(await page.locator('#api-key').inputValue(),'')
+  await page.getByRole('button',{name:'Source (read-only)',exact:true}).click()
+  const downloadPromise=page.waitForEvent('download')
+  await page.locator('#config-export').click()
+  const download=await downloadPromise
+  assert.equal(download.suggestedFilename(),'ghost-runtime-redacted.json')
+  const exported=readFileSync(await download.path(),'utf8')
+  assert.deepEqual(JSON.parse(exported),JSON.parse(await page.locator('#config-json').textContent()))
+  assert.ok(!exported.includes('mock-openai-secret')&&!exported.includes('mock-anthropic-secret'))
+  assert.equal(JSON.parse(exported).storage,'process-local')
   await page.getByRole('link',{name:'Plugins',exact:true}).click()
   await page.getByText(`${readdirSync(new URL('../../GhostCodex/skills/',import.meta.url),{withFileTypes:true}).filter(x=>x.isDirectory()).length} bundled skill entries`,{exact:true}).waitFor()
   await page.locator('#skill-search').fill('ghost-domain-contract')

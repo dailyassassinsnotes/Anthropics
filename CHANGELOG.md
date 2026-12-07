@@ -25,6 +25,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 - The security role line no longer names a penetration tester (security architect + defensive analyst + code reviewer): fewer false safety-filter flags on harmless drafts.
 - Request preview in the Ghost pane: every model request is shown as sent (likely secrets hidden) with the system prompt; shown only, nothing waits on it.
 
+### [3.0.0-rc.13] — stability and functional qualification candidate
+- Bounded three-trial live evaluation with exact revision evidence, criterion-level verdicts, request budgets and redacted incomplete reports. No live model run is asserted.
+- Twelve Prompt Studio optimization profiles, original/optimized comparison, bounded in-tab history and restore/clear.
+- Activity pagination and duration/time sorting, redacted configuration export, and six-viewport browser qualification. Full gateway and visual parity remain incomplete.
+
 ### [3.0.0-rc.12] — unified qualification candidate
 - Combines the management interaction refinements and intelligence changes from PRs #12 and #14. Retains 50 upstream source entries and independent Ghost runtime.
 - Consolidates overlapping evaluation skills; both plugin packages now have 48 entry points. Adds skill structure, size and overlap screening before compilation, concise goal/SOP briefs, context and private artifact methods.
