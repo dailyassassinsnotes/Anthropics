@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { collectionStore } from './collections.mjs'
+import { createGateway } from './gateway.mjs'
 import { spawn } from 'node:child_process'
 import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
@@ -21,6 +22,7 @@ let host,origin,siwc,editorTimer
 let closing=false
 const token = randomBytes(32).toString('hex')
 const config = providers(process.env)
+const gateway=createGateway(editor?{}:process.env)
 const gate=managementGate(editor?'':process.env.GHOST_MANAGEMENT_KEY)
 const collections=collectionStore(join(homedir(),'.ghost-collections'),text=>containsSecret(text,config))
 const activity=createActivity(),bundle=bundleInfo()
@@ -66,7 +68,7 @@ const server = createServer(async (req, res) => {
     if(!editorAccess(req))return send(res,403,{error:'Invalid editor session.'})
     if(!gate.authorized(req))return send(res,401,{error:'Management login required.'})
     const account=siwc.info()
-    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot(),catalogs,rateLimits}})
+    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot(),catalogs,rateLimits,gateway:gateway.describe()}})
   }
   let url
   try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
@@ -77,6 +79,22 @@ const server = createServer(async (req, res) => {
     try {await siwc.finish(url.searchParams);ok=true} catch {} finally {busy=false}
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
+  }
+  if(['/v1/chat/completions','/v1/messages','/v1/models'].includes(req.url)){
+    if(!gateway.enabled)return send(res,404,{error:{message:'Gateway disabled.'}})
+    if(!gateway.authorized(req.headers))return send(res,401,{error:{message:'Invalid gateway authorization.'}})
+    if(req.url==='/v1/models'&&req.method==='GET')return send(res,200,{object:'list',data:gateway.describe().aliases.map(x=>({id:x.id,object:'model',owned_by:'ghost'}))})
+    if(req.method!=='POST'||req.url==='/v1/models'||req.headers['content-type']!=='application/json')return send(res,400,{error:{message:'Unsupported gateway request.'}})
+    if(busy)return send(res,409,{error:{message:'Ghost is busy.'}})
+    busy=true
+    try{
+      let size=0,chunks=[]
+      for await(const chunk of req){size+=chunk.length;if(size>250000)throw Object.assign(Error('Request too large.'),{status:413});chunks.push(chunk)}
+      let payload
+      try{payload=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw Object.assign(Error('Invalid request JSON.'),{status:400})}
+      return send(res,200,await gateway.generate(req.url==='/v1/messages'?'anthropic':'openai',payload))
+    }catch(e){return send(res,Number.isInteger(e.status)?e.status:502,{error:{message:Number.isInteger(e.status)?e.message:'Gateway request failed.'}})}
+    finally{busy=false}
   }
   if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/studio/collections','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || (req.url!=='/management/unlock'&&!isToken(req.headers['x-ghost-token'])) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })

@@ -249,6 +249,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
   $('metric-keys').textContent=['openai','anthropic'].filter(x=>c.providers[x]).length
   $('metric-models').textContent=c.account.models.length
   $('dashboard-connections').replaceChildren(...Object.entries(c.connections).map(([id,v])=>{const card=el('article',undefined,'provider-card');card.append(el('h3',names[id]),el('p',stateLabel(v.status),'detail'));const a=el('a','Manage','action');a.href=id==='chatgpt'||id==='nativeClaude'?'#account-heading':'#connections';card.append(a);return card}))
+  $('gateway-policy').textContent=JSON.stringify(m.gateway??{enabled:false},null,2)
   $('runtime-address').textContent=m.origin;$('runtime-port').textContent=new URL(m.origin).port;$('config-json').textContent=JSON.stringify({host:'127.0.0.1',port:Number(new URL(m.origin).port),managementKeyRequired:m.keyRequired,providers:{openai:{configured:c.providers.openai,model:c.connections.openai.model},anthropic:{configured:c.providers.anthropic,model:c.connections.anthropic.model},chatgpt:{available:c.providers.chatgpt}},storage:'process-local'},null,2);$('runtime-lock').textContent=m.keyRequired?'Management key required':'Local-only mode; management key not configured'
   $('system-online').textContent='Connected';$('system-signout').disabled=c.account.active===null;
   $('oauth-chip-chatgpt').textContent=stateLabel(c.connections.chatgpt.status);$('oauth-chip-nativeClaude').textContent=stateLabel(c.connections.nativeClaude.status);
