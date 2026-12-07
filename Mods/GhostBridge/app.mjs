@@ -2,9 +2,31 @@ import { setupManagement } from './management-ui.mjs'
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
 let config, undo, running = false, editorEnding=false
+const history=[]
+let nextHistoryId=0
+const historyChoice=$('history-entry')
+const setComparison=(original,optimized)=>{
+ $('compare-original').value=original;$('compare-optimized').value=optimized
+ $('compare-summary').textContent='Original: '+original.length+' characters · Optimized: '+optimized.length+' characters. Length alone is not a quality score.'
+ $('studio-comparison').hidden=false
+}
+function refreshHistory(){
+ historyChoice.replaceChildren(new Option(history.length?'Choose a rewrite':'No rewrites yet',''),...history.map(x=>new Option('#'+x.id+' · '+x.profile+' · '+x.provider,String(x.id))))
+ $('history-restore').disabled=true;$('history-clear').disabled=!history.length
+}
+function clearHistory(){history.length=0;refreshHistory();$('compare-original').value='';$('compare-optimized').value='';$('compare-summary').textContent='';$('studio-comparison').hidden=true}
+function remember(original,result){
+ setComparison(original,result.prompt)
+ if(config?.editorMode)return // Native unsent-draft editor does not retain history.
+ history.unshift({id:++nextHistoryId,original,optimized:result.prompt,profile:result.profile??'automatic',provider:result.provider})
+ if(history.length>10)history.pop();refreshHistory()
+}
+historyChoice.addEventListener('change',()=>{const entry=history.find(x=>String(x.id)===historyChoice.value);$('history-restore').disabled=!entry||running||editorEnding;if(entry)setComparison(entry.original,entry.optimized)})
+$('history-restore').addEventListener('click',()=>{if(running||editorEnding||config?.editorMode)return;const entry=history.find(x=>String(x.id)===historyChoice.value);if(!entry)return;undo=draft.value;draft.value=entry.optimized;preview.hidden=true;sync();status.textContent='Session rewrite restored. Nothing submitted.'})
+$('history-clear').addEventListener('click',()=>{if(!running&&!editorEnding)clearHistory()})
 const editorKey=new URLSearchParams(location.hash.slice(1)).get('editor')
 const editorHeaders=editorKey?{'X-Ghost-Editor':editorKey}:{}
-const sync = () => { ghost.disabled = editorEnding || running || statusBusy || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding }
+const sync = () => { ghost.disabled = editorEnding || running || statusBusy || !config || !Object.values(config.providers).some(Boolean); $('undo').disabled = undo === undefined || running; $('copy').disabled = !draft.value.trim(); $('editor-save').disabled=running||editorEnding; $('editor-cancel').disabled=running||editorEnding; $('optimization-profile').disabled=running||editorEnding; $('history-restore').disabled=running||editorEnding||!history.some(x=>String(x.id)===historyChoice.value); $('history-clear').disabled=running||editorEnding||!history.length }
 let authBusy=false, timer, nativeTimer, statusBusy=false
 const statusNames={connected:'Connected',configured:'Configured — unverified',verified:'Model access verified','signed-in':'Signed in (native)','signed-out':'Signed out','not-configured':'Not configured','not-installed':'CLI not found','not-checked':'Not checked',checking:'Checking…',disconnected:'Disconnected',pending:'Awaiting login',exchanging:'Authorizing',expired:'Expired','renewal-needed':'Renewal needed','catalog-unavailable':'No model catalog','consent-required':'Consent required','authorization-denied':'Access denied','connection-failed':'Connection failed','model-unavailable':'Model unavailable','check-failed':'Check failed',error:'Authorization failed','request-failed':'Request failed','invalid-model':'Invalid model','invalid-response':'Invalid response'}
 const stateLabel=s=>statusNames[s]??'Unknown'
@@ -28,7 +50,7 @@ function renderConnections(){
 const authStatus=$('auth-status'), model=$('chatgpt-model'), accounts=$('account'), secondary=$('secondary')
 async function loadConfig() {
   const res=await fetch('/config',{headers:editorHeaders})
-  if(res.status===401){management.showLogin();throw new Error('Management login required.')}
+  if(res.status===401){clearHistory();management.showLogin();throw new Error('Management login required.')}
   if(!res.ok)throw new Error('Cannot reach local Ghost service.')
   const first=!config
   const old=provider.value, previousModel=model.value, previousAccount=accounts.value
@@ -62,7 +84,7 @@ async function loadConfig() {
 async function post(path,payload) {
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Ghost-Token':config.token,...editorHeaders},body:JSON.stringify(payload)})
   const result=await response.json()
-  if(response.status===401)management.showLogin()
+  if(response.status===401){clearHistory();management.showLogin()}
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
 }
@@ -89,7 +111,7 @@ provider.addEventListener('change',()=>{for(const option of secondary.options)op
 const management=setupManagement({editorKey,loadConfig,post,getConfig:()=>config,isBusy:()=>running||statusBusy||authBusy||editorEnding,stateLabel})
 try{await management.enter();if(config?.editorMode){
   const initial=await post('/editor/read',{});draft.value=initial.draft
-  $('editor-actions').hidden=false;$('editor-hint').hidden=false
+  $('editor-actions').hidden=false;$('editor-hint').hidden=false;$('studio-history').hidden=true
   document.title='Ghost — Codex Draft Editor'
   $('headline').textContent='Improve your Codex draft.'
 }if(config)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
@@ -102,9 +124,10 @@ ghost.addEventListener('click', async () => {
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
   running = true; $('refresh-status').disabled=true; $('native-check').disabled=true; $('openai-check').disabled=true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
-    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked }) })
+    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked, profile: $('optimization-profile').value }) })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
+    remember(original,result)
     if (draft.value === original) { undo = original; draft.value = result.prompt }
     else { candidate.value = result.prompt; preview.hidden = false }
     status.textContent = ['Rewrite ready for review. Nothing was submitted to another chat.', 'Provider: ' + result.provider + (result.reviewed ? '; reviewed by ' + result.reviewProvider : ''), result.status, result.notes].filter(Boolean).join(' ')
@@ -139,7 +162,7 @@ async function endEditor(save){
   editorEnding=true;sync()
   try{
     await post(save?'/editor/save':'/editor/cancel',save?{draft:draft.value}:{})
-    draft.readOnly=true
+    clearHistory();draft.readOnly=true
     for(const control of document.querySelectorAll('button,select,input'))control.disabled=true
     status.textContent=save?'Draft returned to Codex. Switch back to your terminal; press Enter only when ready.':'Cancelled. Original Codex draft unchanged. Return to your terminal.'
   }catch(e){editorEnding=false;sync();status.textContent=e.message}

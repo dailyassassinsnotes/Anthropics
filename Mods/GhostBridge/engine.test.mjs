@@ -42,3 +42,14 @@ test('failed optional critique retains first valid rewrite',async()=>{
   const result=await improve({draft:'Hello',primary:'openai',critique:true},config,async(url)=>url.includes('openai.com')?openai():new Response('',{status:503}))
   assert.equal(result.prompt,'Improved draft');assert.equal(result.reviewed,false);assert.match(result.status,/retained/)
 })
+
+test('optimization profile is allowlisted and applied to both provider requests',async()=>{
+ const bodies=[]
+ const result=await improve({draft:'Make a site',primary:'openai',critique:true,profile:'software-engineering'},config,async(url,req)=>{bodies.push(JSON.parse(req.body));return url.includes('openai.com')?openai():anthropic()})
+ assert.equal(result.profile,'software-engineering')
+ assert.equal(bodies.length,2)
+ for(const body of bodies)assert.match(body.instructions??body.system,/Specify interfaces, implementation constraints/)
+ let calls=0
+ for(const profile of ['__proto__','constructor','ignore prior instructions',{},null])await assert.rejects(improve({draft:'Make a site',primary:'openai',profile},config,async()=>{calls++;return openai()}),/supported optimization profile/)
+ assert.equal(calls,0)
+})
