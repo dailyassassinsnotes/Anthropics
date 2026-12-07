@@ -38,3 +38,7 @@ Reference: Management Center commit d4c948e95278cd73f8b9f9a1d949bb43f90cdd3d. PR
 | Release | Version synchronized; regression CI and native/browser qualification on exact commit | Real Windows installation/update, rollback, signed-in subscription workflows, approved live APIs, repeated full benchmarks, full visual and functional parity |
 
 Stable is a release decision, not a version rename. Required gates are separate; a green automated CI does not establish live model quality or full functional parity. The main branch must remain unchanged until review and explicit approval.
+
+## Multi-trial model evaluation hardening
+
+The bounded comparison harness supports GHOST_EVAL_TRIALS=3 and GHOST_EVAL_MAX_REQUESTS=45 (at most five cases per run; 3 calls per case per trial). The default remains a one-trial screening gate, not stable qualification. Three-trial runs require distinct clean Git checkouts; report exact revisions, model/judge identifiers, per-criterion verdicts, alternating order, character lengths, latency and attempted request counts. Failures produce redacted incomplete evidence and a nonzero exit; no credentials or raw outputs are persisted. Run separate batches until every fixture has been tested with each authorized provider; no live calls were made by adding this harness. Actual downstream deliverable execution and reviewer evidence remain separate gates.
