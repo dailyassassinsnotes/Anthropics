@@ -135,6 +135,26 @@
       "method": "selected-source-review",
       "license": "MIT (repository metadata; no external text/code reused)",
       "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-cli-evidence",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/debugging-and-error-recovery/SKILL.md",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "base": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "license": "MIT",
+      "patchSha256": "9ff8eaec45524263b54f0eac444411c2d909b9c1de827986ac37291b7383a84e",
+      "method": "bounded-diff-rule"
+    },
+    {
+      "id": "ghost-review-scope",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "head": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "base": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "license": "MIT",
+      "patchSha256": "49c6f935e2a2b769ac3bcd4a89286bfb5568e590fd1bbc280924dcddf5055373",
+      "method": "bounded-diff-rule"
     }
   ]
 }
