@@ -10,6 +10,12 @@ test('version order and matching manifests, not draft PRs',async()=>{
  expect(trustedMarketplace(market)).toBe(true)
  expect(trustedMarketplace(market.replace('dailyassassinsnotes/Anthropics','other/repo'))).toBe(false)
  expect(installedScope(installed('3.0.0-rc.9'))).toBe('user')
+ // The flat form Claude Code 2.1.318 and 2.1.325 print for `claude plugin marketplace list --json`.
+ const flat=JSON.stringify([{name:'ghost-local',source:'directory',path:'/tmp/x'},{name:'ghostprompts-mods',source:'github',repo:'dailyassassinsnotes/Anthropics',installLocation:'/tmp/y'}])
+ expect(trustedMarketplace(flat)).toBe(true)
+ expect(trustedMarketplace(flat.replace('dailyassassinsnotes/Anthropics','other/repo'))).toBe(false)
+ expect(trustedMarketplace(JSON.stringify([{name:'ghostprompts-mods',source:'directory',path:'/tmp/x'}]))).toBe(false)
+ expect(trustedMarketplace(JSON.stringify([{name:'ghostprompts-mods',source:'github',repo:'dailyassassinsnotes/Anthropics',ref:'dev'}]))).toBe(false)
 })
 test('no install on equal version, mismatch or cancellation',async()=>{
  let calls=0,notes:string[]=[]

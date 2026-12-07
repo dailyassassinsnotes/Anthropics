@@ -36,7 +36,10 @@ export function trustedMarketplace(raw:string):boolean {
     const entries=Array.isArray(parsed)?parsed:Array.isArray(parsed?.marketplaces)?parsed.marketplaces:[]
     const matches=entries.filter((x: any)=>x?.name===MARKET)
     if(matches.length!==1)return false
-    const source=matches[0].source
+    // Claude Code's own list prints a flat entry ({name, source:'github', repo});
+    // a nested {source:{source, repo, ref}} form is accepted too.
+    const entry=matches[0]
+    const source=entry.source&&typeof entry.source==='object'?entry.source:entry
     return source?.source==='github'&&source.repo===REPO&&(source.ref===undefined||source.ref==='main'||source.ref==='refs/heads/main')
   } catch {return false}
 }

@@ -9,8 +9,8 @@ all made by the repository owner, **dailyassassinsnotes**.
 
 | Mod | Plugin | Version | What it does |
 | --- | --- | --- | --- |
-| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-rc.13 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
-| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-rc.13 | Original Ghost skills for Codex and ChatGPT. |
+| [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts) | `ghost` | 3.0.0-rc.14 | Adaptive prompt improvement with end-to-end build, physics, rendering, camera, interaction and verification requirements where relevant. Never submits a prompt automatically. |
+| [GhostCodex](Mods/GhostCodex) | `ghost` | 3.0.0-rc.14 | Original Ghost skills for Codex and ChatGPT. |
 | [GhostBridge](Mods/GhostBridge) | local studio | alpha | One-button local prompt workbench with ChatGPT plan sign-in and optional authorized API-provider fallback and review. |
 
 Full documentation, installation and usage: [GhostPrompts](https://github.com/dailyassassinsnotes/Anthropics/tree/main/Mods/GhostPrompts).
