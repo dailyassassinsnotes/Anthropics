@@ -144,6 +144,21 @@ try{
   assert.ok(Number(await page.locator('#metric-total').textContent())>=4)
   await page.getByRole('link',{name:'Logs Viewer',exact:true}).click()
   assert.ok(await page.locator('#log-rows tr').count()>=4)
+  await page.locator('#log-page-size').selectOption('5')
+  assert.ok(await page.locator('#log-rows tr').count()<=5)
+  if(await page.locator('#log-next').isEnabled()){
+    const firstPage=await page.locator('#log-rows').textContent()
+    await page.locator('#log-next').click()
+    assert.match(await page.locator('#log-page-status').textContent(),/Page 2 of/)
+    assert.notEqual(await page.locator('#log-rows').textContent(),firstPage)
+    await page.locator('#log-prev').click()
+    assert.equal(await page.locator('#log-rows').textContent(),firstPage)
+  }
+  await page.locator('#log-sort').selectOption('slowest')
+  const durations=(await page.locator('#log-rows td:nth-child(4)').allTextContents()).map(parseFloat)
+  assert.deepEqual(durations,[...durations].sort((a,b)=>b-a))
+  await page.locator('#log-page-size').selectOption('25')
+  await page.locator('#log-reset').click()
   await page.locator('#log-filter').selectOption('failure')
   assert.ok(await page.locator('#log-rows tr').count()>0)
   await page.locator('#log-reset').click()
@@ -185,8 +200,8 @@ try{
   await page.getByRole('link',{name:'Prompt Studio',exact:true}).click()
   const output=process.env.GHOST_QA_OUTPUT||path.join(home,'screenshots')
   mkdirSync(output,{recursive:true})
-  for(const width of [1440,390,320]){
-    await page.setViewportSize({width,height:900})
+  for(const [width,height] of [[1920,1080],[1440,900],[1280,720],[768,1024],[390,844],[320,900]]){
+    await page.setViewportSize({width,height})
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow at '+width)
     assert.ok(await button.isVisible())
     await draft.focus();await page.keyboard.press('Tab')
@@ -257,7 +272,7 @@ try{
   assert.equal(await gatePage.evaluate(async()=>(await fetch('/config')).status),401)
   await gatePage.close()
   assert.deepEqual(errors,[])
-  console.log('Chromium QA passed: rendered 3 viewport sizes, rewrite/copy/undo, error and edit preservation, optional critique, OAuth start/cancel and model lookup. Provider responses mocked; screenshots require human review.')
+  console.log('Chromium QA passed: rendered 6 viewport sizes, rewrite/copy/undo, error and edit preservation, optional critique, OAuth start/cancel and model lookup. Provider responses mocked; screenshots require human review.')
 }finally{
   if(browser)await browser.close()
   if(gatedChild){const stopped=new Promise(r=>{if(gatedChild.exitCode!==null||gatedChild.signalCode!==null)r();else gatedChild.once('exit',r)});gatedChild.kill();await Promise.race([stopped,new Promise(r=>setTimeout(r,2000))])}

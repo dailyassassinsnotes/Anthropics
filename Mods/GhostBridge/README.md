@@ -43,3 +43,7 @@ Integrates the screenshot refinement with the independent reference SVG implemen
 ## Prompt Studio qualification refinement
 
 Twelve allowlisted optimization profiles apply to both official API providers and the ChatGPT plan route, including authorized fallback and critique. Profile text is authored locally and cannot override the user's intent. Successful rewrites support original/optimized comparison and ten-entry in-tab history with explicit restore and clear. No disk or browser storage; no history in native Codex editor mode. Clear on management login expiry, and on native editor completion. Comparisons use plain text and character counts, not quality scores. Attachments, durable collections, full semantic diff and gateway-specific functionality remain separate requirements.
+
+## Management activity and configuration refinement
+
+Activity pages now support 5/25/50/100 rows, newest/oldest/slowest ordering, page reset on filters and clamping when events disappear. Filtered export still includes all matching records, not just the page. Redacted configuration can be exported from the source tab; it excludes keys and tokens and is not a gateway import. Browser qualification includes six viewport dimensions, including the five requested reference sizes. This is not a screenshot comparison against the running reference.

@@ -125,19 +125,30 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  }
  for(const name of ['provider','secondary','fallback','critique'])$(name).addEventListener('change',syncRoute)
  for(const [a,b] of [['route-primary','provider'],['route-secondary','secondary'],['route-fallback','fallback'],['route-critique','critique']])$(a).addEventListener('change',()=>{const node=$(b);if(node.type==='checkbox')node.checked=$(a).checked;else node.value=$(a).value;node.dispatchEvent(new Event('change'));syncRoute()})
- let visibleEvents=[]
+ let visibleEvents=[], logPage=0
  function renderLogs(){
   if(!snapshot)return
   const filter=$('log-filter').value,q=$('log-search').value.trim().toLowerCase(),provider=$('log-provider').value,route=$('log-route').value
   const events=snapshot.management.activity.events.filter(x=>(filter==='all'||x.outcome===filter)&&(provider==='all'||x.provider===provider)&&(route==='all'||(route==='fallback'&&x.fallback)||(route==='reviewed'&&x.reviewed)||(route==='standard'&&!x.fallback&&!x.reviewed))&&[names[x.provider],x.outcome,x.fallback?'fallback':'',x.reviewed?'reviewed':'',new Date(x.time).toLocaleString()].join(' ').toLowerCase().includes(q))
   for(const tab of document.querySelectorAll('[data-log-view]'))tab.setAttribute('aria-pressed',String(tab.dataset.logView===filter))
+  const sort=$('log-sort').value
+  if(sort==='oldest')events.sort((a,b)=>a.id-b.id)
+  else if(sort==='slowest')events.sort((a,b)=>b.durationMs-a.durationMs||b.id-a.id)
+  else events.sort((a,b)=>b.id-a.id)
   visibleEvents=events;$('log-placeholder').hidden=events.length>0;$('activity-table').hidden=events.length===0
-  $('log-rows').replaceChildren(...events.map(x=>{const row=el('tr');for(const value of [new Date(x.time).toLocaleString(),names[x.provider]??'Invalid route',x.outcome,x.durationMs+' ms',x.fallback?'Fallback':x.reviewed?'Reviewed':'Standard'])row.append(el('td',value));return row}))
+  const size=Number($('log-page-size').value),pages=Math.max(1,Math.ceil(events.length/size))
+  logPage=Math.max(0,Math.min(logPage,pages-1))
+  $('log-prev').disabled=logPage===0;$('log-next').disabled=logPage>=pages-1
+  $('log-page-status').textContent=events.length?'Page '+(logPage+1)+' of '+pages:'No pages'
+  $('log-rows').replaceChildren(...events.slice(logPage*size,(logPage+1)*size).map(x=>{const row=el('tr');for(const value of [new Date(x.time).toLocaleString(),names[x.provider]??'Invalid route',x.outcome,x.durationMs+' ms',x.fallback?'Fallback':x.reviewed?'Reviewed':'Standard'])row.append(el('td',value));return row}))
   $('log-empty').textContent=events.length?events.length+' matching events · up to 200 retained':'No matching rewrite events.'
  }
- for(const id of ['log-filter','log-provider','log-route'])$(id).addEventListener('change',renderLogs)
- $('log-search').addEventListener('input',renderLogs)
- $('log-reset').addEventListener('click',()=>{for(const id of ['log-filter','log-provider','log-route'])$(id).value='all';$('log-search').value='';renderLogs()})
+ const resetLogPage=()=>{logPage=0;renderLogs()}
+ for(const id of ['log-filter','log-provider','log-route','log-page-size','log-sort'])$(id).addEventListener('change',resetLogPage)
+ $('log-search').addEventListener('input',resetLogPage)
+ $('log-prev').addEventListener('click',()=>{logPage--;renderLogs()})
+ $('log-next').addEventListener('click',()=>{logPage++;renderLogs()})
+ $('log-reset').addEventListener('click',()=>{for(const id of ['log-filter','log-provider','log-route'])$(id).value='all';$('log-search').value='';$('log-sort').value='newest';resetLogPage()})
  // Opt-in, bounded local snapshots only. Never probe providers or start inference.
  let logTimer,logRefreshing=false
  const refreshLogs=async()=>{
@@ -152,7 +163,7 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  })
  window.addEventListener('pagehide',()=>{if(logTimer!==undefined)clearInterval(logTimer)})
  $('log-export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(visibleEvents,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='ghost-activity.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
- for(const tab of document.querySelectorAll('[data-log-view]'))tab.addEventListener('click',()=>{$('log-filter').value=tab.dataset.logView;renderLogs()})
+ for(const tab of document.querySelectorAll('[data-log-view]'))tab.addEventListener('click',()=>{$('log-filter').value=tab.dataset.logView;resetLogPage()})
  for(const id of ['logs-refresh','quota-refresh'])$(id).addEventListener('click',async()=>{if(!blocked())try{await loadConfig()}catch(e){$('dashboard-status').textContent=e.message}})
  $('clear-logs').addEventListener('click',async()=>{if(blocked()||!confirm('Clear this process’s activity history and counters?'))return;try{await post('/management/clear-activity',{});await loadConfig()}catch(e){$('log-empty').textContent=e.message}})
  let accountFilter='all'
@@ -199,6 +210,12 @@ export function setupManagement({editorKey,loadConfig,post,getConfig,isBusy,stat
  for(const id of ['quota-search','quota-all','quota-layout'])$(id).addEventListener(id==='quota-search'?'input':'change',quotas)
  for(const tab of document.querySelectorAll('[data-quota-filter]'))tab.addEventListener('click',()=>{quotaFilter=tab.dataset.quotaFilter;quotas()})
  document.addEventListener('click',e=>{const link=e.target.closest('[data-quota-target]');if(link){quotaFilter=link.dataset.quotaTarget;quotas()}})
+ $('config-export').addEventListener('click',()=>{
+  if(!snapshot||blocked()||$('workspace').hidden)return
+  // Export only the explicitly constructed redacted source view, never the full server snapshot.
+  const url=URL.createObjectURL(new Blob([$('config-json').textContent],{type:'application/json'}))
+  const a=el('a');a.href=url;a.download='ghost-runtime-redacted.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ })
  function setConfigView(view){for(const t of document.querySelectorAll('[data-config-view]'))t.setAttribute('aria-pressed',String(t.dataset.configView===view));for(const [v,id] of [['common','config-common'],['api','api-form'],['network','config-network'],['logging','config-logging'],['source','config-source']])$(id).hidden=v!==view}
  for(const tab of document.querySelectorAll('[data-config-view]'))tab.addEventListener('click',()=>setConfigView(tab.dataset.configView))
  $('config-search').addEventListener('input',()=>{const q=$('config-search').value.trim().toLowerCase();const tabs=[...document.querySelectorAll('[data-config-view]')];const match=tabs.find(t=>t.textContent.toLowerCase().includes(q)||$(t.dataset.configView==='api'?'api-form':'config-'+t.dataset.configView).textContent.toLowerCase().includes(q));$('config-search-status').textContent=q&&!match?'No matching settings':'';if(q&&match)setConfigView(match.dataset.configView)})

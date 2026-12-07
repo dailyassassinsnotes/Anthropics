@@ -42,3 +42,7 @@ Stable is a release decision, not a version rename. Required gates are separate;
 ## Multi-trial model evaluation hardening
 
 The bounded comparison harness supports GHOST_EVAL_TRIALS=3 and GHOST_EVAL_MAX_REQUESTS=45 (at most five cases per run; 3 calls per case per trial). The default remains a one-trial screening gate, not stable qualification. Three-trial runs require distinct clean Git checkouts; report exact revisions, model/judge identifiers, per-criterion verdicts, alternating order, character lengths, latency and attempted request counts. Failures produce redacted incomplete evidence and a nonzero exit; no credentials or raw outputs are persisted. Run separate batches until every fixture has been tested with each authorized provider; no live calls were made by adding this harness. Actual downstream deliverable execution and reviewer evidence remain separate gates.
+
+## Follow-up candidate functional coverage
+
+Implemented twelve Prompt Studio profiles, in-tab comparison and bounded session history, activity pagination/order and redacted configuration export. Browser regression fixtures exercise profile, comparison, restore/undo/clear, log pagination and sorting, and six viewport sizes. These are local independent equivalents, not claims of gateway protocol parity. Remaining features include attachment/collection support, full visual reference comparison, gateway-specific model alias and multi-credential policies, and live provider/native Windows evidence. Keep Stable blocked until required evidence is reviewed.
