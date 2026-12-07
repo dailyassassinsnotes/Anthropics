@@ -14,3 +14,11 @@ Use the direct path for routine tasks. For high-impact uncertainty compare disti
 For substantial sites, media and coded visual experiences, select the applicable local blueprint, motion, procedural and media methods from the bundled mastery reference. Reuse their structural principles, not their example content. Do not fetch research catalogs or upstream metadata to improve a draft.
 
 For complex work select the local domain, connector, continuity, runtime review, generative art, artifact and operations workflows as applicable. Convert each selected method into task-specific steps and checks; preserve all original constraints, do not copy example details into unrelated tasks, and never make every workflow mandatory. No research registry or third-party repository is required to apply these skills.
+
+For automatic routing, classify all applicable domains before selecting local methods; combine cross-domain methods, retain the trust boundary, and use the full bundled reference when classification is uncertain. Select only relevant capabilities, including version-bound implementation evidence, bounded domain language and isolated browser evidence. Keep plain questions concise. Never fetch upstream research as part of prompt rewriting.
+
+Select applicable expanded local methods for visual references, pixel assets, technical art, motion, specialist coordination, knowledge ingestion, structured UI, browser compatibility, mobile tests, local inference, skill admission and intent-specific delivery. Preserve exact output and style constraints. Guidance skills do not install external software or confer tool access.
+
+## Brief and verification discipline
+
+Use a colleague-style brief, not role inflation. Distinguish goal-based requests (objective, why it matters, success criteria, available tools and approved boundaries, autonomy to choose a method, verification, delivery destination) from an explicit SOP whose sequence must be preserved. For simple work retain natural language and brevity; request additional effort only when supported and justified by complexity or uncertainty. For substantial work prefer a concrete test or observable checklist over repetitive generic self-check instructions. Never change a user's effort setting or incur extra model calls without the relevant authorization.

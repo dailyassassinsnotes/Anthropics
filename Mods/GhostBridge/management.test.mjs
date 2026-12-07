@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readdirSync} from 'node:fs'
 import {managementGate,createActivity,updateApi,bundleInfo} from './management.mjs'
 test('optional key is not serialized; session expires, locks and rate limits',()=>{
  let now=0;const g=managementGate('a-local-password-long',()=>now)
@@ -32,4 +33,4 @@ test('API changes reset verification and cannot alter other routes',()=>{
  assert.throws(()=>updateApi(c,checks,{provider:'openai',key:'x',model:'https://evil.invalid'}))
  updateApi(c,checks,{provider:'openai',remove:true});assert.deepEqual(c.openai,{});assert.equal(c.anthropic.key,'other')
 })
-test('bundle inventory reports actual packaged skills',()=>{const b=bundleInfo();assert.equal(b.version,b.claudeVersion);assert.ok(b.skills.includes('ghost'));assert.equal(b.skills.length,34)})
+test('bundle inventory reports actual packaged skills',()=>{const b=bundleInfo();assert.equal(b.version,b.claudeVersion);assert.ok(b.skills.includes('ghost'));assert.deepEqual(b.skills,readdirSync(new URL('../GhostCodex/skills/',import.meta.url),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort())})

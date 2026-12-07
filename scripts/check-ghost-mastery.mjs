@@ -16,14 +16,14 @@ const manifest = JSON.parse(read('Mods/GhostCodex/.codex-plugin/plugin.json'))
 assert.equal(manifest.skills, './skills/')
 const marketplace = JSON.parse(read('.agents/plugins/marketplace.json'))
 assert.equal(marketplace.plugins[0].source.path, './Mods/GhostCodex')
-for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab","site-blueprint","motion-direction","procedural-studio","media-brief","evaluation-design","domain-contract","connector-contract","continuity","runtime-review","generative-art","artifact-production","operations-analysis"]) {
+for (const id of ["delivery","engineering","visual","craft","web","providers","research","communication","design-system","exploration","focus","lean","knowledge-work","evaluation","trust","product","cinematic","software-analysis","assurance","release-engineering","prompt-lab","site-blueprint","motion-direction","procedural-studio","media-brief","domain-contract","connector-contract","continuity","runtime-review","generative-art","artifact-production","operations-analysis"]) {
   const skill = read('Mods/GhostCodex/skills/ghost-' + id + '/SKILL.md')
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 19)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 19)
-assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 7)
+assert.equal(upstream.sources.length, 50)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 50)
+assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 9)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')
@@ -48,10 +48,12 @@ const portablePaths=pathsUnder('Mods/GhostCodex/skills')
 const nativePaths=pathsUnder('Mods/GhostPrompts/skills')
 assert.deepEqual(nativePaths,portablePaths)
 for(const name of portablePaths)assert.equal(read('Mods/GhostPrompts/skills/'+name),read('Mods/GhostCodex/skills/'+name))
-assert.equal(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length,34)
+assert.ok(portablePaths.filter(p=>p.endsWith('/SKILL.md')).length>=34)
+assert.ok(!portablePaths.includes('ghost-evaluation-design/SKILL.md'),'Retired duplicate must not ship')
+assert.ok(read('Mods/GhostCodex/skills/ghost-evaluation/SKILL.md').includes('positive and negative trigger cases'))
 for(const title of ['END-TO-END COMPLETION CONTRACT','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION'])assert.ok(catalog.includes(title),'Missing shared contract: '+title)
 assert.equal(JSON.parse(read('Mods/GhostPrompts/.claude-plugin/plugin.json')).version,manifest.version)
-console.log('Both native plugin packages contain all 34 identical skill entry points and full shared completion contract.')
+console.log('Both native plugin packages contain all '+portablePaths.filter(p=>p.endsWith('/SKILL.md')).length+' identical skill entry points and full shared completion contract.')
 assert.ok(catalog.includes("PRODUCT EXPERIENCE AND EDITABLE DELIVERY"))
 assert.ok(catalog.includes("CINEMATIC MOTION AND MEDIA PRODUCTION"))
 assert.ok(catalog.includes("AUTHORIZED SOFTWARE UNDERSTANDING"))
@@ -65,7 +67,7 @@ assert.ok(catalog.includes("WEBSITE BUILD BLUEPRINT"))
 assert.ok(catalog.includes("MOTION SYSTEM AND SHOT CONTINUITY"))
 assert.ok(catalog.includes("PROCEDURAL GRAPHICS AND INTERACTIVE DEMONSTRATORS"))
 assert.ok(catalog.includes("MULTIMODAL CREATIVE BRIEF AND REUSABLE VARIABLES"))
-assert.ok(catalog.includes("PROMPT EVALUATION DESIGN AND COVERAGE"))
+assert.ok(catalog.includes("SKILL AND PROMPT EVALUATION"))
 
 const productResearch = read('Mods/GhostPrompts/research/product-research.md')
 assert.ok(!/https?:\/\//i.test(productResearch), 'Public product research must not list external URLs')
@@ -83,7 +85,7 @@ assert.ok(catalog.includes("PROFESSIONAL OPERATIONS AND QUANTITATIVE ANALYSIS"))
 
 const inventory = JSON.parse(read('Mods/GhostPrompts/research/capability-inventory.json'))
 const mapping = JSON.parse(read('Mods/GhostPrompts/research/capability-adaptations.json'))
-assert.equal(inventory.records.length,upstream.sources.length)
+assert.equal(inventory.records.length,19) // preserve the historical R01–R19 inventory
 const reviewedKeys = new Set()
 for (const [i, record] of inventory.records.entries()) {
   assert.equal(record.id,'R'+String(i+1).padStart(2,'0'))
@@ -112,3 +114,60 @@ for(const item of mapping.items) {
 }
 assert.deepEqual(covered,reviewedKeys)
 console.log('Coverage audit: '+reviewedKeys.size+' reviewed excerpts mapped to local skill files; remaining candidates are pending, not implemented.')
+
+// Static adaptations must reach every host, not only the research ledger.
+for (const [id,title] of [["ghost-domain-contract","SPECIFICATION GRAPH AND CHANGE REVIEW"],["ghost-continuity","TIMESTAMPED HANDOFF AND HOST CONTEXT COMPATIBILITY"],["ghost-connector-contract","PROVIDER HARNESS AND MULTIMODAL API VERIFICATION"],["ghost-design-system","DENSITY AND MULTILINGUAL DESIGN VALIDATION"],["ghost-runtime-review","MEASURED PERFORMANCE AND REGRESSION BUDGETS"]]) {
+  assert.ok(catalog.includes(title), title)
+  assert.ok(read('Mods/GhostCodex/skills/'+id+'/SKILL.md').includes(title),id)
+}
+const deltaAudit=JSON.parse(read('Mods/GhostPrompts/research/upstream-delta-audit.json'))
+assert.equal(deltaAudit.records.length,11)
+for(const record of deltaAudit.records){
+  const source=upstream.sources.find(s=>s.repo===record.repo)
+  assert.ok(source && source.sha===record.base)
+  assert.match(record.head,/^[a-f0-9]{40}$/)
+  if(source.reviewMode==='defensive-only')assert.equal(record.decision,'metadata-only')
+  for(const id of record.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+}
+
+const compiled=JSON.parse(read('Mods/GhostPrompts/research/compiled-capabilities.json'))
+const rules=JSON.parse(read('scripts/ghost-capability-rules.json')).rules
+assert.equal(new Set(compiled.records.map(x=>x.id)).size,compiled.records.length)
+for(const rec of compiled.records){
+  const r=rec.method==='semantic-draft'?rec:rules.find(x=>x.id===rec.id)
+  assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
+  if(rec.method==='semantic-draft'){
+    assert.match(rec.id,/^ghost-research-[a-f0-9]{16}$/)
+    assert.match(rec.patchSha256,/^[a-f0-9]{64}$/)
+    assert.ok(Array.isArray(rec.checks)&&rec.checks.length>=2)
+    for(const item of rec.checks)assert.ok(catalog.includes(item))
+  }
+}
+
+assert.ok(read('Mods/GhostPrompts/hooks/release-version.ts').includes("GHOST_VERSION = '"+manifest.version+"'"),'Loaded update version must match both native manifests')
+
+const expanded = JSON.parse(read('Mods/GhostPrompts/research/expanded-source-inventory.json'))
+assert.equal(expanded.records.length,31)
+assert.equal(expanded.references.length,13)
+assert.equal(expanded.alreadyRegistered.length,1)
+for (const [i, r] of expanded.records.entries()) {
+  const source=upstream.sources[i+19]
+  assert.equal(source.repo,r.repo)
+  assert.equal(source.sha,r.sha)
+  assert.equal(source.reviewMode,r.reviewMode)
+  assert.equal(source.baselineKind,'observed')
+  assert.equal(r.status,'pending-full-review')
+  if(r.reviewMode==='defensive-only')assert.equal(r.skills.length,0)
+  for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+}
+for(const r of expanded.references)for(const id of r.skills)assert.ok(portablePaths.includes(id+'/SKILL.md'))
+
+const expansionReview=JSON.parse(read('Mods/GhostPrompts/research/expansion-method-review.json'))
+for(const r of expansionReview.records){
+ const src=upstream.sources.find(s=>s.repo===r.repo)
+ assert.ok(src&&src.sha===r.revision&&src.reviewMode==='adaptation')
+ assert.match(r.blob,/^[a-f0-9]{40}$/)
+ assert.ok(catalog.includes(r.title))
+ assert.ok(portablePaths.includes(r.id+'/SKILL.md'))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}

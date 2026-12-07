@@ -1,0 +1,75 @@
+import importlib.util
+import unittest
+from pathlib import Path
+spec=importlib.util.spec_from_file_location("engine",Path(__file__).with_name("ghost-upstream-intelligence.py"))
+engine=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(engine)
+
+class CandidateTests(unittest.TestCase):
+    def fake(self, changed, license_id="MIT", files=None, status="ahead"):
+        registry=engine.sources()
+        def api(path):
+            for repo,row in registry.items():
+                prefix="/repos/"+repo
+                if path==prefix: return {"license":{"spdx_id":license_id}}
+                if path==prefix+"/commits/"+row["branch"]:
+                    return {"sha":"a"*40 if repo in changed else row["sha"]}
+                if path.startswith(prefix+"/compare/"):
+                    return {"status":status,"ahead_by":1,"files":files if files is not None else [{"filename":"untrusted text; never copied"}]}
+            raise AssertionError(path)
+        return api
+    def test_api_response_bound_and_path(self):
+        from unittest.mock import patch, MagicMock
+        with self.assertRaises(ValueError):
+            engine.watch.api("https://example.com/")
+        response=MagicMock()
+        response.__enter__.return_value=response
+        response.read.return_value=b"{}"
+        opener=MagicMock()
+        opener.open.return_value=response
+        with patch.object(engine.watch.urllib.request,"build_opener",return_value=opener):
+            self.assertEqual(engine.watch.api("/repos/example/project"),{})
+            response.read.assert_called_with(engine.watch.MAX_RESPONSE_BYTES+1)
+            with patch.object(engine.watch,"MAX_RESPONSE_BYTES",4):
+                response.read.return_value=b"12345"
+                with self.assertRaises(ValueError):
+                    engine.watch.api("/repos/example/project")
+    def test_unchanged(self):
+        self.assertEqual(engine.collect(self.fake(set()))["records"],[])
+    def test_original_review_targets_no_untrusted_content(self):
+        report=engine.collect(self.fake({"mattpocock/skills"}))
+        row=report["records"][0]
+        self.assertEqual(row["proposedSkills"],["ghost-domain-contract","ghost-continuity"])
+        self.assertNotIn("untrusted text",engine.canonical(report))
+        self.assertEqual(row["disposition"],"candidate-review")
+    def test_defensive_and_unknown_license(self):
+        row=engine.collect(self.fake({"elder-plinius/OBLITERATUS"}))["records"][0]
+        self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
+        row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
+        self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
+    def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
+        self.assertEqual(len(engine.sources()),50)
+        restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills"}
+        fake=self.fake(restricted)
+        def api(path):
+            if "/compare/" in path: self.fail("restricted source diff must not be fetched")
+            return fake(path)
+        report=engine.collect(api)
+        self.assertEqual(len(report["records"]),len(restricted))
+        for row in report["records"]:
+            self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
+    def test_divergence_and_cap(self):
+        for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
+            row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]
+            self.assertEqual(row["disposition"],"manual-review")
+    def test_reject_tampering_and_duplicate(self):
+        report=engine.collect(self.fake({"mattpocock/skills"}))
+        report["records"][0]["proposedSkills"]=["arbitrary-shell"]
+        with self.assertRaises(ValueError): engine.validate(report)
+        report=engine.collect(self.fake({"mattpocock/skills"}))
+        report["records"].append(report["records"][0])
+        with self.assertRaises(ValueError): engine.validate(report)
+    def test_deterministic(self):
+        api=self.fake({"mattpocock/skills","ayghri/i-have-adhd"})
+        self.assertEqual(engine.canonical(engine.collect(api)),engine.canonical(engine.collect(api)))
+if __name__=="__main__": unittest.main()

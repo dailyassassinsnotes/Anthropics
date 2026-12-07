@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "ghost-context-boundaries",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "head": "4536c43243015826ff5a107fa6379f3f2419ae6c",
+      "method": "selected-source-review",
+      "license": "MIT (root LICENSE checked at observed revision; original method, no upstream text copied)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    },
+    {
+      "id": "ghost-versioned-source",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/source-driven-development/SKILL.md",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "method": "selected-source-review",
+      "license": "MIT (root LICENSE checked at observed revision; original method, no upstream text copied)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    },
+    {
+      "id": "ghost-browser-evidence",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/browser-testing-with-devtools/SKILL.md",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "method": "selected-source-review",
+      "license": "MIT (root LICENSE checked at observed revision; original method, no upstream text copied)",
+      "evidence": "Reviewed selected upstream skill text; independently authored local method."
+    },
+    {
+      "id": "ghost-skill-admission",
+      "repo": "NVIDIA/skillspector",
+      "path": "docs/ANALYSIS_RESOURCE_BOUNDS.md",
+      "head": "9af01233e8f77a83c230829787e243e56d5c24e7",
+      "method": "selected-source-review",
+      "license": "Apache-2.0 (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-reference-direction",
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/codex/video-to-superprompt/SKILL.md",
+      "head": "2f8cb46167bec49ee3c4a6ca37972fc065b6b47e",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-pixel-production",
+      "repo": "gykim80/perfectpixel-studio",
+      "path": "README.md",
+      "head": "a1385cc99eb4b6983c945adb8cca7b2b71f53d0f",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-technical-art",
+      "repo": "arjun988/blender-skills",
+      "path": "SKILLS_GUIDE.md",
+      "head": "904f095d8f36a6e72adaebb08d07f884a074743d",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-motion-optics",
+      "repo": "nexu-io/motion-anything",
+      "path": "README.md",
+      "head": "2b780435564058d5bddf2f06e69122a3ac9c0a4c",
+      "method": "selected-source-review",
+      "license": "Apache-2.0 (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-agent-observability",
+      "repo": "marmottajr/habblaud",
+      "path": "README.md",
+      "head": "d1b75bce2cf9a7ed2390f0d15b2a5f1a5fe04432",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-knowledge-ingestion",
+      "repo": "Graphify-Labs/graphify",
+      "path": "README.md",
+      "head": "0d369afe6710eb9dd22366fcca1ee28024083235",
+      "method": "selected-source-review",
+      "license": "Apache-2.0 (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-structured-interface",
+      "repo": "thesysdev/openui",
+      "path": "README.md",
+      "head": "73b7d49938b38d1df25f61ec31e1497953254399",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-modern-web",
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "path": ".agents/skills/web-baseline/SKILL.md",
+      "head": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "method": "selected-source-review",
+      "license": "Apache-2.0 (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-mobile-verification",
+      "repo": "ferrumclaudepilgrim/claude-code-android",
+      "path": "docs/add-ons/adb-wireless.md",
+      "head": "a0477923457be0bd2d09580d46c697b0fb9d5c32",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-local-inference",
+      "repo": "Niko1221/Strata",
+      "path": "README.md",
+      "head": "209be8e612f987e3f1ccb76f74e2dd16368106eb",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    },
+    {
+      "id": "ghost-intent-delivery",
+      "repo": "msitarzewski/agency-agents",
+      "path": "README.md",
+      "head": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "method": "selected-source-review",
+      "license": "MIT (repository metadata; no external text/code reused)",
+      "evidence": "Selected source excerpts reviewed; original local method. Full source audit pending."
+    }
+  ]
+}

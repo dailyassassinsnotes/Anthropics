@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "baseline": "2b47556533d9412d402b0a1813c3bfb42212bacb",
+  "merges": [
+    {
+      "canonical": "ghost-evaluation",
+      "retired": [
+        "ghost-evaluation-design"
+      ],
+      "reason": "Both entry points define prompt and skill evaluation methodology, triggering, benchmark coverage and evidence. One activation contract retains their distinct requirements.",
+      "preserved": [
+        "positive and negative triggers",
+        "capability matrix",
+        "held-out cases",
+        "dataset rights and leakage",
+        "comparable trials",
+        "blind review",
+        "separate generation and execution scores",
+        "per-criterion results",
+        "deterministic versus live evidence"
+      ],
+      "formerSkillContents": [
+        {
+          "length": 1199
+        },
+        {
+          "length": 1700
+        }
+      ],
+      "status": "implemented-pending-integrated-ci"
+    }
+  ]
+}

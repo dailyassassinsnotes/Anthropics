@@ -14,7 +14,7 @@ Requires Claude Code with mod (hooks-module plugin) support. Restart the app, or
 
 ## Ghost dropdown (desktop)
 
-On the desktop the Ghost control is one dropdown directly right of the pill, with three rows: **Choice** (the resting row; it does nothing), **Ghost** (improve the draft in the prompt box) and **Show** (open the Ghost pane). After a pick it goes back to Choice, so the same row can be picked again. While Ghost works, a **Stop** button stands in its place. A terminal keeps the Ghost button, and Show once there is a result.
+On the desktop the Ghost control is one dropdown directly right of the pill, with four rows: **Choice** (resting), **Ghost** (improve draft), **Show** (open pane), and **Update** (check and install the newer published Ghost version through the native marketplace). After a pick it goes back to Choice, so the same row can be picked again. While Ghost works, a **Stop** button stands in its place. A terminal keeps the Ghost button, and Show once there is a result.
 
 ## Request preview
 
@@ -22,7 +22,7 @@ Each time Ghost sends a request to the model (once per run, twice when it asked 
 
 ## Ghost 3.0 beta candidate — original cross-host mastery
 
-Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. The native Claude desktop uses a Ghost dropdown (Choice, Ghost, Show) and the terminal a Ghost button, with Show separate; native Codex composer editing remains unimplemented. Ghost Bridge now supports official local Sign in with ChatGPT; Claude subscription credentials stay in native Claude Code. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).
+Ghost's native rewrite calls now include an original multidisciplinary capability library covering delivery, engineering, physics/rendering/interaction, visual craft, web/SEO/accessibility, provider security, research and human communication. The separate [Codex/ChatGPT skills package](../GhostCodex/README.md) uses the same library. The native Claude desktop uses a Ghost dropdown (Choice, Ghost, Show, Update) and the terminal a Ghost button, with Show separate; native Codex composer editing remains unimplemented. Ghost Bridge now supports official local Sign in with ChatGPT; Claude subscription credentials stay in native Claude Code. See [integration boundaries](docs/provider-integration.md) and [upstream research](research/README.md).
 
 The local [Ghost Bridge](../GhostBridge/README.md) provides a one-button API-based studio. Run `node scripts/check-ghost-mastery.mjs` from the repository root to check the shared library and plugin metadata. Host runtime tests are separate.
 
@@ -279,3 +279,7 @@ Adds five original practical prompt-pattern skills (site blueprint, motion direc
 ## Ghost 3.0.0-rc.5 — capability depth and coverage
 
 Adds seven independently authored local specialist workflows, with identical packages for Claude and Codex (34 entries including Ghost Master). Adds a development-only candidate inventory and excerpt-to-skill mapping so partial review cannot be confused with complete upstream coverage. Adds seven evaluation cases; live scoring is not run. Existing UI and authentication are unchanged.
+
+## Ghost Update (RC.9 candidate)
+
+Choose Update in the desktop dropdown (or Ghost pane). It checks matching Claude/Codex manifests on the repository's main branch only. Draft PRs and external upstream repositories are not installation sources. After explicit confirmation, where the host supports native process execution and the marketplace identity and installed scope can be verified, it refreshes the existing Ghost marketplace and invokes the official plugin updater. It checks the installed target version without overwriting project skills or reloading the running session. On desktop hosts without supported process execution, it attempts to open the built-in Plugins manager and explains the manual Update now action. Reopen the session or use the native reload action to activate installed code. No model calls, provider keys, draft contents, shell interpolation, or custom cache writes. Native desktop update execution and marketplace JSON shape must be verified on the actual installed client; unsupported hosts fail closed. The compiler advances both plugin versions together when a skill adaptation is compiled, but distribution still requires approved merge and host update. Do not install unapproved development branches.

@@ -20,3 +20,29 @@ Use Node 22+. Set the relevant API key/model environment variables securely; nev
 ## Status at authoring
 
 Candidate qualification only. Native CI and automated browser tests are added, not evidence of passing until their runs complete. Live accounts, actual desktop installation, human visual review and benchmark scoring require user-controlled environment and credentials. No stable release is created by CI.
+
+## RC.12 consolidated functional qualification
+
+Reference: Management Center commit d4c948e95278cd73f8b9f9a1d949bb43f90cdd3d. PR #12 management interaction changes and PR #14 intelligence changes are combined in the development branch; approval is still required before publication.
+
+| Area | Implemented scope | Remaining qualification |
+|---|---|---|
+| Local management auth, sidebar, themes | Loopback login/lock, route navigation, theme, reference sidebar SVGs | Exact reference visual comparison in all five requested viewports, keyboard/touch and human review |
+| Provider configuration | Native provider drawer, official API keys and model IDs, read-only model catalog, separate native account status | Other gateway providers and multiple key pools are not implemented; no credential import or subscription proxy |
+| Routing | Explicit primary, authorized fallback and cross-provider review | No gateway protocol translation, arbitrary proxy requests or round-robin |
+| Logs | Sanitized process-local events, outcome/provider/route/text filters, filtered export, reset, auto-refresh and clear | Raw HTTP request/error files and gateway logging are not equivalent to Ghost rewrite metadata |
+| Quota | Reported official rate headers and timestamps | No fabricated subscription balances; verify live responses with approved accounts |
+| Config and model management | Process-local API configuration, read-only source, model catalog | Persistent proxy YAML, custom gateway transformations and model alias policies not implemented |
+| Prompt Studio | One-click local rewrite, review and undo, explicit consent | Full profile, history, attachment, collection and live quality matrix remains pending |
+| Skills | Canonical evaluation skill, synchronized packages, structural and overlap gate, local focused mastery | Lexical screening cannot certify semantic uniqueness; trigger accuracy and comparative live evaluation require evidence |
+| Release | Version synchronized; regression CI and native/browser qualification on exact commit | Real Windows installation/update, rollback, signed-in subscription workflows, approved live APIs, repeated full benchmarks, full visual and functional parity |
+
+Stable is a release decision, not a version rename. Required gates are separate; a green automated CI does not establish live model quality or full functional parity. The main branch must remain unchanged until review and explicit approval.
+
+## Multi-trial model evaluation hardening
+
+The bounded comparison harness supports GHOST_EVAL_TRIALS=3 and GHOST_EVAL_MAX_REQUESTS=45 (at most five cases per run; 3 calls per case per trial). The default remains a one-trial screening gate, not stable qualification. Three-trial runs require distinct clean Git checkouts; report exact revisions, model/judge identifiers, per-criterion verdicts, alternating order, character lengths, latency and attempted request counts. Failures produce redacted incomplete evidence and a nonzero exit; no credentials or raw outputs are persisted. Run separate batches until every fixture has been tested with each authorized provider; no live calls were made by adding this harness. Actual downstream deliverable execution and reviewer evidence remain separate gates.
+
+## Follow-up candidate functional coverage
+
+Implemented twelve Prompt Studio profiles, in-tab comparison and bounded session history, activity pagination/order and redacted configuration export. Browser regression fixtures exercise profile, comparison, restore/undo/clear, log pagination and sorting, and six viewport sizes. These are local independent equivalents, not claims of gateway protocol parity. Remaining features include attachment/collection support, full visual reference comparison, gateway-specific model alias and multi-credential policies, and live provider/native Windows evidence. Keep Stable blocked until required evidence is reviewed.

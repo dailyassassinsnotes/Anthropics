@@ -1,24 +1,151 @@
-name: Ghost upstream review
+name: Ghost upstream intelligence
 on:
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write
+  pull-requests: read
 concurrency:
   group: ghost-upstream-review
   cancel-in-progress: false
 jobs:
-  review:
+  scan:
+    if: github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 35
+    outputs:
+      candidate: ${{ steps.scan.outputs.candidate }}
+      live: ${{ steps.live.outcome }}
+      candidate_key: ${{ steps.scan.outputs.candidate_key }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Check pinned references
+      - name: Verify local trust boundary and static skill parity
+        run: |
+          python3 scripts/test-ghost-upstream-intelligence.py
+          python3 scripts/test-ghost-static-compiler.py
+          python3 scripts/test-ghost-skill-quality.py
+          python3 scripts/ghost-skill-quality.py
+          python3 scripts/test-ghost-semantic-author.py
+          node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
+          node --test Mods/GhostBridge/*.test.mjs scripts/ghost-live-evaluation.test.mjs
+      - name: Collect bounded diff and skill implementation plan
+        id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GHOST_OPEN_REVIEW_ISSUE: '1'
-        run: python3 scripts/watch-ghost-upstreams.py
+          GHOST_COMPILER_MODE: plan
+          GHOST_SEMANTIC_AUTHOR_ENABLED: ${{ vars.GHOST_SEMANTIC_AUTHOR_ENABLED }}
+          GHOST_AUTHOR_PROVIDER: ${{ vars.GHOST_AUTHOR_PROVIDER }}
+          GHOST_AUTHOR_MODEL: ${{ vars.GHOST_AUTHOR_MODEL }}
+          GHOST_AUTHOR_REVIEW_MODEL: ${{ vars.GHOST_AUTHOR_REVIEW_MODEL }}
+          GHOST_AUTHOR_OPENAI_KEY: ${{ secrets.GHOST_AUTHOR_OPENAI_KEY }}
+          GHOST_AUTHOR_ANTHROPIC_KEY: ${{ secrets.GHOST_AUTHOR_ANTHROPIC_KEY }}
+        run: python3 scripts/ghost-static-compiler.py
+      - name: Compile and verify actual candidate in read-only job
+        if: steps.scan.outputs.implementation == '1'
+        env:
+          GHOST_CANDIDATE: ${{ steps.scan.outputs.candidate }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_COMPILER_MODE: compile
+        run: |
+          mkdir -p "$RUNNER_TEMP/ghost-baseline"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/ghost-baseline"
+          python3 scripts/ghost-static-compiler.py
+          node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
+          node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs scripts/ghost-claude.test.mjs scripts/ghost-codex.test.mjs
+      - name: Native plugin release checks for actual adaptations
+        if: steps.scan.outputs.implementation == '1'
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.330 @openai/codex@0.172.0
+          claude plugin validate Mods/GhostPrompts
+          claude plugin test Mods/GhostPrompts
+          node scripts/qa-codex-native.mjs
+      - name: Browser qualification for actual adaptations
+        if: steps.scan.outputs.implementation == '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ghost-qa" --no-save --ignore-scripts playwright@1.58.2
+          export GHOST_QA_NODE_MODULES="$RUNNER_TEMP/ghost-qa"
+          export GHOST_QA_CHROME="$(command -v google-chrome)"
+          export GHOST_QA_OUTPUT="$RUNNER_TEMP/ghost-screenshots"
+          test -n "$GHOST_QA_CHROME"
+          node Mods/GhostBridge/qa/browser-security.mjs
+          node Mods/GhostBridge/qa/codex-editor.mjs
+      - name: Live model evaluation (explicit owner opt-in)
+        id: live
+        if: steps.scan.outputs.implementation == '1' && vars.GHOST_LIVE_EVAL_ENABLED == '1'
+        env:
+          GHOST_EVAL_CONFIRM: '1'
+          GHOST_EVAL_PROVIDER: ${{ vars.GHOST_EVAL_PROVIDER }}
+          GHOST_EVAL_MODEL: ${{ vars.GHOST_EVAL_MODEL }}
+          GHOST_EVAL_JUDGE_MODEL: ${{ vars.GHOST_EVAL_JUDGE_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.GHOST_EVAL_OPENAI_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.GHOST_EVAL_ANTHROPIC_KEY }}
+        run: |
+          node scripts/ghost-live-evaluation.mjs "$RUNNER_TEMP/ghost-baseline" "$RUNNER_TEMP/ghost-live-result.json" --adaptations
+          cat "$RUNNER_TEMP/ghost-live-result.json"
+  draft:
+    needs: scan
+    if: needs.scan.outputs.candidate != '' && github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Revalidate immutable diff evidence and compile local skills
+        env:
+          GHOST_CANDIDATE: ${{ needs.scan.outputs.candidate }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_COMPILER_MODE: compile
+        run: |
+          python3 scripts/ghost-static-compiler.py
+          node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
+          node --test Mods/GhostBridge/*.test.mjs
+      - name: Publish draft only, never merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHOST_LIVE_OUTCOME: ${{ needs.scan.outputs.live }}
+          GHOST_CANDIDATE_KEY: ${{ needs.scan.outputs.candidate_key }}
+        run: |
+          set -euo pipefail
+          file=Mods/GhostPrompts/research/upstream-candidate.json
+          test -s "$file"
+          git add -- "$file" Mods/GhostPrompts/research/compiled-capabilities.json Mods/GhostPrompts/research/evaluation-cases.json Mods/GhostPrompts/hooks/mastery.ts Mods/GhostPrompts/hooks/release-version.ts Mods/GhostPrompts/.claude-plugin/plugin.json Mods/GhostCodex/.codex-plugin/plugin.json Mods/GhostPrompts/skills Mods/GhostCodex/skills
+          if git diff --cached --quiet; then exit 0; fi
+          while IFS= read -r changed; do
+            case "$changed" in
+              Mods/GhostPrompts/research/upstream-candidate.json|Mods/GhostPrompts/research/compiled-capabilities.json|Mods/GhostPrompts/research/evaluation-cases.json|Mods/GhostPrompts/hooks/mastery.ts|Mods/GhostPrompts/hooks/release-version.ts|Mods/GhostPrompts/.claude-plugin/plugin.json|Mods/GhostCodex/.codex-plugin/plugin.json|Mods/GhostPrompts/skills/ghost/references/mastery.md|Mods/GhostCodex/skills/ghost/references/mastery.md|Mods/GhostPrompts/skills/ghost-*/SKILL.md|Mods/GhostCodex/skills/ghost-*/SKILL.md) ;;
+              *) echo "Unexpected staged file"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only)
+          digest="$GHOST_CANDIDATE_KEY"
+          [[ "$digest" =~ ^[a-f0-9]{24}$ ]]
+          branch="ghost/upstream-candidate-$digest"
+          git config user.name "ghost-upstream[bot]"
+          git config user.email "ghost-upstream[bot]@users.noreply.github.com"
+          gh auth setup-git
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --base main --json number --jq 'length')
+          if [ "$existing" != "0" ]; then echo "Candidate already reviewed or pending"; exit 0; fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -z "$remote" ]; then
+            git switch -c "$branch"
+            git commit -m "Ghost: compile reviewed capability candidates"
+            git push origin "HEAD:refs/heads/$branch"
+          else
+            # Recover only a branch with exactly the generated candidate diff.
+            git fetch --no-tags origin "refs/heads/$branch"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git write-tree)"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
+            --title "Ghost upstream implementation candidate $digest" \
+            --body "Automated bounded-diff candidate. When an eligible local rule or screened semantic proposal is compiled, this draft contains actual synchronized skill, mastery and evaluation fixture changes. Otherwise it contains metadata for manual review. Static parity and mock regression checks passed. No upstream text or code imported, no reviewed pins advanced. Opt-in live evaluation step outcome: $GHOST_LIVE_OUTCOME. Skipped is not passed. Maintainer approval remains required before release."

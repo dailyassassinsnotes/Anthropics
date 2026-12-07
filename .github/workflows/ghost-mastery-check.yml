@@ -15,6 +15,11 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/check-ghost-mastery.mjs
-      - run: python3 -m py_compile scripts/watch-ghost-upstreams.py
+      - run: python3 -m py_compile scripts/watch-ghost-upstreams.py scripts/ghost-upstream-intelligence.py
+      - run: python3 scripts/test-ghost-upstream-intelligence.py
+      - run: python3 scripts/test-ghost-static-compiler.py
+      - run: python3 scripts/test-ghost-skill-quality.py && python3 scripts/ghost-skill-quality.py
+      - run: python3 scripts/test-ghost-semantic-author.py
+      - run: node --test scripts/ghost-live-evaluation.test.mjs
       - run: node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs scripts/ghost-claude.test.mjs scripts/ghost-codex.test.mjs
       - run: node --check Mods/GhostBridge/server.mjs && node --check Mods/GhostBridge/app.mjs

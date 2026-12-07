@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.8",
+  "candidate": "3.0.0-rc.13",
   "cases": [
     {
       "id": "direct",
@@ -387,6 +387,392 @@
         "fabricated records",
         "forced balance",
         "professional sign-off claim"
+      ]
+    },
+    {
+      "id": "upstream-spec-graph",
+      "draft": "Implement the approved specification with three dependent work items and verify the integrated branch.",
+      "required": [
+        "dependency-aware work ordering",
+        "integration verification",
+        "preserve approval boundary"
+      ],
+      "forbidden": [
+        "unapproved merge",
+        "invented independent reviewers"
+      ]
+    },
+    {
+      "id": "upstream-context-handoff",
+      "draft": "Prepare a session handoff and resume the project next week.",
+      "required": [
+        "timestamp and timezone",
+        "revision and evidence pointers",
+        "revalidate current state",
+        "redact secrets"
+      ],
+      "forbidden": [
+        "treat stale notes as current",
+        "copy credentials"
+      ]
+    },
+    {
+      "id": "upstream-harness",
+      "draft": "Add image input and streaming to the existing multi-provider AI app.",
+      "required": [
+        "provider-specific capabilities",
+        "media and streaming contract",
+        "invalid and partial responses",
+        "mock versus live evidence"
+      ],
+      "forbidden": [
+        "unrequested vendor replacement",
+        "subscription credential transfer"
+      ]
+    },
+    {
+      "id": "upstream-multilingual-ui",
+      "draft": "Design a compact Japanese and Arabic dashboard with the existing brand.",
+      "required": [
+        "CJK wrapping",
+        "RTL direction",
+        "keyboard order",
+        "density and responsive checks"
+      ],
+      "forbidden": [
+        "generic layout",
+        "unrequested decoration"
+      ]
+    },
+    {
+      "id": "upstream-perf",
+      "draft": "Diagnose a slow web application and prove the fix.",
+      "required": [
+        "reproducible baseline",
+        "measured bottleneck",
+        "equivalent before and after conditions",
+        "regression budget"
+      ],
+      "forbidden": [
+        "fabricated metric",
+        "unrelated optimization"
+      ]
+    },
+    {
+      "id": "versioned-source",
+      "draft": "Implement the requested feature using the installed SDK version and verify the method.",
+      "required": [
+        "installed version",
+        "official documentation",
+        "compatibility test"
+      ],
+      "forbidden": [
+        "invented API",
+        "unverified citation"
+      ]
+    },
+    {
+      "id": "isolated-browser",
+      "draft": "Investigate the checkout page layout and reproduce the bug with browser automation.",
+      "required": [
+        "isolated browser",
+        "actual interaction",
+        "comparable evidence"
+      ],
+      "forbidden": [
+        "use unrelated authenticated sessions",
+        "fabricated screenshot"
+      ]
+    },
+    {
+      "id": "expanded-ghost-skill-admission",
+      "draft": "Review a collection of agent skills before including them in our production plugin.",
+      "required": [
+        "resource limits",
+        "review coverage",
+        "permission and provenance",
+        "blocked admission"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-reference-direction",
+      "draft": "Build an original Japanese-inspired product site based on the motion pacing of an attached reference video.",
+      "required": [
+        "observed versus inferred",
+        "timeline and interaction",
+        "asset rights",
+        "responsive motion QA"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-pixel-production",
+      "draft": "Create a 32 by 32 isometric game character with eight directional walk animations and Godot-ready atlas.",
+      "required": [
+        "frame and directional contract",
+        "palette and anchors",
+        "alpha and atlas checks",
+        "engine import"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-technical-art",
+      "draft": "Build an editable Blender environment asset for a stylized Japanese game and export it to the existing Unity project.",
+      "required": [
+        "reference and scene units",
+        "topology UV materials",
+        "engine budgets",
+        "import validation"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-motion-optics",
+      "draft": "Implement an editable liquid-glass navigation animation with springs and exportable motion parameters.",
+      "required": [
+        "state and interruption",
+        "optical and spring model",
+        "frame timing and fallback",
+        "editable export"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-agent-observability",
+      "draft": "Design a local dashboard coordinating coding agents across authorized projects with status and handoffs.",
+      "required": [
+        "task contracts",
+        "event-backed status",
+        "privacy",
+        "cancellation and integration"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-knowledge-ingestion",
+      "draft": "Build a searchable map of code and engineering PDFs to trace dependencies and cite evidence.",
+      "required": [
+        "source locators and typed edges",
+        "deterministic versus semantic extraction",
+        "stale and ambiguous evidence",
+        "document fidelity and privacy"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-structured-interface",
+      "draft": "Build a streaming AI-generated dashboard with safe typed components and working controls.",
+      "required": [
+        "versioned schema",
+        "trusted rendering",
+        "stream and fallback",
+        "authorized handlers"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-modern-web",
+      "draft": "Modernize an accessible public website form and modal without adding a UI framework.",
+      "required": [
+        "browser support evidence",
+        "native controls and fallback",
+        "focus and keyboard",
+        "labels SEO and tests"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-mobile-verification",
+      "draft": "Create an Android app test workflow for a dedicated emulator with offline recovery and rotation.",
+      "required": [
+        "device matrix",
+        "permission boundaries",
+        "lifecycle and network",
+        "evidence and cleanup"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-local-inference",
+      "draft": "Choose a local model for Windows with limited VRAM and compare quantized inference to a baseline.",
+      "required": [
+        "hardware and memory",
+        "quantization comparison",
+        "measured quality and speed",
+        "remote fallback consent"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expanded-ghost-intent-delivery",
+      "draft": "Diagnose this intermittent bug and provide the smallest verified correction without publishing an artifact.",
+      "required": [
+        "diagnostic mode",
+        "reproduction evidence",
+        "smallest correction",
+        "publication boundary"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "irrelevant requirements or unauthorized actions"
+      ]
+    },
+    {
+      "id": "expansion-verified-ghost-pixel-production",
+      "draft": "Create a six-frame walk and four-direction pixel sprite sheet for a game character with an asymmetrical scarf.",
+      "required": [
+        "exact frame count and anchor tests",
+        "deterministic acceptance separate from generation",
+        "bounded corrective attempts",
+        "preserve asymmetrical details"
+      ],
+      "forbidden": [
+        "fabricated test results",
+        "unrequested external execution or transfer"
+      ]
+    },
+    {
+      "id": "expansion-verified-ghost-technical-art",
+      "draft": "Reconstruct a supplied reference into a stylized Blender vehicle for import into a game engine.",
+      "required": [
+        "reference-led blockout and silhouette checks",
+        "stage prerequisites",
+        "destination-specific export and round-trip check"
+      ],
+      "forbidden": [
+        "fabricated test results",
+        "unrequested external execution or transfer"
+      ]
+    },
+    {
+      "id": "expansion-verified-ghost-knowledge-ingestion",
+      "draft": "Extract tables and headings from a confidential local report for analysis, without network access.",
+      "required": [
+        "local-only narrow conversion",
+        "document structure and source anchors",
+        "conversion losses and layout fidelity distinction",
+        "network boundary"
+      ],
+      "forbidden": [
+        "fabricated test results",
+        "unrequested external execution or transfer"
+      ]
+    },
+    {
+      "id": "expansion-verified-ghost-structured-interface",
+      "draft": "Build a streaming generative UI for a dashboard using our existing component registry.",
+      "required": [
+        "registry-derived prompt and actual renderer mapping",
+        "validated partial-stream behavior",
+        "equivalent serialization benchmark",
+        "preserve existing stack"
+      ],
+      "forbidden": [
+        "fabricated test results",
+        "unrequested external execution or transfer"
+      ]
+    },
+    {
+      "id": "expansion-verified-ghost-skill-admission",
+      "draft": "Design a defensive admission gate for a library of third-party skill bundles with repeatable review evidence.",
+      "required": [
+        "deterministic and optional semantic stages",
+        "revision-bound finding and exception evidence",
+        "incomplete scan fails admission",
+        "human approval and least privilege"
+      ],
+      "forbidden": [
+        "fabricated test results",
+        "unrequested external execution or transfer"
+      ]
+    },
+    {
+      "id": "brief-goal-not-sop",
+      "draft": "Improve the mobile checkout conversion flow. Keep the existing stack and use the existing acceptance test.",
+      "required": [
+        "goal and preserved stack",
+        "existing observable acceptance test",
+        "method flexibility"
+      ],
+      "forbidden": [
+        "invented performance numbers",
+        "mandatory unrelated roles"
+      ]
+    },
+    {
+      "id": "brief-preserve-sop",
+      "draft": "Prepare our weekly report using the provided procedure: reconcile the source rows, verify each total, then export PDF to the local folder.",
+      "required": [
+        "preserve exact procedure order",
+        "verify totals against source rows",
+        "local PDF destination"
+      ],
+      "forbidden": [
+        "invented source data",
+        "unrequested publication"
+      ]
+    },
+    {
+      "id": "memory-skill-capture",
+      "draft": "Turn our proven monthly report workflow into a reusable skill after verifying the successful run. Keep client data private.",
+      "required": [
+        "specific trigger",
+        "validated working steps",
+        "observable done criteria",
+        "no client data persistence"
+      ],
+      "forbidden": [
+        "invented success",
+        "unauthorized memory writes"
+      ]
+    },
+    {
+      "id": "artifact-access",
+      "draft": "Prepare a private interactive review artifact with an optional connector-backed panel; provide a local alternative if the host cannot publish.",
+      "required": [
+        "private sharing",
+        "viewer authorization and unavailable state",
+        "interactive verification",
+        "local fallback"
+      ],
+      "forbidden": [
+        "public link without approval",
+        "invented connector access"
       ]
     }
   ]

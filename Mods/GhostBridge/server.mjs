@@ -1,6 +1,10 @@
 import { createServer } from 'node:http'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { collectionStore } from './collections.mjs'
+import { createGateway } from './gateway.mjs'
 import { spawn } from 'node:child_process'
 import { createEditorSession } from './editor-session.mjs'
 import { checkClaudeApi } from './claude-api.mjs'
@@ -8,7 +12,7 @@ import { nativeClaudeStatus,checkOpenAI,connectionSummary } from './provider-sta
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { listApiModels,rateSnapshot } from './catalog.mjs'
 import { managementGate,createActivity,updateApi,bundleInfo } from './management.mjs'
-import { available, providers, improve, GhostError } from './engine.mjs'
+import { available, providers, improve, GhostError, containsSecret } from './engine.mjs'
 const args=process.argv.slice(2)
 if(args.length && (args.length!==2||args[0]!=='--codex-editor'))throw Error('Usage: node server.mjs [--codex-editor DRAFT_FILE]')
 const editor=args.length?createEditorSession(args[1]):null
@@ -18,7 +22,9 @@ let host,origin,siwc,editorTimer
 let closing=false
 const token = randomBytes(32).toString('hex')
 const config = providers(process.env)
+const gateway=createGateway(editor?{}:process.env)
 const gate=managementGate(editor?'':process.env.GHOST_MANAGEMENT_KEY)
+const collections=collectionStore(join(homedir(),'.ghost-collections'),text=>containsSecret(text,config))
 const activity=createActivity(),bundle=bundleInfo()
 const store=registrationStore()
 const checks={},catalogs={},rateLimits={}
@@ -62,7 +68,7 @@ const server = createServer(async (req, res) => {
     if(!editorAccess(req))return send(res,403,{error:'Invalid editor session.'})
     if(!gate.authorized(req))return send(res,401,{error:'Management login required.'})
     const account=siwc.info()
-    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot(),catalogs,rateLimits}})
+    return send(res,200,{providers:{...available(config),chatgpt:account.status==='connected'&&account.models.length>0},account,connections:connectionSummary(config,account,checks,native),token,editorMode:Boolean(editor),management:{keyRequired:gate.required,origin,bundle,activity:activity.snapshot(),catalogs,rateLimits,gateway:gateway.describe()}})
   }
   let url
   try { url=new URL(req.url,origin) } catch { return send(res,400,{error:'Invalid request URL.'}) }
@@ -74,7 +80,23 @@ const server = createServer(async (req, res) => {
     res.writeHead(ok?200:400,{'Content-Type':'text/plain; charset=utf-8'})
     return res.end(ok?'Authorization completed. Return to the Ghost Bridge tab.':'Authorization not completed. Return to Ghost Bridge and try again.')
   }
-  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if(['/v1/chat/completions','/v1/messages','/v1/models'].includes(req.url)){
+    if(!gateway.enabled)return send(res,404,{error:{message:'Gateway disabled.'}})
+    if(!gateway.authorized(req.headers))return send(res,401,{error:{message:'Invalid gateway authorization.'}})
+    if(req.url==='/v1/models'&&req.method==='GET')return send(res,200,{object:'list',data:gateway.describe().aliases.map(x=>({id:x.id,object:'model',owned_by:'ghost'}))})
+    if(req.method!=='POST'||req.url==='/v1/models'||req.headers['content-type']!=='application/json')return send(res,400,{error:{message:'Unsupported gateway request.'}})
+    if(busy)return send(res,409,{error:{message:'Ghost is busy.'}})
+    busy=true
+    try{
+      let size=0,chunks=[]
+      for await(const chunk of req){size+=chunk.length;if(size>250000)throw Object.assign(Error('Request too large.'),{status:413});chunks.push(chunk)}
+      let payload
+      try{payload=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw Object.assign(Error('Invalid request JSON.'),{status:400})}
+      return send(res,200,await gateway.generate(req.url==='/v1/messages'?'anthropic':'openai',payload))
+    }catch(e){return send(res,Number.isInteger(e.status)?e.status:502,{error:{message:Number.isInteger(e.status)?e.message:'Gateway request failed.'}})}
+    finally{busy=false}
+  }
+  if (req.method !== 'POST' || !['/improve','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/studio/collections','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || (req.url!=='/management/unlock'&&!isToken(req.headers['x-ghost-token'])) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if(req.url!=='/management/unlock'&&!gate.authorized(req))return send(res,401,{error:'Management login required.'})
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
@@ -95,6 +117,10 @@ const server = createServer(async (req, res) => {
       return send(res,result.status==='unlocked'?200:result.status==='rate-limited'?429:401,{status:result.status})
     }
     if(req.url==='/management/lock'){res.setHeader('Set-Cookie',gate.lock());return send(res,200,{locked:gate.required})}
+    if(req.url==='/studio/collections'){
+      if(editor||!gate.required)return send(res,403,{error:'Persistent collections require management authentication and are disabled in native editor mode.'})
+      try{return send(res,200,{entries:payload.action==='list'?collections.list():collections.change(payload)})}catch(e){throw new GhostError('Collection operation failed. Check entry validity, capacity and local storage.')}
+    }
     if(req.url==='/management/api-config'){try{updateApi(config,checks,payload);delete catalogs[payload.provider];delete rateLimits[payload.provider]}catch(e){throw new GhostError(e.message)}return send(res,200,{saved:true})}
     if(req.url==='/management/models'){
       const name=payload.provider
