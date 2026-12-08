@@ -1,7 +1,7 @@
 const routes = [
   [
     "simulation",
-    "webgl|webgpu|ripple|fluid|shader|simulation|simulasi|3d|raycast|gpu|physics|fisika|blender|rigging|retopology|lod\\b|refract|liquid glass|optical effect",
+    "\\bwebgl2?|\\bwebgpu|\\bripple|\\bfluid|\\bshaders?\\b|\\bsimulat|\\bsimulasi|\\b3d\\b|\\braycast|\\bgpu\\b|\\bphysics|\\bfisika|\\bblender|\\brigging|\\bretopology|\\blod\\b|\\brefract|liquid glass|optical effect|\\bgames?\\b|\\bgameplay|\\bgodot|\\bunity\\b|\\bplatformer|\\bcollisions?\\b|\\bnumerical|differential equation|heat equation|wave equation|finite (?:difference|element)|time.?step",
     [
       "VISUAL SCIENCE, PHYSICS AND INTERACTION",
       "PHYSICS AND NUMERICAL MODEL",
@@ -14,7 +14,7 @@ const routes = [
   ],
   [
     "creative",
-    "art\\b|artist|design|desain|seni|visual|cinema|animation|animasi|illustrat|typograph|branding|japanese|chinese|jepang|china|sprite|pixel art|tileset|tilemap|reference video|storyboard|keyframe|easing|motion graphics",
+    "\\bart\\b|\\bartist|\\bartwork|\\bart direction|\\bgraphic design|\\bvisual (?:design|identity|style)|\\bbrand(?:ing)?\\b|\\blogo\\b|\\bposter|\\bdesign system|\\bimage (?:prompts?|edit|generation)|\\bdesain grafis|\\bseni\\b|\\bcinema|\\bcinematic|\\banimation|\\banimasi|\\billustrat|\\btypograph|\\bjapanese|\\bchinese|\\bjepang|\\bchina\\b|\\bsprite|pixel art|\\btileset|\\btilemap|reference video|\\bstoryboard|\\bkeyframe|\\beasing\\b|motion graphics|\\bink.wash|\\bpodcast|\\bvideo edit|\\bedit (?:a |the )?video|\\baudio\\b|sound design|\\bcaptions?\\b",
     [
       "ART DIRECTION AND DESIGN CRAFT",
       "PRODUCT DESIGN SYSTEMS",
@@ -41,7 +41,7 @@ const routes = [
   ],
   [
     "web",
-    "website|web app|html|css|seo|frontend|dashboard|browser|antarmuka|situs|generative ui|popover|modal|browser compatibility|semantic html",
+    "\\bwebsite|\\bweb app|\\bhtml|\\bcss\\b|\\bseo\\b|\\bfrontend|\\bdashboard|\\bbrowser|\\bantarmuka|\\bsitus\\b|generative ui|\\bpopover|\\bmodal\\b|browser compatibility|semantic html|\\bwebgl2?|\\bwebgpu|\\bcanvas\\b",
     [
       "WEB PRODUCT, SEO AND ACCESSIBILITY",
       "WEBSITE BUILD BLUEPRINT",
@@ -53,7 +53,7 @@ const routes = [
   ],
   [
     "engineering",
-    "implement|build|develop|coding|code|kode|debug|bug|software|architecture|arsitektur|database|server|repository|deploy|program|diagnos|critique|implementation plan",
+    "\\bimplement|\\bintegrat|\\bbuild\\b|\\bdevelop|\\bcoding|\\bcode\\b|\\bkode\\b|\\bdebug|\\bbugs?\\b|\\bsoftware|\\barchitecture|\\barsitektur|\\bdatabase|\\bserver\\b|\\brepositor|\\bdeploy|\\bprogram(?:s|ming)?\\b|\\bdiagnos|\\bcritique|implementation plan|\\brefactor|\\bidempoten|\\bwebhooks?\\b|\\brace condition|regression test|\\bdocker(?:file)?\\b|\\bkubernetes|\\bk8s\\b|\\bterraform|\\bci pipeline|github actions|\\bci/cd|\\bfork\\b|upstream changes|merge conflict|\\bthread.safe|\\bcache\\b|\\bschema\\b",
     [
       "ENGINEERING AND SYSTEMS",
       "MINIMAL COMPLETE ENGINEERING",
@@ -66,7 +66,7 @@ const routes = [
   ],
   [
     "providers",
-    "api\\b|sdk\\b|mcp\\b|provider|connector|konektor|oauth|claude|codex|chatgpt|stream",
+    "\\b(?:integrate|integrating|integration with|connect(?:ing)?(?: to)?|call(?:ing)?(?: the)?|consume|wrap)\\b[^.\\n]{0,40}\\bapis?\\b|\\bapi (?:integration|client|key|reference)s?\\b|\\b(?:rest|graphql|third.party|external) apis?\\b|\\bsdk\\b|\\bmcp\\b|\\b(?:ai|model|llm) providers?\\b|\\bprovider (?:api|sdk|keys?)\\b|\\bconnectors?\\b|\\bkonektor|\\boauth|\\bclaude\\b|\\bcodex\\b|\\bchatgpt|\\bopenai|\\banthropic|\\bstreaming\\b",
     [
       "AI APIS, CONNECTORS AND INTEROPERABILITY",
       "API AND CONNECTOR CONTRACT ENGINEERING",
@@ -85,7 +85,7 @@ const routes = [
   ],
   [
     "operations",
-    "spreadsheet|document|presentation|business|finance|laporan|bisnis|data analysis|excel",
+    "\\bspreadsheet|\\bdocuments?\\b|\\bpresentation|\\bbusiness|\\bfinance|\\blaporan|\\bbisnis|data analysis|\\bexcel\\b",
     [
       "KNOWLEDGE WORK AND ARTIFACT DELIVERY",
       "EDITABLE DOCUMENT AND DATA ARTIFACT PRODUCTION",
@@ -94,7 +94,7 @@ const routes = [
   ],
   [
     "continuity",
-    "handoff|resume|session|continuity|migration|migrasi|lanjutkan|performance|performa|slow|lambat|profil",
+    "\\bhandoff|\\bresume (?:the|this|our|my|yesterday|work|from)\\b|\\binterrupted|\\bsessions?\\b|\\bcontinuity|\\bmigration|\\bmigrasi|\\blanjutkan|\\bperformance|\\bperforma|\\bslow\\b|\\blambat|\\bprofil",
     [
       "CONTEXT CONTINUITY AND BOUNDED EXPLORATION",
       "TIMESTAMPED HANDOFF AND HOST CONTEXT COMPATIBILITY",
@@ -104,7 +104,7 @@ const routes = [
   ],
   [
     "security",
-    "security|secure|keamanan|auth|credential|privacy|privasi|vulnerab|audit|skill admission|plugin audit|supply chain|dependency review",
+    "\\bsecurity|\\bsecure|\\bkeamanan|\\bauth(?:entication|orization|n|z)?\\b|\\bcredential|\\bprivacy|\\bprivasi|\\bvulnerab|security audit|audit logs?\\b|code audit|skill admission|plugin audit|supply chain|dependency review|\\blogin\\b",
     [
       "TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS",
       "DEFENSIVE ASSURANCE AND EVIDENCE",

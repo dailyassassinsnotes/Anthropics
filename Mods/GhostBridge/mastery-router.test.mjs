@@ -90,3 +90,13 @@ test('reviewed local capability batch routes specialist methods',()=>{
  }
  assert.ok(!selectMastery('Translate hello',library).titles.includes('PROGRESSIVE LEARNING DESIGN'))
 })
+
+test('routing benchmark meets the fixed precision and recall thresholds',async()=>{
+ const b=await import('../../scripts/ghost-routing-benchmark.mjs')
+ const r=b.run(selectMastery)
+ assert.ok(r.passed/r.cases>=b.THRESHOLDS.passRate,JSON.stringify(r.failures))
+ assert.ok(r.recall>=b.THRESHOLDS.recall)
+ assert.ok(r.forbiddenAvoided>=b.THRESHOLDS.forbiddenAvoided)
+ // The reported misroute: a payment-retry refactor is engineering, not AI-provider work.
+ assert.deepEqual(selectMastery('refactor our Express order service so payment retries are idempotent, keep the public API unchanged').domains,['engineering'])
+})
