@@ -52,3 +52,13 @@ test('new compiled heading can enter a focused request without editing route tab
  assert.ok(r.library.includes('CHECKOUT TRANSITION REVIEW METHOD'))
  assert.ok(!r.library.includes('Build a generative UI for checkout transition'))
 })
+
+test('anti-generic interface audit routes preservation and design without forcing unrelated skills',()=>{
+ for(const draft of ['Review a generic UI','Audit UI/UX for a mobile app','Audit antarmuka generik']){
+  const r=compileMastery(draft,library)
+  assert.equal(r.mode,'selected',draft)
+  for(const phrase of ['prioritize task completion','compact functional contract','MEASURED PERFORMANCE AND REGRESSION BUDGETS','TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS'])assert.ok(r.library.toLowerCase().includes(phrase.toLowerCase()),phrase)
+  assert.ok(!r.library.includes('LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE'))
+ }
+ assert.equal(selectMastery('Translate hello').domains.includes('interface-review'),false)
+})

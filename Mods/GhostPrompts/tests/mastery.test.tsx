@@ -29,3 +29,12 @@ test('focused native rewrite selects local methods while retaining the trust con
  await improve(draft,{complete:async(_prompt,system)=>{calls.push(system);return {ok:true,text:'<prompt>Sprite contract fixture</prompt><notes>Fixture</notes>'}}})
  expect(calls).toEqual([selected])
 })
+
+test('native anti-generic interface review receives functional preservation and design methods',async()=>{
+ const selected=systemFor('Audit UI/UX for a mobile app')
+ expect(selected.length<GHOST_SYSTEM.length).toBe(true)
+ expect(selected.includes('compact functional contract')).toBe(true)
+ expect(selected.includes('PRODUCT DESIGN SYSTEMS')).toBe(true)
+ expect(selected.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS')).toBe(true)
+ expect(selected.includes('LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE')).toBe(false)
+})

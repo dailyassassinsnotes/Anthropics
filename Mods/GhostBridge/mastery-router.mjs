@@ -29,6 +29,17 @@ const routes = [
     ]
   ],
   [
+    "interface-review",
+    "ui[/ -]?ux|generic[- ]looking ui|generic (?:ui|interface)|ai[- ]generated (?:ui|interface)|vibe[- ]coded (?:ui|interface)|interface (?:audit|redesign|polish)|ui (?:audit|redesign|polish)|audit ui|polish ui|antarmuka generik|audit antarmuka",
+    [
+      "PRODUCT DESIGN SYSTEMS",
+      "PRODUCT EXPERIENCE AND EDITABLE DELIVERY",
+      "REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION",
+      "MEASURED PERFORMANCE AND REGRESSION BUDGETS",
+      "DENSITY AND MULTILINGUAL DESIGN VALIDATION"
+    ]
+  ],
+  [
     "web",
     "website|web app|html|css|seo|frontend|dashboard|browser|antarmuka|situs|generative ui|popover|modal|browser compatibility|semantic html",
     [
@@ -158,7 +169,7 @@ const linked = [
   ['agent-orchestration', ['CONTEXT CONTINUITY AND BOUNDED EXPLORATION']],
   ['mobile', ['INTEGRATION AND ACCEPTANCE']]
 ]
-const focused = /webgl2?|webgpu|ripple tank|wave simulation|blender|sprite|tileset|pixel art|appium|android emulator|knowledge graph|document extraction|generative ui|streaming ui|local inference|quantization|vram|multi.agent|agent dashboard|skill admission|sdk integration|css layout|seo audit|browser compatibility|motion graphics|keyframe/i
+const focused = /ui[\/ -]?ux|generic[- ]looking ui|generic (?:ui|interface)|ai[- ]generated (?:ui|interface)|vibe[- ]coded (?:ui|interface)|interface (?:audit|redesign|polish)|ui (?:audit|redesign|polish)|audit ui|polish ui|antarmuka generik|audit antarmuka|webgl2?|webgpu|ripple tank|wave simulation|blender|sprite|tileset|pixel art|appium|android emulator|knowledge graph|document extraction|generative ui|streaming ui|local inference|quantization|vram|multi.agent|agent dashboard|skill admission|sdk integration|css layout|seo audit|browser compatibility|motion graphics|keyframe/i
 export function compileMastery(draft, library) {
   const fallback = () => ({mode:'full',library,titles:[],reason:'uncertain, broad or invalid catalog'})
   if(typeof draft!=='string'||typeof library!=='string'||!library.trim())return fallback()
