@@ -38,3 +38,10 @@ test('native anti-generic interface review receives functional preservation and 
  expect(selected.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS')).toBe(true)
  expect(selected.includes('LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE')).toBe(false)
 })
+
+test('native art direction receives local historical methods',async()=>{
+ const selected=systemFor('Create an original Renaissance art masterpiece with chiaroscuro')
+ expect(selected.includes('historical-art-composition')).toBe(true)
+ expect(selected.includes('value grouping')).toBe(true)
+ expect(selected.includes('Keep controls legible')).toBe(true)
+})

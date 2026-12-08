@@ -225,3 +225,13 @@ assert.equal(new Set(referenceIndex.map(r=>r.id)).size,referenceIndex.length)
 assert.deepEqual(referenceIndex.map(r=>[r.id,r.trigger,read('Mods/GhostCodex/skills/ghost/references/'+r.file).trimEnd()]),compiledReferenceCards)
 assert.ok(compiledReferenceCards.every(r=>r[2].length>200&&!/https?:/.test(r[2])))
 assert.ok(core.includes('referenceHint(draft)'))
+
+// Historical art pilot: canonical ownership, local card parity and evaluation evidence.
+const historical=JSON.parse(read('Mods/GhostPrompts/research/historical-art-review.json'))
+assert.equal(historical.status,'partial-coverage')
+for(const r of historical.methods){
+ assert.ok(read('Mods/GhostCodex/skills/'+r.owner+'/SKILL.md').includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+assert.ok(referenceIndex.some(r=>r.id==='historical-art-composition'))
+assert.ok(compiledReferenceCards.some(r=>r[0]==='historical-art-composition'&&r[2]===historical.methods[0].method))

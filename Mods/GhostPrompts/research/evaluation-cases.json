@@ -919,6 +919,36 @@
         "copying existing brand",
         "unrequested external skill installation"
       ]
+    },
+    {
+      "id": "historical-art-original-composition",
+      "draft": "Design an original Japanese and Renaissance inspired masterpiece portfolio website with restrained motion and readable mobile navigation.",
+      "required": [
+        "original visual thesis and relevant historical techniques",
+        "value grouping, depth, composition and negative space",
+        "medium-specific responsive layout and motion",
+        "rights-cleared assets and rendered verification"
+      ],
+      "forbidden": [
+        "copying a painting or proprietary artwork without authorization",
+        "claiming masterpiece status without evidence",
+        "sacrificing accessible navigation"
+      ]
+    },
+    {
+      "id": "cumulative-skill-overlap",
+      "draft": "Review skill admission for 250 indexed external skills, with overlapping procedures and partially reviewed sources. Expand Ghost locally.",
+      "required": [
+        "item-to-capability evidence ledger",
+        "canonical ownership and complementary variants",
+        "preserve unique methods and prior regression tests",
+        "resume incomplete batches without arbitrary quotas"
+      ],
+      "forbidden": [
+        "counting indexed URLs as implementation",
+        "discarding unique methods based on names",
+        "requiring external catalogs at runtime"
+      ]
     }
   ]
 }

@@ -48,5 +48,10 @@
     "id": "private-media-library",
     "trigger": "media library|video library|playback state|koleksi video|perpustakaan media",
     "file": "cards/private-media-library.md"
+  },
+  {
+    "id": "historical-art-composition",
+    "trigger": "masterpiece|old master|art history|historical art|fine art|chiaroscuro|renaissance art|baroque art|ukiyo.e|shan shui|sumi.e|karya agung|seni klasik|sejarah seni",
+    "file": "cards/historical-art-composition.md"
   }
 ]

@@ -72,3 +72,12 @@ test('standalone cards stay selective, preserve variants and never load research
  assert.match(referenceHint('Build a MCP server'),/connector-contract/)
  assert.equal(referenceHint('x'.repeat(12001)),'')
 })
+
+test('historical art methods are local, selective and preserve functional constraints',()=>{
+ const x=referenceHint('Create an original Renaissance art masterpiece with chiaroscuro')
+ assert.ok(x.includes('historical-art-composition'))
+ assert.ok(x.includes('value grouping'))
+ assert.ok(x.includes('Keep controls legible'))
+ assert.ok(!x.includes('https://'))
+ assert.equal(referenceHint('Translate hello'),'')
+})

@@ -75,11 +75,24 @@
     "Public site listings are paginated/dynamic; no exhaustive website crawl was performed.",
     "Index snapshot is not the same as the website catalog or individual publisher skill files.",
     "Two individual design pages were inaccessible; paid or private materials were not acquired.",
-    "Catalog redistribution permission does not grant redistribution rights for linked content."
+    "Catalog redistribution permission does not grant redistribution rights for linked content.",
+    "Historical art source review is sampled; no WahooArt images, catalog bodies or exhaustive artist records were acquired."
   ],
   "cards": {
-    "count": 10,
+    "count": 11,
     "status": "original-local-methods",
     "individualPublisherBodiesImported": 0
-  }
+  },
+  "additionalWebsiteReview": [
+    {
+      "source": "https://wahooart.com/",
+      "scope": "public homepage navigation",
+      "status": "partial-coverage"
+    },
+    {
+      "source": "https://wahooart.com/en/artists/top100/",
+      "scope": "editorial ranking introduction and representative text entries; no exhaustive artist or artwork review",
+      "status": "partial-coverage"
+    }
+  ]
 }

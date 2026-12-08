@@ -91,3 +91,7 @@ Unslop Anything is added as an observed revision with a pinned MIT license and s
 ## Individual reference library coverage
 
 See `reference-library/manifest.json`. Pinned public GitHub catalog link inventories and DESIGN.md paths are stored as individual metadata records, not flattened into canonical skills. All discovered records remain indexed-only until individual review. No claim of full website scraping or redistribution permission. Both catalogs enter the existing upstream watch in metadata-only mode; a changed pin requires coverage reconciliation, not automatic import of third-party instructions.
+
+## Cumulative source acquisition and historical art (2026-12-08)
+
+Maintainer direction: no target count of native skills. Cover all authorized source items through actual review and local capability engineering; indexed-only records remain pending. Merge semantic equivalents into canonical owners, preserve complementary variants and distinct abilities, and checkpoint large batches without losing prior work. The historical-art pilot samples WahooArt's public homepage and editorial Top 100 text and museum collection descriptions; it adds locally authored methods, not a scrape of the full gallery. See `historical-art-review.json` for evidence and limits. Runtime remains independent of every source website and repository. Website change monitoring is not implemented by this pilot.

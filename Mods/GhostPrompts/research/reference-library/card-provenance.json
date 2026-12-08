@@ -50,6 +50,16 @@
       "id": "private-media-library",
       "source": "biolend83/tubehaus",
       "coverage": "original variant based on prior bounded Ghost research ledger"
+    },
+    {
+      "id": "historical-art-composition",
+      "source": "https://wahooart.com/en/artists/top100/",
+      "coverage": "representative public text entries; original transferable methods; additional museum collection descriptions; no images or source prose copied",
+      "additionalSources": [
+        "https://wahooart.com/",
+        "https://www.metmuseum.org/art/collection/search/857205",
+        "https://www.metmuseum.org/art/collection/search/42344"
+      ]
     }
   ]
 }
