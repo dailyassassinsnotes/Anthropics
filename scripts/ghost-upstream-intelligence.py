@@ -19,6 +19,7 @@ MODES = {"adaptation", "defensive-only", "metadata-only"}
 STATUSES = {"ahead", "behind", "diverged", "identical", "unknown"}
 LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"}
 TARGETS = {
+    "erkamyaman/unslop-anything": ["ghost-design-system","ghost-runtime-review","ghost-web"],
     "asymptote-labs/agent-beacon": ["ghost-continuity"],
     "EL4CTEO/rust-blender-mcp": ["ghost-technical-art"],
     "mattpocock/skills": ["ghost-domain-contract", "ghost-continuity"],

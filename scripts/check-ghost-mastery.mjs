@@ -21,8 +21,8 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 55)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 55)
+assert.equal(upstream.sources.length, 56)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 56)
 assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 10)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
@@ -184,6 +184,19 @@ for(const r of dec08.repositories){
  else assert.match(r.blob,/^[a-f0-9]{40}$/)
 }
 for(const r of dec08.adaptations){
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+
+const unslop=JSON.parse(read('Mods/GhostPrompts/research/unslop-method-review.json'))
+const unslopSource=upstream.sources.find(s=>s.repo===unslop.source)
+assert.ok(unslopSource&&unslopSource.sha===unslop.revision&&unslopSource.license==='MIT'&&unslopSource.reviewMode==='adaptation')
+assert.equal(unslopSource.baselineKind,'observed')
+assert.equal(unslop.adaptations.length,3)
+assert.equal(new Set(unslop.reviewed.map(r=>r.path)).size,unslop.reviewed.length)
+for(const r of unslop.reviewed)assert.match(r.blob,/^[a-f0-9]{40}$/)
+for(const r of unslop.adaptations){
  assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
  assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.method))
  assert.ok(evaluation.cases.some(c=>c.id===r.fixture))

@@ -495,6 +495,16 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "erkamyaman/unslop-anything",
+      "branch": "main",
+      "sha": "43cf15eb430454fe354a4a83e9d2f7c066139e0f",
+      "principle": "Evidence-led interface quality, brand and functional preservation; original local methods, no external execution.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
   "lastObserved": "2026-12-08",

@@ -48,7 +48,7 @@ class CandidateTests(unittest.TestCase):
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
     def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
-        self.assertEqual(len(engine.sources()),55)
+        self.assertEqual(len(engine.sources()),56)
         restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills","togg53192-cmd/jailbreaks","The-Web-Scraping-Insider/awesome-web-scraping-skills","biolend83/tubehaus"}
         fake=self.fake(restricted)
         def api(path):
@@ -63,6 +63,14 @@ class CandidateTests(unittest.TestCase):
         for row in engine.collect(self.fake(set(expected)))["records"]:
             self.assertEqual(row["disposition"],"candidate-review")
             self.assertEqual(row["proposedSkills"],expected[row["repo"]])
+    def test_unslop_targets_and_license_gate(self):
+        changed={"erkamyaman/unslop-anything"}
+        row=engine.collect(self.fake(changed))["records"][0]
+        self.assertEqual(row["proposedSkills"],["ghost-design-system","ghost-runtime-review","ghost-web"])
+        self.assertEqual(row["disposition"],"candidate-review")
+        row=engine.collect(self.fake(changed,"NOASSERTION"))["records"][0]
+        self.assertEqual(row["disposition"],"manual-review")
+        self.assertEqual(row["proposedSkills"],[])
     def test_divergence_and_cap(self):
         for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
             row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]
