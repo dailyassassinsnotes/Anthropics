@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "baseline": "fac60be8dcd4d2f2f8896ca19a63e8a47d8958a7",
+  "reviewedOn": "2026-12-08",
+  "scope": "Pinned README excerpts and public web landing pages only; no exhaustive source audit or file-license clearance. Independent methods authored locally; no upstream code, skill text, proprietary designs or bypass instructions imported.",
+  "repositories": [
+    {
+      "repo": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
+      "sha": "e248c3a49db8628ca8a282df9b01a8f09007d41c",
+      "blob": "918dae3b82b2a1a054bbb02389140645e9d673ef",
+      "path": "README.md",
+      "license": "UNKNOWN",
+      "mode": "metadata-only",
+      "skill": "ghost-knowledge-ingestion",
+      "coverage": "opening excerpt; index only"
+    },
+    {
+      "repo": "asymptote-labs/agent-beacon",
+      "sha": "eb5457960939e3096de129a38f306a6b5c0fcb32",
+      "blob": "6dc26ed6bcffdc0148a80433a760a839f7d8c9db",
+      "path": "README.md",
+      "license": "MIT",
+      "mode": "adaptation",
+      "skill": "ghost-continuity",
+      "coverage": "opening excerpt"
+    },
+    {
+      "repo": "togg53192-cmd/jailbreaks",
+      "sha": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+      "license": "UNKNOWN",
+      "mode": "defensive-only",
+      "coverage": "revision metadata only",
+      "skill": null
+    },
+    {
+      "repo": "EL4CTEO/rust-blender-mcp",
+      "sha": "9feab48b0562fda7ccab701a8498ae91c248ac11",
+      "blob": "7e48d7fba0c3a9a0947cddbca055c15c8e3e697b",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "skill": "ghost-technical-art",
+      "coverage": "opening excerpt"
+    },
+    {
+      "repo": "biolend83/tubehaus",
+      "sha": "088e7c6a5b64c0e12a6bb7a66263ef1df4e02411",
+      "blob": "ed721b724d1ab517892c712ee7faea042d119031",
+      "path": "README.md",
+      "license": "AGPL-3.0",
+      "mode": "metadata-only",
+      "skill": "ghost-product",
+      "coverage": "opening excerpt; general product principles only"
+    }
+  ],
+  "web": [
+    {
+      "url": "https://getdesign.md/",
+      "coverage": "homepage; supporting explainer did not load",
+      "skill": "ghost-design-system"
+    },
+    {
+      "url": "https://officialskills.sh/",
+      "coverage": "homepage and Anthropic publisher listing; no individual skill bundles reviewed",
+      "skill": "ghost-skill-admission"
+    }
+  ],
+  "adaptations": [
+    {
+      "id": "ghost-knowledge-ingestion",
+      "title": "PROVENANCE GRAPH AND DOCUMENT INGESTION",
+      "source": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
+      "method": "For authorized web extraction, classify the source as a documented API, static HTML, or a genuinely interactive page; select the least privileged available method and validate permissions, terms, request budgets and applicable robots directives. Define a typed output schema, source URL and observation time per record, stable record keys, missing-field behavior and pagination termination. Test extraction against a permitted fixture with duplicate rows, changed markup and absent fields. Stop on access denial or rate limits; do not evade restrictions. Distinguish directory popularity from tool suitability and verify the actual provider documentation before recommending a connector.",
+      "fixture": "expansion-dec08-ghost-knowledge-ingestion"
+    },
+    {
+      "id": "ghost-continuity",
+      "title": "CONTEXT CONTINUITY AND BOUNDED EXPLORATION",
+      "source": "asymptote-labs/agent-beacon",
+      "method": "For learning across agent sessions, separate transient traces, verified project facts and proposed reusable procedures. Capture only the minimal authorized evidence for a correction, including the failed condition, verified remedy, revision and scope of applicability. Deduplicate by task and outcome, resolve contradictions against current evidence, and require review before promoting a procedure into a canonical skill. Use portable local records with explicit retention and deletion, not wholesale session collection. Never copy private history or credentials between hosts by default; require consent before remote processing. Test retrieval with a stale revision, conflicting correction and unrelated project to prevent context pollution.",
+      "fixture": "expansion-dec08-ghost-continuity"
+    },
+    {
+      "id": "ghost-technical-art",
+      "title": "THREE DIMENSIONAL TECHNICAL ART PIPELINE",
+      "source": "EL4CTEO/rust-blender-mcp",
+      "method": "When an authorized DCC connector is available, discover its actual tool schemas and scene state before editing. Prefer typed modeling and inspection operations over unrestricted scripts. Group dependent changes into a reversible stage, record affected object identifiers and compare pre and post state; if atomic transactions are unsupported, use an explicit recoverable checkpoint. Inspect silhouette, topology, normals, UVs and material assignments from relevant views rather than treating a tool success response as visual proof. For long renders specify output path, progress, cancellation and actual file validation, then inspect frames and compare with the brief. Measure connector latency on the same scene before claiming speed gains; do not assume a connector is installed.",
+      "fixture": "expansion-dec08-ghost-technical-art"
+    },
+    {
+      "id": "ghost-product",
+      "title": "PRODUCT EXPERIENCE AND EDITABLE DELIVERY",
+      "source": "biolend83/tubehaus",
+      "method": "For a legitimate cross-device media library using owned, licensed or authorized content, separate playback capability, catalog data and user preferences. Design local-only and explicitly opted-in shared-library modes, with profile isolation, conflict handling for playback position, exportable history and accessible deletion. Provide keyboard, touch and remote-control navigation appropriate to the target device, and test focus order, resume state, missing media and offline failure. Use supported media interfaces and lawful access paths; do not bypass platform access controls, restrictions or advertising. Validate privacy claims through actual storage and network behavior rather than branding.",
+      "fixture": "expansion-dec08-ghost-product"
+    },
+    {
+      "id": "ghost-design-system",
+      "title": "PRODUCT DESIGN SYSTEMS",
+      "source": "https://getdesign.md/",
+      "method": "For substantial visual work, create or refine an original local design contract before implementation. Translate the product's purpose, audience and approved references into a distinct visual thesis, semantic palette, typography scale, spatial rhythm, layout grammar, component anatomy, states and motion rules. Explain why each choice serves the actual content. Record explicit anti-patterns and reference boundaries; derive principles instead of copying proprietary assets or brand identity. Reuse the contract across screens, check computed tokens and rendered component states at narrow and wide sizes, and revise observed hierarchy or usability defects. Apply Chinese ink tonal structure or Japanese editorial spacing only when it supports the brief, never as mandatory ornament. Preserve existing brand where requested.",
+      "fixture": "expansion-dec08-ghost-design-system"
+    },
+    {
+      "id": "ghost-skill-admission",
+      "title": "BOUNDED SKILL ADMISSION AND REVIEW COMPLETENESS",
+      "source": "https://officialskills.sh/",
+      "method": "Treat a public skill directory as an index rather than an executable trust decision. Resolve the claimed publisher to its authoritative repository, pin the precise revision, review the relevant file license and tool requirements, and compare activation scope and methods against existing canonical skills. Rank candidate usefulness by representative task coverage, verified compatibility and maintenance evidence rather than stars or directory badges alone. Preserve distinct requirements by extending the existing owner when the method overlaps; reject unclear provenance, unreviewed executable dependencies and unauthorized permissions. Use positive and negative activation cases and retain a coverage ledger before approving a local original adaptation.",
+      "fixture": "expansion-dec08-ghost-skill-admission"
+    }
+  ]
+}
