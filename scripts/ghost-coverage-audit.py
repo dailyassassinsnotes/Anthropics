@@ -73,6 +73,9 @@ def queue(root):
         rows.append({"id":stable_id("design-listing",line,url),"kind":"design-listing-url",
             "source":url,"label":label,"state":"rights-review-required","owner":None,"adapted":False})
     return unique_rows(rows)
+def pending_review(rows):
+    # An implemented method or fully read entrypoint does not close its linked bundle review.
+    return [row for row in rows if row.get("completeBundleReview") is not True]
 def page(rows, limit=200, after=None, snapshot=None):
     if not 1 <= limit <= 200:
         raise ValueError("Batch size must be 1..200")
@@ -127,7 +130,7 @@ def main():
             parser.error("Cursor requires --batch")
         result=audit(args.root)
     else:
-        pending=[row for row in queue(args.root) if not row.get("adapted") and row["state"]!="excerpt-reviewed"]
+        pending=pending_review(queue(args.root))
         result=page(pending,args.batch,args.after,args.snapshot)
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=="__main__":

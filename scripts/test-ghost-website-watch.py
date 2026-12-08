@@ -26,6 +26,11 @@ class WatchTests(unittest.TestCase):
             self.assertEqual(method,"GET")
             return Response(b"User-agent: *\nDisallow: /\n")
         self.assertEqual(watch.observe(watch.SOURCES[0],fetch)["state"],"robots-disallowed")
+    def test_invalid_robots_fail_closed(self):
+        def fetch(url,method):
+            self.assertEqual(method,"GET")
+            return Response(b"<html>Access denied</html>")
+        self.assertEqual(watch.observe(watch.SOURCES[0],fetch)["state"],"robots-unverified")
     def test_failure_and_allowlist(self):
         def fetch(url,method):
             raise OSError("unavailable")

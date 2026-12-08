@@ -1,6 +1,6 @@
 {
   "name": "ghost",
-  "version": "3.0.0-rc.17",
+  "version": "3.0.0-rc.18",
   "description": "Ghost Prompt Master: original adaptive multidisciplinary prompt skills and verified delivery requirements. Native Claude host integration; never submits the draft.",
   "types": "./types/index.d.ts",
   "license": "MIT"

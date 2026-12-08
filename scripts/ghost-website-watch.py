@@ -28,8 +28,13 @@ def observe(url, fetch=request):
             data=response.read(MAX_ROBOTS_BYTES+1)
             if len(data)>MAX_ROBOTS_BYTES:
                 return {"url":url,"state":"robots-unverified"}
+            text=data.decode("utf-8-sig")
+            # HTML or an unrecognizable proxy error is not a robots policy.
+            lines=[line.split("#",1)[0].strip() for line in text.splitlines()]
+            if any(line and ":" not in line for line in lines) or any("<" in line for line in lines) or not any(line.lower().startswith("user-agent:") for line in lines):
+                return {"url":url,"state":"robots-unverified"}
             rules=urllib.robotparser.RobotFileParser()
-            rules.parse(data.decode("utf-8").splitlines())
+            rules.parse(text.splitlines())
             if not rules.can_fetch(AGENT,url):
                 return {"url":url,"state":"robots-disallowed"}
     except (OSError,ValueError,UnicodeError):
