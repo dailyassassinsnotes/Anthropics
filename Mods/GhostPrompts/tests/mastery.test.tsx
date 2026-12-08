@@ -45,3 +45,7 @@ test('native art direction receives local historical methods',async()=>{
  expect(selected.includes('value grouping')).toBe(true)
  expect(selected.includes('Keep controls legible')).toBe(true)
 })
+
+test('native local capability batch is available',async()=>{
+ for(const [draft,title] of [["Implement a checkout feature with test-driven development and public API tests.","PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"],["Debug this intermittent checkout bug with a minimal reproducible case.","REPRODUCIBLE BUG DIAGNOSIS"],["Build a technical documentation site with versioned quickstarts and an API reference.","TECHNICAL DOCUMENTATION COVERAGE"],["Create a learning curriculum for numerical methods with spaced repetition.","PROGRESSIVE LEARNING DESIGN"],["Design a software factory with bounded agent workflow orchestration.","BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]])expect(systemFor(draft).includes(title)).toBe(true)
+})

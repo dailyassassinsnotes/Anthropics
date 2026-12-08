@@ -235,3 +235,14 @@ for(const r of historical.methods){
 }
 assert.ok(referenceIndex.some(r=>r.id==='historical-art-composition'))
 assert.ok(compiledReferenceCards.some(r=>r[0]==='historical-art-composition'&&r[2]===historical.methods[0].method))
+
+// Cumulative source review batch: exact local ownership and evidence, not a catalog-count claim.
+const batch02=JSON.parse(read('Mods/GhostPrompts/research/capability-batch-dec08-02.json'))
+assert.equal(batch02.records.length,5)
+assert.equal(new Set(batch02.records.map(r=>r.blob)).size,batch02.records.length)
+for(const r of batch02.records){
+ assert.ok(portablePaths.includes(r.owner+'/SKILL.md'))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.owner+'/SKILL.md').includes(r.method))
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}

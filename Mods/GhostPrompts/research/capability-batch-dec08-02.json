@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "baseline": "e9c7791b56bfd7f9ca0ff9f3cd11820c94b5f478",
+  "source": "mattpocock/skills",
+  "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "license": "MIT",
+  "licenseBlob": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+  "scope": "Five selected entrypoints; two excerpt reviews and three complete entrypoint texts. Referenced subsidiary files and remaining repository contents are not reviewed. Original local methods; no upstream code, examples or skill text copied.",
+  "records": [
+    {
+      "sourceId": "R01",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "blob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "review": "entrypoint-reviewed",
+      "owner": "ghost-lean",
+      "title": "PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT",
+      "method": "For explicit test-first work, identify the externally observable contract and select the narrowest interface that exercises the requested behavior. Use one independently specified input and expected result; demonstrate that the test detects the missing behavior before making the smallest complete implementation. Repeat in vertical slices rather than locking in speculative internals. Prefer assertions on outputs and user-visible state, and isolate nondeterministic external dependencies without mocking the behavior being tested. Refactor only with the behavioral suite green. Record the failing and passing evidence; if the environment cannot run the test, mark it unverified. Preserve existing project vocabulary and test conventions.",
+      "fixture": "local-public-interface-tdd",
+      "disposition": "complementary-existing-owner"
+    },
+    {
+      "sourceId": "R01",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "blob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "review": "excerpt-reviewed",
+      "owner": "ghost-runtime-review",
+      "title": "REPRODUCIBLE BUG DIAGNOSIS",
+      "method": "For a nontrivial defect, turn the reported symptom into a repeatable pass or fail observation at an authorized boundary. Fix seeds, inputs, clocks and service fixtures where practical; minimize the scenario without losing the symptom. Rank plausible causes with predictions that distinguish them and change one meaningful variable per probe. Use targeted instrumentation or revision bisection only in an authorized environment; redact captured secrets and remove temporary probes. Measure a performance baseline before tuning. Confirm that the same reproduction detects the defect before the repair and no longer detects it afterward; preserve a regression test at a meaningful seam or explain why one is unavailable.",
+      "fixture": "local-reproducible-bug",
+      "disposition": "complementary-existing-owner"
+    },
+    {
+      "sourceId": "R01",
+      "path": "skills/in-progress/perfect-docs/SKILL.md",
+      "blob": "bc7f1c6302bd847b8a98a7e2dc9096e3c36c9379",
+      "review": "entrypoint-reviewed",
+      "owner": "ghost-technical-documentation",
+      "title": "TECHNICAL DOCUMENTATION COVERAGE",
+      "method": "For developer-facing documentation, inventory the supported installation and usage modes, public interfaces and prerequisite concepts from the versioned implementation. Give each concept an authoritative home, teach dependencies before their consumers, and separate first-success walkthroughs, task-oriented guides and reference contracts. Build a coverage map between documented symbols and public exports; verify sample code with the relevant compiler or runnable fixture where possible. Check cross-links, heading anchors and redirects when reorganizing pages. Distinguish current behavior from planned features, include version and environment constraints, and report missing interfaces or untested examples. Do not invent APIs or claim a successful quickstart without execution evidence.",
+      "fixture": "local-technical-docs",
+      "disposition": "new-independent-contract"
+    },
+    {
+      "sourceId": "R01",
+      "path": "skills/productivity/teach/SKILL.md",
+      "blob": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "review": "excerpt-reviewed",
+      "owner": "ghost-learning-design",
+      "title": "PROGRESSIVE LEARNING DESIGN",
+      "method": "For a learning path or multi-session teaching request, establish the practical learner goal and assess current understanding through a small diagnostic or supplied evidence. Sequence one attainable learning objective at a time, explain prerequisites with worked examples, and follow explanation with active recall or authentic practice and specific feedback. Separate immediate fluency from durable retention; schedule optional spaced revisits and mix related practice only after fundamentals are understood. Use accessible, readable reusable lesson materials and trustworthy sources. Track demonstrated outcomes and misconceptions rather than assuming progress; retain personal learning records only with authorization. Adapt difficulty from actual responses, and use a concise direct explanation instead of an entire curriculum when that is all the user requested.",
+      "fixture": "local-learning-design",
+      "disposition": "new-independent-contract"
+    },
+    {
+      "sourceId": "R01",
+      "path": "skills/in-progress/software-factory/SKILL.md",
+      "blob": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+      "review": "entrypoint-reviewed",
+      "owner": "ghost-agent-observability",
+      "title": "BOUNDED AUTOMATED WORKFLOW ORCHESTRATION",
+      "method": "For an authorized recurring engineering automation, map the triggering event, task contract, permitted services, isolated execution environment, completion condition and human approval boundary. Define a stable idempotency key so repeated events do not duplicate work; separate transient run state from durable issue and artifact records. Use bounded attempts, timeouts, concurrency and a terminal failure state instead of recursive unbounded triggers. Start with narrow scope, deterministic quality checks and independent review before increasing throughput. Test duplicate events, cancelled runs, incomplete artifacts and approval denial. Never let a worker self-approve a release or use credentials beyond its documented scope.",
+      "fixture": "local-workflow-orchestration",
+      "disposition": "complementary-existing-owner"
+    }
+  ]
+}

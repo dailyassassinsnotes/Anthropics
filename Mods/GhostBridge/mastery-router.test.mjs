@@ -81,3 +81,12 @@ test('historical art methods are local, selective and preserve functional constr
  assert.ok(!x.includes('https://'))
  assert.equal(referenceHint('Translate hello'),'')
 })
+
+test('reviewed local capability batch routes specialist methods',()=>{
+ for(const [draft,title] of [["Implement a checkout feature with test-driven development and public API tests.","PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"],["Debug this intermittent checkout bug with a minimal reproducible case.","REPRODUCIBLE BUG DIAGNOSIS"],["Build a technical documentation site with versioned quickstarts and an API reference.","TECHNICAL DOCUMENTATION COVERAGE"],["Create a learning curriculum for numerical methods with spaced repetition.","PROGRESSIVE LEARNING DESIGN"],["Design a software factory with bounded agent workflow orchestration.","BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]]){
+  const selected=compileMastery(draft,library)
+  assert.ok(selected.library.includes(title),title)
+  assert.ok(selectMastery(draft,library).titles.includes(title),title)
+ }
+ assert.ok(!selectMastery('Translate hello',library).titles.includes('PROGRESSIVE LEARNING DESIGN'))
+})

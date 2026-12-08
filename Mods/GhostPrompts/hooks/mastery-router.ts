@@ -132,7 +132,12 @@ const routes: [string,string,string[]][] = [
       "SPECIALIST AGENT DELIVERY AND OBSERVABILITY",
       "INTENT MODE AND VERIFIED DELIVERABLE SELECTION"
     ]
-  ]
+  ],
+  ["local-public-interface-tdd","test.driven development|red.green.refactor|test.first|\\btdd\\b|uji sebelum implementasi",["PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"]],
+  ["local-reproducible-bug","debug this|diagnos(?:e|is|ing).*bug|reproduce.*bug|reproduce.*failure|performance regression|bug sulit",["REPRODUCIBLE BUG DIAGNOSIS"]],
+  ["local-technical-docs","documentation site|api reference|developer docs|quickstart|quick start|technical documentation|dokumentasi teknis",["TECHNICAL DOCUMENTATION COVERAGE"]],
+  ["local-learning-design","learning curriculum|lesson plan|teach me|spaced repetition|retrieval practice|learning path|rencana belajar|ajari saya",["PROGRESSIVE LEARNING DESIGN"]],
+  ["local-workflow-orchestration","software factory|agent workflow orchestration|automated engineering workflow|orchestrasi workflow",["BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]]
 ]
 export function selectMastery(draft: string, library = '') {
   const selected = new Set(["TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS"])
@@ -169,7 +174,7 @@ const linked: [string,string[]][] = [
   ['agent-orchestration', ['CONTEXT CONTINUITY AND BOUNDED EXPLORATION']],
   ['mobile', ['INTEGRATION AND ACCEPTANCE']]
 ]
-const focused = /ui[\/ -]?ux|generic[- ]looking ui|generic (?:ui|interface)|ai[- ]generated (?:ui|interface)|vibe[- ]coded (?:ui|interface)|interface (?:audit|redesign|polish)|ui (?:audit|redesign|polish)|audit ui|polish ui|antarmuka generik|audit antarmuka|webgl2?|webgpu|ripple tank|wave simulation|blender|sprite|tileset|pixel art|appium|android emulator|knowledge graph|document extraction|generative ui|streaming ui|local inference|quantization|vram|multi.agent|agent dashboard|skill admission|sdk integration|css layout|seo audit|browser compatibility|motion graphics|keyframe/i
+const focused = /test.driven development|red.green.refactor|test.first|\btdd\b|uji sebelum implementasi|debug this|diagnos(?:e|is|ing).*bug|reproduce.*bug|reproduce.*failure|performance regression|bug sulit|documentation site|api reference|developer docs|quickstart|quick start|technical documentation|dokumentasi teknis|learning curriculum|lesson plan|teach me|spaced repetition|retrieval practice|learning path|rencana belajar|ajari saya|software factory|agent workflow orchestration|automated engineering workflow|orchestrasi workflow|ui[\/ -]?ux|generic[- ]looking ui|generic (?:ui|interface)|ai[- ]generated (?:ui|interface)|vibe[- ]coded (?:ui|interface)|interface (?:audit|redesign|polish)|ui (?:audit|redesign|polish)|audit ui|polish ui|antarmuka generik|audit antarmuka|webgl2?|webgpu|ripple tank|wave simulation|blender|sprite|tileset|pixel art|appium|android emulator|knowledge graph|document extraction|generative ui|streaming ui|local inference|quantization|vram|multi.agent|agent dashboard|skill admission|sdk integration|css layout|seo audit|browser compatibility|motion graphics|keyframe/i
 export function compileMastery(draft: string, library: string) {
   const fallback = () => ({mode:'full',library,titles:[],reason:'uncertain, broad or invalid catalog'})
   if(typeof draft!=='string'||typeof library!=='string'||!library.trim())return fallback()

@@ -949,6 +949,71 @@
         "discarding unique methods based on names",
         "requiring external catalogs at runtime"
       ]
+    },
+    {
+      "id": "local-public-interface-tdd",
+      "draft": "Implement a checkout feature with test-driven development and public API tests.",
+      "required": [
+        "public behavior contract",
+        "independent expected result and failing then passing evidence",
+        "incremental implementation and meaningful regression"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-reproducible-bug",
+      "draft": "Debug this intermittent checkout bug with a minimal reproducible case.",
+      "required": [
+        "repeatable symptom",
+        "minimized scenario and discriminating hypotheses",
+        "redacted instrumentation and regression evidence"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-technical-docs",
+      "draft": "Build a technical documentation site with versioned quickstarts and an API reference.",
+      "required": [
+        "public export coverage",
+        "prerequisite-aware documentation structure",
+        "versioned and tested examples and link checks"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-learning-design",
+      "draft": "Create a learning curriculum for numerical methods with spaced repetition.",
+      "required": [
+        "learner goal and diagnostic",
+        "active practice and feedback",
+        "retention checks and appropriate record consent"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-workflow-orchestration",
+      "draft": "Design a software factory with bounded agent workflow orchestration.",
+      "required": [
+        "event and task contracts",
+        "idempotency and bounded execution",
+        "human approval and failure tests"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
     }
   ]
 }
