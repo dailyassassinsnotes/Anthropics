@@ -210,10 +210,18 @@ const indexRows=skillIndex.shards.flatMap(s=>{const rows=JSON.parse(read(referen
 assert.equal(indexRows.length,skillIndex.rows)
 assert.equal(new Set(indexRows.map(r=>r[2])).size,skillIndex.uniqueUrls)
 assert.equal(new Set(indexRows.map(r=>r[0])).size,indexRows.length)
-for(const r of indexRows){assert.ok(Number.isInteger(r[0])&&r[0]>0&&typeof r[1]==='string'&&/^https?:\\/\\//.test(r[2]))}
+for(const r of indexRows){assert.ok(Number.isInteger(r[0])&&r[0]>0&&typeof r[1]==='string'&&/^https?:\/\//.test(r[2]))}
 const designRows=JSON.parse(read(referenceRoot+designIndex.file))
 assert.equal(designRows.websiteLinks.length,designIndex.websiteLinks)
 assert.equal(designRows.repositoryFiles.length,designIndex.repositoryFiles)
 assert.equal(new Set(designRows.repositoryFiles.map(r=>r[0])).size,designIndex.repositoryFiles)
-for(const r of designRows.repositoryFiles){assert.match(r[0],/^design-md\\/[^/]+\\/DESIGN\\.md$/);assert.match(r[1],/^[a-f0-9]{40}$/);assert.ok(Number.isInteger(r[2])&&r[2]>0)}
+for(const r of designRows.repositoryFiles){assert.match(r[0],/^design-md\/[^/]+\/DESIGN\.md$/);assert.match(r[1],/^[a-f0-9]{40}$/);assert.ok(Number.isInteger(r[2])&&r[2]>0)}
 for(const src of referenceManifest.sources){assert.ok(upstream.sources.some(s=>s.repo===src.repo&&s.sha===src.revision&&s.reviewMode==='metadata-only'));assert.equal(src.entryState,'indexed-only')}
+
+const referenceIndex=JSON.parse(read('Mods/GhostCodex/skills/ghost/references/reference-index.json'))
+const compiledReferenceCards=JSON.parse(read('Mods/GhostBridge/mastery-router.mjs').match(/const referenceCards = (.+)\n/)[1])
+assert.equal(referenceIndex.length,referenceManifest.cards.count)
+assert.equal(new Set(referenceIndex.map(r=>r.id)).size,referenceIndex.length)
+assert.deepEqual(referenceIndex.map(r=>[r.id,r.trigger,read('Mods/GhostCodex/skills/ghost/references/'+r.file).trimEnd()]),compiledReferenceCards)
+assert.ok(compiledReferenceCards.every(r=>r[2].length>200&&!/https?:/.test(r[2])))
+assert.ok(core.includes('referenceHint(draft)'))

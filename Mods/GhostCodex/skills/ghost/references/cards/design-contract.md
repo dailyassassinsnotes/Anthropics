@@ -1,0 +1,1 @@
+Write a local product-specific design contract with semantic color roles, type scale, spacing relationships, components and state behavior. Distinguish invariant brand choices from adaptable layout rules. Verify implemented tokens and representative screens in both themes if supported. Use inspiration without cloning third-party brand assets.

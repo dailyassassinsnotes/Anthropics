@@ -1,0 +1,52 @@
+[
+  {
+    "id": "seeded-art-studio",
+    "trigger": "algorithmic art|generative art|seeded randomness|seni generatif|generative sketch",
+    "file": "cards/seeded-art-studio.md"
+  },
+  {
+    "id": "editorial-composition",
+    "trigger": "landing page|editorial (?:website|design|layout)|portfolio website|website portfolio|halaman landing",
+    "file": "cards/editorial-composition.md"
+  },
+  {
+    "id": "workspace-density",
+    "trigger": "dashboard|admin panel|management (?:center|panel)|workspace ui|panel admin",
+    "file": "cards/workspace-density.md"
+  },
+  {
+    "id": "design-contract",
+    "trigger": "design system|design tokens|design\\.md|sistem desain|visual identity|brand guidelines",
+    "file": "cards/design-contract.md"
+  },
+  {
+    "id": "connector-contract",
+    "trigger": "mcp server|mcp connector|build.*mcp|connector schema|model context protocol",
+    "file": "cards/connector-contract.md"
+  },
+  {
+    "id": "interface-preservation",
+    "trigger": "audit ui|ui[/ -]?ux audit|polish ui|generic ui|interface redesign|antarmuka generik|audit antarmuka|ui redesign",
+    "file": "cards/interface-preservation.md"
+  },
+  {
+    "id": "dcc-scene-transaction",
+    "trigger": "blender|dcc connector|geometry nodes|3d model|render scene",
+    "file": "cards/dcc-scene-transaction.md"
+  },
+  {
+    "id": "verified-correction-memory",
+    "trigger": "verified correction|reusable workflow|agent memory|cross-agent memory|session handoff|koreksi terverifikasi",
+    "file": "cards/verified-correction-memory.md"
+  },
+  {
+    "id": "evidence-extraction",
+    "trigger": "web extraction|web scraping|structured extraction|extract.*csv|scraping web|ekstraksi web",
+    "file": "cards/evidence-extraction.md"
+  },
+  {
+    "id": "private-media-library",
+    "trigger": "media library|video library|playback state|koleksi video|perpustakaan media",
+    "file": "cards/private-media-library.md"
+  }
+]

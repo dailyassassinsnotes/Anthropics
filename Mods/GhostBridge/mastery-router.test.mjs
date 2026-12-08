@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {selectMastery,masteryHint,compileMastery} from './mastery-router.mjs'
+import {selectMastery,masteryHint,compileMastery,referenceHint} from './mastery-router.mjs'
 test('cross-domain routing retains simulation, creative, web and safety',()=>{
  const r=selectMastery('Build a Japanese WebGL2 ripple simulation website with shader and camera')
  for(const d of ['simulation','creative','web','engineering'])assert.ok(r.domains.includes(d))
@@ -61,4 +61,14 @@ test('anti-generic interface audit routes preservation and design without forcin
   assert.ok(!r.library.includes('LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE'))
  }
  assert.equal(selectMastery('Translate hello').domains.includes('interface-review'),false)
+})
+
+test('standalone cards stay selective, preserve variants and never load research links',()=>{
+ assert.equal(referenceHint('Translate hello'),'')
+ const x=referenceHint('Create a landing page and dashboard with a design system')
+ for(const id of ['editorial-composition','workspace-density','design-contract'])assert.ok(x.includes(id))
+ assert.ok(!x.includes('connector-contract'))
+ assert.ok(!x.includes('https://'))
+ assert.match(referenceHint('Build a MCP server'),/connector-contract/)
+ assert.equal(referenceHint('x'.repeat(12001)),'')
 })

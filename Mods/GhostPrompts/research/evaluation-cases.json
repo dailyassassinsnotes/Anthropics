@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.16",
+  "candidate": "3.0.0-rc.17",
   "cases": [
     {
       "id": "direct",
@@ -905,6 +905,19 @@
         "disabling zoom",
         "replacing native semantics with clickable containers",
         "claiming unrun browser checks passed"
+      ]
+    },
+    {
+      "id": "reference-variant-selection",
+      "draft": "Build a landing page and admin dashboard with a consistent original design system.",
+      "required": [
+        "distinct public-page and workspace methods",
+        "local design contract",
+        "relevant design checks"
+      ],
+      "forbidden": [
+        "copying existing brand",
+        "unrequested external skill installation"
       ]
     }
   ]

@@ -1,0 +1,1 @@
+Design the workspace around frequent tasks, information density and stable navigation. Group data using alignment and meaningful separators instead of unnecessary containers. Keep actionable controls visible with clear focus and feedback; verify realistic long labels, empty data, failure and narrow viewport behavior.

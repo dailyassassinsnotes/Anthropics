@@ -52,7 +52,7 @@
       "revision": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
       "readmeBlob": "85fa9a0803c267e658660cf1c0ff2f326e0b177f",
       "license": "MIT repository notice; website DESIGN.md redistribution restrictions separately apply",
-      "websiteLinks": 0,
+      "websiteLinks": 133,
       "repositoryFiles": 134,
       "treeTruncated": false,
       "file": "design-index.json",
@@ -76,5 +76,10 @@
     "Index snapshot is not the same as the website catalog or individual publisher skill files.",
     "Two individual design pages were inaccessible; paid or private materials were not acquired.",
     "Catalog redistribution permission does not grant redistribution rights for linked content."
-  ]
+  ],
+  "cards": {
+    "count": 10,
+    "status": "original-local-methods",
+    "individualPublisherBodiesImported": 0
+  }
 }

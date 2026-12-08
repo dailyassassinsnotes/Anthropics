@@ -1,0 +1,1 @@
+Plan scene edits as recoverable stages with stable object identities. Inspect geometry, shading and transforms before committing changes; validate export in the target format. Check actual tool capabilities, checkpoints and rendered views rather than trusting a successful tool response alone.

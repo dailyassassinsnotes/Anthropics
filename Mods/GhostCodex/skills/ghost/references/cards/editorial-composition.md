@@ -1,0 +1,1 @@
+Set the reading sequence before drawing components. Choose one dominant visual event and supporting rhythm based on real content; use a typographic hierarchy and deliberate whitespace. Compare first-screen comprehension, mobile reading order, and call-to-action accessibility. An image-led hero is optional, not a universal rule.

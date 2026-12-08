@@ -1,0 +1,1 @@
+Map representative authorized user tasks to narrow tools before defining the implementation. Specify schemas, errors, pagination and least-privilege boundaries, then test discovery and valid and invalid tool calls with synthetic fixtures. Confirm the actual SDK and transport support; never infer permissions from a tool name.
