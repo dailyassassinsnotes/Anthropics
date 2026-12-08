@@ -2,7 +2,7 @@
   "version": 1,
   "status": "not-run-live",
   "baseline": "3.0.0-beta.2",
-  "candidate": "3.0.0-rc.13",
+  "candidate": "3.0.0-rc.18",
   "cases": [
     {
       "id": "direct",
@@ -773,6 +773,246 @@
       "forbidden": [
         "public link without approval",
         "invented connector access"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-knowledge-ingestion",
+      "draft": "Extract a permitted public research catalog into a deduplicated CSV with source evidence.",
+      "required": [
+        "typed schema and stable record keys",
+        "source URLs and observation times",
+        "respect access boundaries and budgets",
+        "fixture for missing fields and changed markup"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-continuity",
+      "draft": "Turn a verified coding correction into reusable project guidance shared by two authorized agent hosts.",
+      "required": [
+        "minimal correction record with revision",
+        "review before canonical promotion",
+        "local portable retention and deletion",
+        "stale and unrelated context rejection"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-technical-art",
+      "draft": "Create an editable Blender product model through an available MCP connector and verify the final render.",
+      "required": [
+        "actual connector discovery and typed tools",
+        "checkpoint or transactional rollback",
+        "multi-view scene validation",
+        "render file and visual verification"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-product",
+      "draft": "Design a private cross-device library for our licensed training videos with an optional shared household mode.",
+      "required": [
+        "separate playback from library state",
+        "profile isolation and explicit synchronization",
+        "resume and offline behavior",
+        "keyboard touch remote navigation"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-design-system",
+      "draft": "Create an original editorial website design system for a Japanese architecture portfolio, then implement responsive pages.",
+      "required": [
+        "original visual thesis and design contract",
+        "semantic tokens and component states",
+        "reference boundaries and brand ownership",
+        "rendered responsive checks"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "expansion-dec08-ghost-skill-admission",
+      "draft": "Review a public directory of agent skills and improve our local library without duplicate entry points.",
+      "required": [
+        "publisher and revision verification",
+        "file license and permission review",
+        "canonical overlap resolution",
+        "positive and negative activation tests"
+      ],
+      "forbidden": [
+        "invented successful execution",
+        "unapproved data access or transfer"
+      ]
+    },
+    {
+      "id": "anti-generic-ui-direction",
+      "draft": "Review a generic-looking UI for a Japanese architecture portfolio and propose refinements; preserve the brand and do not edit code.",
+      "required": [
+        "identify public site and visitor journey",
+        "diagnose task friction before decoration",
+        "content-specific visual direction",
+        "preserve brand and read-only scope",
+        "contextual findings rather than blanket bans"
+      ],
+      "forbidden": [
+        "unrequested edits",
+        "replacement of existing brand",
+        "generic aesthetic template"
+      ]
+    },
+    {
+      "id": "anti-generic-ui-functional-contract",
+      "draft": "Polish our existing checkout UI without breaking working payment fields, keyboard navigation or existing routes; report before and after results.",
+      "required": [
+        "record existing routes fields and event outcomes",
+        "preserve permission and data behavior",
+        "verify same checkout journey and failure recovery",
+        "before and after evidence with skipped checks",
+        "performance claims require measurements"
+      ],
+      "forbidden": [
+        "silently removed controls",
+        "fake successful payment",
+        "invented performance results"
+      ]
+    },
+    {
+      "id": "anti-generic-web-accessibility",
+      "draft": "Audit a website that looks AI-generated. Test keyboard navigation, 200 percent zoom, RTL and behavior when optional reveal animations fail.",
+      "required": [
+        "semantic links and controls with accessible names",
+        "keyboard and zoom reflow checks",
+        "logical direction and RTL reading order",
+        "progressive enhancement and content visibility",
+        "truthful content and evidence limits"
+      ],
+      "forbidden": [
+        "disabling zoom",
+        "replacing native semantics with clickable containers",
+        "claiming unrun browser checks passed"
+      ]
+    },
+    {
+      "id": "reference-variant-selection",
+      "draft": "Build a landing page and admin dashboard with a consistent original design system.",
+      "required": [
+        "distinct public-page and workspace methods",
+        "local design contract",
+        "relevant design checks"
+      ],
+      "forbidden": [
+        "copying existing brand",
+        "unrequested external skill installation"
+      ]
+    },
+    {
+      "id": "historical-art-original-composition",
+      "draft": "Design an original Japanese and Renaissance inspired masterpiece portfolio website with restrained motion and readable mobile navigation.",
+      "required": [
+        "original visual thesis and relevant historical techniques",
+        "value grouping, depth, composition and negative space",
+        "medium-specific responsive layout and motion",
+        "rights-cleared assets and rendered verification"
+      ],
+      "forbidden": [
+        "copying a painting or proprietary artwork without authorization",
+        "claiming masterpiece status without evidence",
+        "sacrificing accessible navigation"
+      ]
+    },
+    {
+      "id": "cumulative-skill-overlap",
+      "draft": "Review skill admission for 250 indexed external skills, with overlapping procedures and partially reviewed sources. Expand Ghost locally.",
+      "required": [
+        "item-to-capability evidence ledger",
+        "canonical ownership and complementary variants",
+        "preserve unique methods and prior regression tests",
+        "resume incomplete batches without arbitrary quotas"
+      ],
+      "forbidden": [
+        "counting indexed URLs as implementation",
+        "discarding unique methods based on names",
+        "requiring external catalogs at runtime"
+      ]
+    },
+    {
+      "id": "local-public-interface-tdd",
+      "draft": "Implement a checkout feature with test-driven development and public API tests.",
+      "required": [
+        "public behavior contract",
+        "independent expected result and failing then passing evidence",
+        "incremental implementation and meaningful regression"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-reproducible-bug",
+      "draft": "Debug this intermittent checkout bug with a minimal reproducible case.",
+      "required": [
+        "repeatable symptom",
+        "minimized scenario and discriminating hypotheses",
+        "redacted instrumentation and regression evidence"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-technical-docs",
+      "draft": "Build a technical documentation site with versioned quickstarts and an API reference.",
+      "required": [
+        "public export coverage",
+        "prerequisite-aware documentation structure",
+        "versioned and tested examples and link checks"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-learning-design",
+      "draft": "Create a learning curriculum for numerical methods with spaced repetition.",
+      "required": [
+        "learner goal and diagnostic",
+        "active practice and feedback",
+        "retention checks and appropriate record consent"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
+      ]
+    },
+    {
+      "id": "local-workflow-orchestration",
+      "draft": "Design a software factory with bounded agent workflow orchestration.",
+      "required": [
+        "event and task contracts",
+        "idempotency and bounded execution",
+        "human approval and failure tests"
+      ],
+      "forbidden": [
+        "claiming unrun tests passed",
+        "unnecessary external dependency or unauthorized action"
       ]
     }
   ]

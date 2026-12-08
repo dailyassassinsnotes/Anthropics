@@ -29,3 +29,23 @@ test('focused native rewrite selects local methods while retaining the trust con
  await improve(draft,{complete:async(_prompt,system)=>{calls.push(system);return {ok:true,text:'<prompt>Sprite contract fixture</prompt><notes>Fixture</notes>'}}})
  expect(calls).toEqual([selected])
 })
+
+test('native anti-generic interface review receives functional preservation and design methods',async()=>{
+ const selected=systemFor('Audit UI/UX for a mobile app')
+ expect(selected.length<GHOST_SYSTEM.length).toBe(true)
+ expect(selected.includes('compact functional contract')).toBe(true)
+ expect(selected.includes('PRODUCT DESIGN SYSTEMS')).toBe(true)
+ expect(selected.includes('TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS')).toBe(true)
+ expect(selected.includes('LOCAL MODEL RESOURCE AND QUANTIZATION EVIDENCE')).toBe(false)
+})
+
+test('native art direction receives local historical methods',async()=>{
+ const selected=systemFor('Create an original Renaissance art masterpiece with chiaroscuro')
+ expect(selected.includes('historical-art-composition')).toBe(true)
+ expect(selected.includes('value grouping')).toBe(true)
+ expect(selected.includes('Keep controls legible')).toBe(true)
+})
+
+test('native local capability batch is available',async()=>{
+ for(const [draft,title] of [["Implement a checkout feature with test-driven development and public API tests.","PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"],["Debug this intermittent checkout bug with a minimal reproducible case.","REPRODUCIBLE BUG DIAGNOSIS"],["Build a technical documentation site with versioned quickstarts and an API reference.","TECHNICAL DOCUMENTATION COVERAGE"],["Create a learning curriculum for numerical methods with spaced repetition.","PROGRESSIVE LEARNING DESIGN"],["Design a software factory with bounded agent workflow orchestration.","BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]])expect(systemFor(draft).includes(title)).toBe(true)
+})

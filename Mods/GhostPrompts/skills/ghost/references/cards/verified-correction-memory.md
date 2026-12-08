@@ -1,0 +1,1 @@
+Keep a reviewed correction record with a reproducible failure, remedy, scope and revision. Separate project facts from proposed procedures and discard stale or unrelated matches. Store only authorized minimal facts and test retrieval across changed context before adopting a reusable workflow.

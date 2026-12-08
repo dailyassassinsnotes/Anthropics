@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "partial-coverage",
+  "baseline": "ffb9b3d8027c17dd7f1832135ed93d4d8920c948",
+  "policy": "No quota. All authorized source items require individual accounting; new independent capabilities or canonical complementary variants, no semantic overlap loss. Runtime is local.",
+  "sources": [
+    {
+      "url": "https://wahooart.com/",
+      "scope": "homepage navigation categories",
+      "status": "sampled"
+    },
+    {
+      "url": "https://wahooart.com/en/artists/top100/",
+      "scope": "intro and representative Renaissance, Baroque, Impressionist and Post-Impressionist artist text entries; ranking is editorial and geographically biased",
+      "status": "sampled"
+    },
+    {
+      "url": "https://wahooart.com/en/articles/f-a-q-can-i-use-online-s-artwork-images-or-prints-for-commercial-or-business-purposes-en/",
+      "scope": "commercial image licensing summary",
+      "status": "sampled"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/857205",
+      "scope": "Chinese handscroll composition description",
+      "status": "sampled"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/42344",
+      "scope": "Japanese seasonal screen composition description",
+      "status": "sampled"
+    }
+  ],
+  "methods": [
+    {
+      "owner": "ghost-reference-direction",
+      "reference": "historical-art-composition",
+      "method": "Translate art history into an original visual thesis, not a collage of famous motifs. Select only relevant methods: Renaissance perspective and proportion for readable depth; chiaroscuro for focal hierarchy; tonal edges and reflected light for material form; Impressionist color relationships for atmospheric changes; geometric simplification for structure; Chinese handscroll pacing, ink-value layers and void-solid balance for spatial storytelling; Japanese screen composition, asymmetry and seasonal restraint for sequential rhythm. Sketch two materially distinct compositions when warranted, then compare silhouette, value grouping, scale, color, narrative and negative space. Transfer chosen principles to the actual medium: responsive reading order for web, camera and lighting for 3D, shot pacing for motion, or surface and brush treatment for illustration. Keep controls legible, preserve user constraints, use original or rights-cleared assets, and verify rendered work against the brief rather than claiming masterpiece status. Do not impose art direction on unrelated functional tasks.",
+      "fixture": "historical-art-original-composition"
+    },
+    {
+      "owner": "ghost-skill-admission",
+      "method": "Inventory every user-authorized source and its discoverable items by stable revision or snapshot. Extract distinct capabilities, inputs, prerequisites, outputs, failure conditions and acceptance checks from permitted material. Maintain an item-to-canonical-capability ledger with reviewed, adapted, equivalent, complementary, excluded, restricted, failed or pending status and evidence; a URL or label alone is not implementation. Compare candidates by observable behavior and activation scope, not names: merge equivalent procedures into one owner, append complementary techniques as named variants, and split genuinely independent capabilities with different contracts. Preserve all prior unique methods and tests; compare before/after coverage and explicitly record any intentional retirement. No numerical skill quota or artificial splitting. For large catalogs checkpoint bounded batches (including beyond 200 items), keep stable item IDs and resumable cursors, and never silently mark unprocessed items complete. Author local original instructions or incorporate only license-cleared material with required notices; no network lookup of source catalogs at runtime. Require positive and negative activation tests, overlap and regression review, and identical shared packages before promotion. Do not import bypass methods, unreviewed dependencies, private material or unlicensed content.",
+      "fixture": "cumulative-skill-overlap"
+    }
+  ],
+  "limitations": [
+    "No exhaustive scrape of WahooArt or other upstream sources.",
+    "No artist-level or artwork-level coverage ledger yet.",
+    "No source artwork images or copied descriptions stored.",
+    "No live model evaluation performed.",
+    "No automated semantic deduplication engine or website watcher implemented by this change."
+  ]
+}

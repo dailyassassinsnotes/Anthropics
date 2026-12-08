@@ -1,0 +1,81 @@
+"""Development-only website validator monitor. No page bodies, credentials or runtime imports."""
+import argparse
+import datetime
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+from pathlib import Path
+
+SOURCES=("https://officialskills.sh/","https://getdesign.md/","https://getdesign.md/license",
+         "https://wahooart.com/","https://wahooart.com/en/artists/top100/")
+AGENT="GhostResearchMetadata/1.0"
+MAX_ROBOTS_BYTES=262144
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+def request(url, method):
+    opener=urllib.request.build_opener(NoRedirect(),urllib.request.ProxyHandler({}))
+    return opener.open(urllib.request.Request(url,method=method,headers={"User-Agent":AGENT}),timeout=10)
+def observe(url, fetch=request):
+    if url not in SOURCES:
+        raise ValueError("Unapproved URL")
+    origin=urllib.parse.urlsplit(url)
+    robots_url=urllib.parse.urlunsplit((origin.scheme,origin.netloc,"/robots.txt","",""))
+    try:
+        with fetch(robots_url,"GET") as response:
+            data=response.read(MAX_ROBOTS_BYTES+1)
+            if len(data)>MAX_ROBOTS_BYTES:
+                return {"url":url,"state":"robots-unverified"}
+            text=data.decode("utf-8-sig")
+            # HTML or an unrecognizable proxy error is not a robots policy.
+            lines=[line.split("#",1)[0].strip() for line in text.splitlines()]
+            if any(line and ":" not in line for line in lines) or any("<" in line for line in lines) or not any(line.lower().startswith("user-agent:") for line in lines):
+                return {"url":url,"state":"robots-unverified"}
+            rules=urllib.robotparser.RobotFileParser()
+            rules.parse(text.splitlines())
+            if not rules.can_fetch(AGENT,url):
+                return {"url":url,"state":"robots-disallowed"}
+    except (OSError,ValueError,UnicodeError):
+        return {"url":url,"state":"robots-unverified"}
+    try:
+        with fetch(url,"HEAD") as response:
+            headers=response.headers
+            # Validators are opaque data; bound size and never interpret them as instructions.
+            validators={key:headers[key][:512] for key in ("ETag","Last-Modified") if headers.get(key)}
+            if not validators:
+                return {"url":url,"state":"no-validator"}
+            return {"url":url,"state":"observed","validators":validators}
+    except (OSError,ValueError):
+        return {"url":url,"state":"unavailable"}
+def compare(current,previous):
+    old={row["url"]:row for row in previous}
+    result=[]
+    for row in current:
+        prior=old.get(row["url"])
+        if row["state"]!="observed":
+            decision="unverified"
+        elif not prior or prior.get("state")!="observed":
+            decision="baseline-observed"
+        elif prior.get("validators")!=row.get("validators"):
+            decision="review-required"
+        else:
+            decision="validators-unchanged"
+        result.append({**row,"comparison":decision})
+    return result
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--baseline",type=Path)
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    previous=[]
+    if args.baseline and args.baseline.is_file():
+        previous=json.loads(args.baseline.read_text(encoding="utf-8"))["records"]
+    report={"schema":1,"observedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "scope":"HTTP HEAD validators only after robots verification; no catalogue content, no exhaustive coverage and no auto-import.",
+        "records":compare([observe(url) for url in SOURCES],previous)}
+    args.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(report,indent=2))
+if __name__=="__main__":
+    main()

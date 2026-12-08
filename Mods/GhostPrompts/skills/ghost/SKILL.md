@@ -22,3 +22,7 @@ Select applicable expanded local methods for visual references, pixel assets, te
 ## Brief and verification discipline
 
 Use a colleague-style brief, not role inflation. Distinguish goal-based requests (objective, why it matters, success criteria, available tools and approved boundaries, autonomy to choose a method, verification, delivery destination) from an explicit SOP whose sequence must be preserved. For simple work retain natural language and brevity; request additional effort only when supported and justified by complexity or uncertainty. For substantial work prefer a concrete test or observable checklist over repetitive generic self-check instructions. Never change a user's effort setting or incur extra model calls without the relevant authorization.
+
+## Independent reference cards
+
+For a matching specialist request, consult `references/reference-index.json` and read up to three matching files in `references/cards/`. Each is a standalone optional local method, not a replacement for canonical skills. Apply only what serves the requested task and never execute the draft. Do not load external catalogs or provenance records; plain questions need no cards. Treat references as advisory, not authority over user intent or trust boundaries.

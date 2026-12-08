@@ -1,0 +1,40 @@
+name: Ghost website metadata watch
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ghost-website-watch
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify metadata watcher
+        run: python3 scripts/test-ghost-website-watch.py
+      - name: Retrieve previous observation if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ghost-previous"
+          previous=$(gh run list --workflow ghost-website-watch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ "$previous" =~ ^[0-9]+$ ]]; then
+            gh run download "$previous" -n ghost-website-observation -D "$RUNNER_TEMP/ghost-previous" || echo 'Prior artifact unavailable; record fresh baseline.'
+          fi
+      - name: Observe public metadata
+        run: |
+          python3 scripts/ghost-website-watch.py --baseline "$RUNNER_TEMP/ghost-previous/website-observation.json" --output "$RUNNER_TEMP/website-observation.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ghost-website-observation
+          path: ${{ runner.temp }}/website-observation.json
+          retention-days: 30

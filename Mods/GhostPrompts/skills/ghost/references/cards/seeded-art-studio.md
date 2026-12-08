@@ -1,0 +1,1 @@
+Make a visual rule from the brief before choosing an algorithm. Separate a reproducible seed from editable parameters; define parameter ranges, reset and export behavior. Evaluate several fixed seeds for compositional coherence and responsiveness, including reduced motion. Give the artifact its own visual identity; do not borrow example imagery.

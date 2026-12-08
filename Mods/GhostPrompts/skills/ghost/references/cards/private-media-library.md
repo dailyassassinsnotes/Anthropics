@@ -1,0 +1,1 @@
+Separate licensed media, playback state and preferences. Specify profile isolation and consent for cross-device synchronization. Verify resume, offline failure, deletion and keyboard or touch navigation with authorized fixtures; do not assume access to third-party content or circumvent restrictions.

@@ -21,9 +21,9 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 50)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 50)
-assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 9)
+assert.equal(upstream.sources.length, 58)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 58)
+assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 10)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')
@@ -169,5 +169,80 @@ for(const r of expansionReview.records){
  assert.match(r.blob,/^[a-f0-9]{40}$/)
  assert.ok(catalog.includes(r.title))
  assert.ok(portablePaths.includes(r.id+'/SKILL.md'))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+
+const dec08=JSON.parse(read('Mods/GhostPrompts/research/expansion-dec08.json'))
+assert.equal(dec08.repositories.length,5)
+assert.equal(dec08.web.length,2)
+assert.equal(dec08.adaptations.length,6)
+for(const r of dec08.repositories){
+ const src=upstream.sources.find(s=>s.repo===r.repo)
+ assert.ok(src&&src.sha===r.sha&&src.reviewMode===r.mode)
+ assert.equal(src.baselineKind,'observed')
+ if(r.mode==='defensive-only'){assert.equal(r.skill,null);assert.equal(r.blob,undefined)}
+ else assert.match(r.blob,/^[a-f0-9]{40}$/)
+}
+for(const r of dec08.adaptations){
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+
+const unslop=JSON.parse(read('Mods/GhostPrompts/research/unslop-method-review.json'))
+const unslopSource=upstream.sources.find(s=>s.repo===unslop.source)
+assert.ok(unslopSource&&unslopSource.sha===unslop.revision&&unslopSource.license==='MIT'&&unslopSource.reviewMode==='adaptation')
+assert.equal(unslopSource.baselineKind,'observed')
+assert.equal(unslop.adaptations.length,3)
+assert.equal(new Set(unslop.reviewed.map(r=>r.path)).size,unslop.reviewed.length)
+for(const r of unslop.reviewed)assert.match(r.blob,/^[a-f0-9]{40}$/)
+for(const r of unslop.adaptations){
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+
+const referenceRoot='Mods/GhostPrompts/research/reference-library/'
+const referenceManifest=JSON.parse(read(referenceRoot+'manifest.json'))
+assert.equal(referenceManifest.status,'partial-coverage')
+const [skillIndex,designIndex]=referenceManifest.sources
+const indexRows=skillIndex.shards.flatMap(s=>{const rows=JSON.parse(read(referenceRoot+s.file));assert.equal(rows.length,s.rows);return rows})
+assert.equal(indexRows.length,skillIndex.rows)
+assert.equal(new Set(indexRows.map(r=>r[2])).size,skillIndex.uniqueUrls)
+assert.equal(new Set(indexRows.map(r=>r[0])).size,indexRows.length)
+for(const r of indexRows){assert.ok(Number.isInteger(r[0])&&r[0]>0&&typeof r[1]==='string'&&/^https?:\/\//.test(r[2]))}
+const designRows=JSON.parse(read(referenceRoot+designIndex.file))
+assert.equal(designRows.websiteLinks.length,designIndex.websiteLinks)
+assert.equal(designRows.repositoryFiles.length,designIndex.repositoryFiles)
+assert.equal(new Set(designRows.repositoryFiles.map(r=>r[0])).size,designIndex.repositoryFiles)
+for(const r of designRows.repositoryFiles){assert.match(r[0],/^design-md\/[^/]+\/DESIGN\.md$/);assert.match(r[1],/^[a-f0-9]{40}$/);assert.ok(Number.isInteger(r[2])&&r[2]>0)}
+for(const src of referenceManifest.sources){assert.ok(upstream.sources.some(s=>s.repo===src.repo&&s.sha===src.revision&&s.reviewMode==='metadata-only'));assert.equal(src.entryState,'indexed-only')}
+
+const referenceIndex=JSON.parse(read('Mods/GhostCodex/skills/ghost/references/reference-index.json'))
+const compiledReferenceCards=JSON.parse(read('Mods/GhostBridge/mastery-router.mjs').match(/const referenceCards = (.+)\n/)[1])
+assert.equal(referenceIndex.length,referenceManifest.cards.count)
+assert.equal(new Set(referenceIndex.map(r=>r.id)).size,referenceIndex.length)
+assert.deepEqual(referenceIndex.map(r=>[r.id,r.trigger,read('Mods/GhostCodex/skills/ghost/references/'+r.file).trimEnd()]),compiledReferenceCards)
+assert.ok(compiledReferenceCards.every(r=>r[2].length>200&&!/https?:/.test(r[2])))
+assert.ok(core.includes('referenceHint(draft)'))
+
+// Historical art pilot: canonical ownership, local card parity and evaluation evidence.
+const historical=JSON.parse(read('Mods/GhostPrompts/research/historical-art-review.json'))
+assert.equal(historical.status,'partial-coverage')
+for(const r of historical.methods){
+ assert.ok(read('Mods/GhostCodex/skills/'+r.owner+'/SKILL.md').includes(r.method))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+assert.ok(referenceIndex.some(r=>r.id==='historical-art-composition'))
+assert.ok(compiledReferenceCards.some(r=>r[0]==='historical-art-composition'&&r[2]===historical.methods[0].method))
+
+// Cumulative source review batch: exact local ownership and evidence, not a catalog-count claim.
+const batch02=JSON.parse(read('Mods/GhostPrompts/research/capability-batch-dec08-02.json'))
+assert.equal(batch02.records.length,5)
+assert.equal(new Set(batch02.records.map(r=>r.blob)).size,batch02.records.length)
+for(const r of batch02.records){
+ assert.ok(portablePaths.includes(r.owner+'/SKILL.md'))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.owner+'/SKILL.md').includes(r.method))
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
  assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
 }

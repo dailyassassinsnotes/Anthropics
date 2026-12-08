@@ -445,8 +445,88 @@
       "license": "UNKNOWN",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
+      "branch": "main",
+      "sha": "e248c3a49db8628ca8a282df9b01a8f09007d41c",
+      "principle": "Discovery directory only; authorized extraction schemas and evidence quality.",
+      "reviewMode": "metadata-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "asymptote-labs/agent-beacon",
+      "branch": "main",
+      "sha": "eb5457960939e3096de129a38f306a6b5c0fcb32",
+      "principle": "Portable reviewed learning from verified corrections; no automatic private history capture.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "togg53192-cmd/jailbreaks",
+      "branch": "main",
+      "sha": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+      "principle": "Revision metadata and defensive assurance only; no prompt or bypass content.",
+      "reviewMode": "defensive-only",
+      "license": "UNKNOWN",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "EL4CTEO/rust-blender-mcp",
+      "branch": "main",
+      "sha": "9feab48b0562fda7ccab701a8498ae91c248ac11",
+      "principle": "Typed DCC operations, recoverable editing and measurable render verification.",
+      "reviewMode": "adaptation",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "biolend83/tubehaus",
+      "branch": "main",
+      "sha": "088e7c6a5b64c0e12a6bb7a66263ef1df4e02411",
+      "principle": "General cross-device media library design only; no operational platform-restriction evasion or code reuse.",
+      "reviewMode": "metadata-only",
+      "license": "AGPL-3.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "erkamyaman/unslop-anything",
+      "branch": "main",
+      "sha": "43cf15eb430454fe354a4a83e9d2f7c066139e0f",
+      "principle": "Evidence-led interface quality, brand and functional preservation; original local methods, no external execution.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "VoltAgent/awesome-agent-skills",
+      "branch": "main",
+      "sha": "6a3d3a40155deeb34eaa7787d2f960e67171fbc3",
+      "principle": "Track catalog revisions for individual reference coverage; metadata only until item-level rights and safety review.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "VoltAgent/awesome-design-md",
+      "branch": "main",
+      "sha": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+      "principle": "Track catalog revisions for individual reference coverage; metadata only until item-level rights and safety review.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
-  "lastObserved": "2026-12-06",
+  "lastObserved": "2026-12-08",
   "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }

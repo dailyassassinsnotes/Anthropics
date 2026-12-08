@@ -1,0 +1,1 @@
+Record existing routes, controls, data flows and expected outcomes before visual revision. Rank actual friction by task impact, then change only the affected surfaces. Compare the same journeys with keyboard and touch, including failure recovery; record before and after evidence and explicitly list untested behavior.

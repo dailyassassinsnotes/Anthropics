@@ -23,3 +23,5 @@ jobs:
       - run: node --test scripts/ghost-live-evaluation.test.mjs
       - run: node --test Mods/GhostBridge/*.test.mjs scripts/install-ghost-project.test.mjs scripts/ghost-claude.test.mjs scripts/ghost-codex.test.mjs
       - run: node --check Mods/GhostBridge/server.mjs && node --check Mods/GhostBridge/app.mjs
+      - run: python3 scripts/test-ghost-coverage-audit.py && python3 scripts/ghost-coverage-audit.py
+      - run: python3 scripts/test-ghost-website-watch.py

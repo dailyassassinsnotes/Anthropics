@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "erkamyaman/unslop-anything",
+  "revision": "43cf15eb430454fe354a4a83e9d2f7c066139e0f",
+  "license": "MIT",
+  "licenseBlob": "e536fab8e4d6110bf37603973da32619237f58aa",
+  "treeFiles": 150,
+  "scope": "Full tree inventory; selected instruction and research documentation reviewed, not exhaustive code audit. No execution, code import or third-party style assets.",
+  "reviewed": [
+    {
+      "path": "LICENSE",
+      "blob": "e536fab8e4d6110bf37603973da32619237f58aa",
+      "coverage": "full"
+    },
+    {
+      "path": "skills/unslop-anything/SKILL.md",
+      "blob": "708f411d426d08ecfd63da40bfbcc4445ae98f4d",
+      "coverage": "full"
+    },
+    {
+      "path": "docs/detector.md",
+      "blob": "4250570fea264d723496b2ee941251c3fcd10c05",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/treatment.md",
+      "blob": "e4b44f7ffea116f679904dab1e5d1167dc3dbe14",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/styles.md",
+      "blob": "42f40df964ca9437971888c827d14f59d1d77b8e",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/performance.md",
+      "blob": "db1cec4ddf47d5aac971ba8a909f6a92d0131423",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "research/README.md",
+      "blob": "ae08e9afad38a2bc39c06c7d3dfb4c8de7d56523",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "docs/releases/v3.5.0.md",
+      "blob": "716349bafca50c29778eb03ef617f0522b340650",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/web.md",
+      "blob": "80e7c1edc96c25d1bd9e7e0fc5a1d21be8f7027a",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/profiles.md",
+      "blob": "9db6ed39245dd412be5f85378dcbf6ddb557e398",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/report.md",
+      "blob": "f14c6219dc8aea22f65066a9e36662a745a33d2f",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/chart.md",
+      "blob": "33a21b8bc6bd7921692caa27eb6d76b4331b6022",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/reference/rtl.md",
+      "blob": "f09165d305116522c9fb1c769b7409bd7f4fa33e",
+      "coverage": "opening excerpt"
+    },
+    {
+      "path": "skills/unslop-anything/scripts/record.js",
+      "blob": "9ec5eec05266c7fbb851de9c9635c599c183a928",
+      "coverage": "opening excerpt; never executed"
+    }
+  ],
+  "priorArtAcknowledgment": "Upstream credits Impeccable (Apache-2.0), Hallmark (MIT), Unslop (CC BY 4.0), and idnd (MIT). Only independently expressed general methodology is used here, no copied source text, code or assets. No independent license or source audit of those projects.",
+  "adaptations": [
+    {
+      "id": "ghost-design-system",
+      "title": "PRODUCT DESIGN SYSTEMS",
+      "method": "For anti-generic interface review, first identify whether this is a public site, a working web application or a native mobile product. Establish the most important user journeys, usage environment, existing tokens and protected brand decisions. Diagnose the running experience independently before using a static checklist. Prioritize task completion, truthful feedback, accessibility and recovery over cosmetic changes. Inspect unnecessary interruption, repeated ornamental cards, unjustified accent colors, decorative labels, placeholder marketing claims and competing primary actions as context-dependent evidence, not universal violations. Compare against the actual content and platform conventions; do not replace an established identity or one template with another. For a broad redesign propose a distinct visual direction grounded in content, with a purposeful signature detail and explicit preservation boundaries. For a healthy interface leave working design alone. Apply shared tokens and components before local screens; verify readability, interaction and visual identity on representative device sizes and themes. Preserve Chinese or Japanese artistic principles where they support the brief, not as forced decoration.",
+      "fixture": "anti-generic-ui-direction"
+    },
+    {
+      "id": "ghost-runtime-review",
+      "title": "REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION",
+      "method": "Before an authorized interface refactor, record a compact functional contract from the existing application: named routes and links, form fields and validation, reachable controls, accessible names, event outcomes, stable automation identifiers, data and permission boundaries. Compare the same scoped journeys after the change, including keyboard and touch, back navigation, focus restoration, loading versus empty versus failure, interrupted actions and recovery. Confirm that any intentional contract change was explicitly authorized; never silently remove functioning behavior, analytics or integrations. Static scanner hits are leads, not established defects; validate each in context and report unsupported files and unmeasured states. Check the running interface at supported widths, themes, text sizes and zoom; inspect the result with fresh evidence and retain before and after observations. Distinguish measured performance on a specified build and device from suspected problems in source code. Treat blocked tasks, false success, inaccessible essential controls and unrecoverable errors as release blockers; report unexecuted checks separately. Limit repairs to the smallest sufficient batch and re-run affected regression tests.",
+      "fixture": "anti-generic-ui-functional-contract"
+    },
+    {
+      "id": "ghost-web",
+      "title": "WEB PRODUCT, SEO AND ACCESSIBILITY",
+      "method": "For a web interface quality audit, validate native semantic controls and real links, keyboard access and visible focus, accessible names, reflow at narrow widths and user zoom, and truthful loading and error states before approving visual polish. Verify that core content remains usable when optional animation or enhancement scripts fail, and prefer logical CSS properties for bidirectional layouts. Distinguish navigation from actions and support browser history and deep links as intended. Examine marketing and application screens separately: a public page must communicate its actual offer and primary action, while a workspace must favor efficient task flow and readable data. Treat visual heuristics as review prompts, not grounds for indiscriminate changes; never invent social proof, fabricated statistics or placeholder production content. Use actual DOM and interaction evidence where available, recording what was not tested.",
+      "fixture": "anti-generic-web-accessibility"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+For permitted data collection define a record key, typed fields, evidence anchors and a bounded stopping rule before choosing a connector. Validate missing fields, changed markup and duplicates with synthetic inputs. Respect access restrictions, stop on denial or rate limits, and record uncertain or unavailable records instead of inventing values.

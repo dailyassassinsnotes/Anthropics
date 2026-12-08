@@ -48,8 +48,8 @@ class CandidateTests(unittest.TestCase):
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
     def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
-        self.assertEqual(len(engine.sources()),50)
-        restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills"}
+        self.assertEqual(len(engine.sources()),58)
+        restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills","togg53192-cmd/jailbreaks","The-Web-Scraping-Insider/awesome-web-scraping-skills","biolend83/tubehaus"}
         fake=self.fake(restricted)
         def api(path):
             if "/compare/" in path: self.fail("restricted source diff must not be fetched")
@@ -58,6 +58,19 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(len(report["records"]),len(restricted))
         for row in report["records"]:
             self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
+    def test_dec08_permissive_source_targets(self):
+        expected={"asymptote-labs/agent-beacon":["ghost-continuity"],"EL4CTEO/rust-blender-mcp":["ghost-technical-art"]}
+        for row in engine.collect(self.fake(set(expected)))["records"]:
+            self.assertEqual(row["disposition"],"candidate-review")
+            self.assertEqual(row["proposedSkills"],expected[row["repo"]])
+    def test_unslop_targets_and_license_gate(self):
+        changed={"erkamyaman/unslop-anything"}
+        row=engine.collect(self.fake(changed))["records"][0]
+        self.assertEqual(row["proposedSkills"],["ghost-design-system","ghost-runtime-review","ghost-web"])
+        self.assertEqual(row["disposition"],"candidate-review")
+        row=engine.collect(self.fake(changed,"NOASSERTION"))["records"][0]
+        self.assertEqual(row["disposition"],"manual-review")
+        self.assertEqual(row["proposedSkills"],[])
     def test_divergence_and_cap(self):
         for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
             row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]

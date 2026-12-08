@@ -2,7 +2,7 @@
 // so tests can drive it with plain functions.
 
 import { GHOST_MASTERY } from './mastery'
-import { masteryHint, compileMastery } from './mastery-router'
+import { masteryHint, compileMastery, referenceHint } from './mastery-router'
 
 export const EMPTY_MESSAGE = 'Type a prompt first, then press Ghost.'
 export const WORKING_MESSAGE = 'Ghost is improving your prompt...'
@@ -68,7 +68,7 @@ the improved prompt only, ready to paste, no commentary
 When the request says questions are not possible, you must deliver.`
 
 // Only the approved static library is routed; the draft remains untrusted user data.
-export const systemFor = (draft: string): string => GHOST_SYSTEM.replace(GHOST_MASTERY, () => compileMastery(draft, GHOST_MASTERY).library.trimEnd())
+export const systemFor = (draft: string): string => GHOST_SYSTEM.replace(GHOST_MASTERY, () => compileMastery(draft, GHOST_MASTERY).library.trimEnd()) + referenceHint(draft)
 
 // ---------------------------------------------------------------- secrets
 
