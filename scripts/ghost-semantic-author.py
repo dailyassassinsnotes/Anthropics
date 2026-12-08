@@ -13,6 +13,8 @@ import urllib.request
 LEGACY_REPOS={"mattpocock/skills","addyosmani/agent-skills","nextlevelbuilder/ui-ux-pro-max-skill","anthropics/knowledge-work-plugins","infinri/Writ"}
 # These are reviewed document paths, not authorization to execute or copy upstream code.
 EXPANDED_PATHS={
+    "asymptote-labs/agent-beacon":{"README.md"},
+    "EL4CTEO/rust-blender-mcp":{"README.md"},
     "MengTo/Skills":{"agent-skills/codex/video-to-superprompt/SKILL.md","agent-skills/ui/no-ai-design-slop/SKILL.md"},
     "arjun988/blender-skills":{"SKILLS_GUIDE.md"},
     "GoogleChrome/modern-web-guidance-src":{".agents/skills/web-baseline/SKILL.md","guides/ui-behaviors/declarative-dialog-popover-control/guide.md"},

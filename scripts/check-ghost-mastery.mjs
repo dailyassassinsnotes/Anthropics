@@ -21,9 +21,9 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 50)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 50)
-assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 9)
+assert.equal(upstream.sources.length, 55)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 55)
+assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 10)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')
@@ -169,5 +169,22 @@ for(const r of expansionReview.records){
  assert.match(r.blob,/^[a-f0-9]{40}$/)
  assert.ok(catalog.includes(r.title))
  assert.ok(portablePaths.includes(r.id+'/SKILL.md'))
+ assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
+}
+
+const dec08=JSON.parse(read('Mods/GhostPrompts/research/expansion-dec08.json'))
+assert.equal(dec08.repositories.length,5)
+assert.equal(dec08.web.length,2)
+assert.equal(dec08.adaptations.length,6)
+for(const r of dec08.repositories){
+ const src=upstream.sources.find(s=>s.repo===r.repo)
+ assert.ok(src&&src.sha===r.sha&&src.reviewMode===r.mode)
+ assert.equal(src.baselineKind,'observed')
+ if(r.mode==='defensive-only'){assert.equal(r.skill,null);assert.equal(r.blob,undefined)}
+ else assert.match(r.blob,/^[a-f0-9]{40}$/)
+}
+for(const r of dec08.adaptations){
+ assert.ok(catalog.includes(r.title)&&catalog.includes(r.method))
+ assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.method))
  assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
 }

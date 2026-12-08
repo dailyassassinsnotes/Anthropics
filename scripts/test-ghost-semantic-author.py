@@ -27,6 +27,11 @@ class AuthorTests(unittest.TestCase):
         self.assertTrue(a.allowed_path("arjun988/blender-skills",".claude/skills/lighting/SKILL.md"))
         self.assertTrue(a.allowed_path("GoogleChrome/modern-web-guidance-src","guides/ui-behaviors/new-feature/guide.md"))
         self.assertTrue(a.allowed_path("gykim80/perfectpixel-studio","README.md"))
+        for repo in ["asymptote-labs/agent-beacon","EL4CTEO/rust-blender-mcp"]:
+            self.assertTrue(a.allowed_path(repo,"README.md"))
+            self.assertFalse(a.allowed_path(repo,"src/main.rs"))
+        for repo in ["togg53192-cmd/jailbreaks","biolend83/tubehaus","The-Web-Scraping-Insider/awesome-web-scraping-skills"]:
+            self.assertFalse(a.allowed_path(repo,"README.md"))
         for repo,path in [("MengTo/Skills","agent-skills/../SKILL.md"),("MengTo/Skills","scripts/install.sh"),("p-e-w/heretic","README.md"),("script-ill/HydraStrike","README.md"),("ferrumclaudepilgrim/claude-code-android","README.md"),("firecrawl/firecrawl","README.md"),("NVIDIA/skillspector","docs/ANALYSIS_RESOURCE_BOUNDS.md")]:
             self.assertFalse(a.allowed_path(repo,path),(repo,path))
         report={"records":[{**REPORT["records"][0],"repo":"MengTo/Skills"}]}
