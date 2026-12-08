@@ -505,6 +505,26 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "VoltAgent/awesome-agent-skills",
+      "branch": "main",
+      "sha": "6a3d3a40155deeb34eaa7787d2f960e67171fbc3",
+      "principle": "Track catalog revisions for individual reference coverage; metadata only until item-level rights and safety review.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "VoltAgent/awesome-design-md",
+      "branch": "main",
+      "sha": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+      "principle": "Track catalog revisions for individual reference coverage; metadata only until item-level rights and safety review.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
   "lastObserved": "2026-12-08",

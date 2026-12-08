@@ -48,7 +48,7 @@ class CandidateTests(unittest.TestCase):
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
     def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
-        self.assertEqual(len(engine.sources()),56)
+        self.assertEqual(len(engine.sources()),58)
         restricted={"p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills","togg53192-cmd/jailbreaks","The-Web-Scraping-Insider/awesome-web-scraping-skills","biolend83/tubehaus"}
         fake=self.fake(restricted)
         def api(path):

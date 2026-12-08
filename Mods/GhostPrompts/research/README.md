@@ -87,3 +87,7 @@ Five observed repository pins and two website references added to expansion-dec0
 ## RC.16 interface quality refinement
 
 Unslop Anything is added as an observed revision with a pinned MIT license and selected documentation review. Three canonical skills now include original context-sensitive anti-generic review, functional preservation contracts and accessibility-first web methods. The native and Bridge routing recognize explicit interface-audit intent; three evaluation cases exercise read-only review, functional regression and accessibility. No upstream detector, scripts, hooks, persona, styles or assets are bundled. Automatic review is limited to four approved Markdown paths and existing license, risk, budget, duplicate and maintainer gates; full code review remains pending. Research findings are not evidence of Ghost live model quality or interface parity.
+
+## Individual reference library coverage
+
+See `reference-library/manifest.json`. Pinned public GitHub catalog link inventories and DESIGN.md paths are stored as individual metadata records, not flattened into canonical skills. All discovered records remain indexed-only until individual review. No claim of full website scraping or redistribution permission. Both catalogs enter the existing upstream watch in metadata-only mode; a changed pin requires coverage reconciliation, not automatic import of third-party instructions.

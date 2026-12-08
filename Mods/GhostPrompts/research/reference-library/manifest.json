@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "partial-coverage",
+  "policy": "Discovery metadata only. No third-party prompt bodies, design files, executable code or instructions imported. Do not load this directory into a model system prompt. Each entry is indexed but not individually reviewed unless a separate evidence record says otherwise. Website counts are observations, not an authoritative coverage denominator.",
+  "sources": [
+    {
+      "repo": "VoltAgent/awesome-agent-skills",
+      "revision": "6a3d3a40155deeb34eaa7787d2f960e67171fbc3",
+      "readmeBlob": "d5501019c348f98c583327ca0a0598c44101c2e6",
+      "license": "MIT (index only; individual linked skills need independent review)",
+      "parser": "bold Markdown bullet link, preserving source line, label, URL; excludes non-skill security notice links and navigation",
+      "columns": [
+        "sourceLine",
+        "label",
+        "url"
+      ],
+      "rows": 1317,
+      "uniqueUrls": 1312,
+      "shards": [
+        {
+          "file": "officialskills-index-01.json",
+          "rows": 250
+        },
+        {
+          "file": "officialskills-index-02.json",
+          "rows": 250
+        },
+        {
+          "file": "officialskills-index-03.json",
+          "rows": 250
+        },
+        {
+          "file": "officialskills-index-04.json",
+          "rows": 250
+        },
+        {
+          "file": "officialskills-index-05.json",
+          "rows": 250
+        },
+        {
+          "file": "officialskills-index-06.json",
+          "rows": 67
+        }
+      ],
+      "websiteObservedCount": 651,
+      "websiteCountDate": "2026-08-10",
+      "entryState": "indexed-only"
+    },
+    {
+      "repo": "VoltAgent/awesome-design-md",
+      "revision": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+      "readmeBlob": "85fa9a0803c267e658660cf1c0ff2f326e0b177f",
+      "license": "MIT repository notice; website DESIGN.md redistribution restrictions separately apply",
+      "websiteLinks": 0,
+      "repositoryFiles": 134,
+      "treeTruncated": false,
+      "file": "design-index.json",
+      "linkColumns": [
+        "sourceLine",
+        "label",
+        "url"
+      ],
+      "fileColumns": [
+        "path",
+        "blobSha",
+        "bytes"
+      ],
+      "websiteObservedCount": 328,
+      "entryState": "indexed-only"
+    }
+  ],
+  "websiteLicense": "https://getdesign.md/license",
+  "limitations": [
+    "Public site listings are paginated/dynamic; no exhaustive website crawl was performed.",
+    "Index snapshot is not the same as the website catalog or individual publisher skill files.",
+    "Two individual design pages were inaccessible; paid or private materials were not acquired.",
+    "Catalog redistribution permission does not grant redistribution rights for linked content."
+  ]
+}
