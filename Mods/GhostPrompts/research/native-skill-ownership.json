@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "baseline": "d614accd42f80edc294a551962a97830f1ae9706",
+  "scope": "Manual primary-deliverable classification of all 50 native entrypoints. Review hypotheses, not proof of semantic uniqueness; retain existing methods and verify with behavior.",
+  "owners": {
+    "ghost": "prompt.rewrite",
+    "ghost-agent-observability": "agents.orchestration-observability",
+    "ghost-artifact-production": "artifacts.editable-production",
+    "ghost-assurance": "security.defensive-assessment",
+    "ghost-browser-evidence": "browser.behavior-evidence",
+    "ghost-cinematic": "media.cinematic-brief",
+    "ghost-communication": "communication.professional",
+    "ghost-connector-contract": "integration.interface-contract",
+    "ghost-context-boundaries": "architecture.context-vocabulary",
+    "ghost-continuity": "project.session-handoff",
+    "ghost-craft": "art.direction-craft",
+    "ghost-delivery": "delivery.acceptance",
+    "ghost-design-system": "design.component-system",
+    "ghost-domain-contract": "architecture.domain-specification",
+    "ghost-engineering": "engineering.system-architecture",
+    "ghost-evaluation": "evaluation.prompt-skill-benchmark",
+    "ghost-exploration": "decision.alternative-comparison",
+    "ghost-focus": "workflow.priority",
+    "ghost-generative-art": "art.generative-brand",
+    "ghost-intent-delivery": "delivery.intent-mode",
+    "ghost-knowledge-ingestion": "research.structured-ingestion",
+    "ghost-knowledge-work": "professional.knowledge-work",
+    "ghost-lean": "engineering.incremental-test-first",
+    "ghost-learning-design": "education.learning-curriculum",
+    "ghost-local-inference": "ai.local-inference-qualification",
+    "ghost-media-brief": "media.reusable-multimodal-brief",
+    "ghost-mobile-verification": "mobile.device-qualification",
+    "ghost-modern-web": "web.feature-compatibility",
+    "ghost-motion-direction": "motion.shot-continuity",
+    "ghost-motion-optics": "motion.optical-effects",
+    "ghost-operations-analysis": "business.quantitative-operations",
+    "ghost-pixel-production": "graphics.sprite-delivery",
+    "ghost-procedural-studio": "graphics.procedural-demonstrator",
+    "ghost-product": "product.experience",
+    "ghost-prompt-lab": "prompt.product-dataset-experiment",
+    "ghost-providers": "integration.provider-auth-routing",
+    "ghost-reference-direction": "art.reference-translation",
+    "ghost-release-engineering": "engineering.release-qualification",
+    "ghost-research": "research.scientific-inquiry",
+    "ghost-runtime-review": "engineering.runtime-diagnosis",
+    "ghost-site-blueprint": "web.build-blueprint",
+    "ghost-skill-admission": "skills.admission",
+    "ghost-software-analysis": "engineering.authorized-code-understanding",
+    "ghost-structured-interface": "ui.schema-streaming",
+    "ghost-technical-art": "graphics.asset-pipeline",
+    "ghost-technical-documentation": "documentation.developer-coverage",
+    "ghost-trust": "security.instruction-boundary",
+    "ghost-versioned-source": "engineering.version-evidence",
+    "ghost-visual": "graphics.physics-interaction",
+    "ghost-web": "web.seo-accessibility"
+  },
+  "overlapReview": [
+    {
+      "skills": [
+        "ghost-evaluation",
+        "ghost-prompt-lab"
+      ],
+      "boundary": "Benchmark verdicts and non-regression belong to evaluation; prompt product/dataset experiment design belongs to prompt-lab. Shared scoring requirements are not separate capabilities."
+    },
+    {
+      "skills": [
+        "ghost-craft",
+        "ghost-design-system",
+        "ghost-reference-direction",
+        "ghost-generative-art"
+      ],
+      "boundary": "Art thesis, interface tokens, reference interpretation, and executable generative art have different primary artifacts. Share composition principles rather than duplicating entrypoints."
+    },
+    {
+      "skills": [
+        "ghost-web",
+        "ghost-modern-web",
+        "ghost-site-blueprint",
+        "ghost-browser-evidence"
+      ],
+      "boundary": "SEO/accessibility, browser feature selection, site planning, and actual browser evidence are distinct deliverables."
+    },
+    {
+      "skills": [
+        "ghost-delivery",
+        "ghost-release-engineering",
+        "ghost-lean",
+        "ghost-runtime-review"
+      ],
+      "boundary": "Acceptance evidence, release qualification, incremental implementation and diagnosis are distinct stages."
+    },
+    {
+      "skills": [
+        "ghost-cinematic",
+        "ghost-media-brief",
+        "ghost-motion-direction",
+        "ghost-motion-optics"
+      ],
+      "boundary": "Shot/media direction, reusable multimodal inputs, temporal continuity and physical optical implementation have distinct outputs."
+    },
+    {
+      "skills": [
+        "ghost-domain-contract",
+        "ghost-context-boundaries",
+        "ghost-versioned-source",
+        "ghost-engineering"
+      ],
+      "boundary": "Domain invariants, vocabulary ownership, revision-linked evidence and architecture are separate contracts."
+    },
+    {
+      "skills": [
+        "ghost-research",
+        "ghost-learning-design",
+        "ghost-technical-documentation"
+      ],
+      "boundary": "Evidence-backed inquiry, learner curriculum, and versioned developer documentation have distinct audiences and acceptance checks."
+    },
+    {
+      "skills": [
+        "ghost-providers",
+        "ghost-connector-contract"
+      ],
+      "boundary": "Provider auth and routing versus typed interface operations; credentials remain governed by the former."
+    },
+    {
+      "skills": [
+        "ghost-trust",
+        "ghost-assurance",
+        "ghost-skill-admission"
+      ],
+      "boundary": "Instruction trust boundaries, defensive assessment, and bundle admission are separate enforcement concerns."
+    },
+    {
+      "skills": [
+        "ghost-visual",
+        "ghost-technical-art",
+        "ghost-procedural-studio",
+        "ghost-pixel-production"
+      ],
+      "boundary": "Simulation/interaction, destination-specific 3D asset delivery, procedural demonstrator, and sprite assets have different deliverables."
+    }
+  ]
+}

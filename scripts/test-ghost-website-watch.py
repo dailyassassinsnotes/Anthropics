@@ -1,0 +1,36 @@
+import importlib.util
+import io
+import unittest
+from pathlib import Path
+spec=importlib.util.spec_from_file_location("watch",Path(__file__).with_name("ghost-website-watch.py"))
+watch=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(watch)
+class Response(io.BytesIO):
+    def __init__(self,body=b"",headers=None):
+        super().__init__(body)
+        self.headers=headers or {}
+class WatchTests(unittest.TestCase):
+    def test_metadata_only(self):
+        calls=[]
+        def fetch(url,method):
+            calls.append((url,method))
+            return Response(b"User-agent: *\nAllow: /\n") if method=="GET" else Response(headers={"ETag":"v1"})
+        a=watch.observe(watch.SOURCES[0],fetch)
+        self.assertEqual(a["state"],"observed")
+        self.assertEqual([m for u,m in calls],["GET","HEAD"])
+        self.assertEqual(watch.compare([a],[a])[0]["comparison"],"validators-unchanged")
+        b={**a,"validators":{"ETag":"v2"}}
+        self.assertEqual(watch.compare([b],[a])[0]["comparison"],"review-required")
+    def test_denied_never_fetches_page(self):
+        def fetch(url,method):
+            self.assertEqual(method,"GET")
+            return Response(b"User-agent: *\nDisallow: /\n")
+        self.assertEqual(watch.observe(watch.SOURCES[0],fetch)["state"],"robots-disallowed")
+    def test_failure_and_allowlist(self):
+        def fetch(url,method):
+            raise OSError("unavailable")
+        self.assertEqual(watch.observe(watch.SOURCES[0],fetch)["state"],"robots-unverified")
+        with self.assertRaises(ValueError):
+            watch.observe("http://127.0.0.1/",fetch)
+if __name__=="__main__":
+    unittest.main()
