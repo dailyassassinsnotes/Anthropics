@@ -1,0 +1,336 @@
+{
+  "records": [
+    {
+      "ahead": 0,
+      "base": "8f91643b786eadbdd160a6298e13215b8943b9c8",
+      "disposition": "metadata-only",
+      "head": "76f8125601451e5b5d2f74dfe63107075ef455ad",
+      "license": "AGPL-3.0",
+      "mode": "defensive-only",
+      "proposedSkills": [],
+      "repo": "BaaRai/ARTEX",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 25,
+      "base": "9feab48b0562fda7ccab701a8498ae91c248ac11",
+      "disposition": "candidate-review",
+      "head": "a54655ba1d94d91bd741008cbd6c3bf3ae7f8e13",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-technical-art"
+      ],
+      "repo": "EL4CTEO/rust-blender-mcp",
+      "reportedFiles": 33,
+      "status": "ahead"
+    },
+    {
+      "ahead": 8,
+      "base": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "disposition": "candidate-review",
+      "head": "c32745e16a593e358716ae190ec372cf2591a894",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "reportedFiles": 20,
+      "status": "ahead"
+    },
+    {
+      "ahead": 46,
+      "base": "0d369afe6710eb9dd22366fcca1ee28024083235",
+      "disposition": "candidate-review",
+      "head": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "Graphify-Labs/graphify",
+      "reportedFiles": 74,
+      "status": "ahead"
+    },
+    {
+      "ahead": 6,
+      "base": "2f8cb46167bec49ee3c4a6ca37972fc065b6b47e",
+      "disposition": "candidate-review",
+      "head": "6f5ed48224e2ae56f5f9b18cbbd804dbfc233076",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "MengTo/Skills",
+      "reportedFiles": 32,
+      "status": "ahead"
+    },
+    {
+      "ahead": 426,
+      "base": "209be8e612f987e3f1ccb76f74e2dd16368106eb",
+      "disposition": "manual-review",
+      "head": "3c18849d1ec6a9d737c05a691b0f339f502da6e5",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "Niko1221/Strata",
+      "reportedFiles": 300,
+      "status": "ahead"
+    },
+    {
+      "ahead": 1,
+      "base": "88409d07b0921444d8e45366935c7ca108ef995b",
+      "disposition": "candidate-review",
+      "head": "0a2dc309e38caa7930935a82dcbac535f45c6539",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "Shrey113/Adb-Device-Manager-2",
+      "reportedFiles": 8,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "e248c3a49db8628ca8a282df9b01a8f09007d41c",
+      "disposition": "metadata-only",
+      "head": "1312b5cd44edfa33ff8571f5adfea77cd49a297a",
+      "license": "UNKNOWN",
+      "mode": "metadata-only",
+      "proposedSkills": [],
+      "repo": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 52,
+      "base": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "disposition": "candidate-review",
+      "head": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-runtime-review"
+      ],
+      "repo": "addyosmani/agent-skills",
+      "reportedFiles": 50,
+      "status": "ahead"
+    },
+    {
+      "ahead": 4,
+      "base": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+      "disposition": "candidate-review",
+      "head": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "license": "Apache-2.0",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-knowledge-work"
+      ],
+      "repo": "anthropics/knowledge-work-plugins",
+      "reportedFiles": 18,
+      "status": "ahead"
+    },
+    {
+      "ahead": 1,
+      "base": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "disposition": "manual-review",
+      "head": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "UNKNOWN",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "anthropics/skills",
+      "reportedFiles": 63,
+      "status": "ahead"
+    },
+    {
+      "ahead": 34,
+      "base": "eb5457960939e3096de129a38f306a6b5c0fcb32",
+      "disposition": "candidate-review",
+      "head": "c3549640f31aa9ebb4d0b22a82e1063b5739137d",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-continuity"
+      ],
+      "repo": "asymptote-labs/agent-beacon",
+      "reportedFiles": 285,
+      "status": "ahead"
+    },
+    {
+      "ahead": 63,
+      "base": "08ef2113990e2578f5f3097763211f0d53dc0f87",
+      "disposition": "candidate-review",
+      "head": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-continuity"
+      ],
+      "repo": "ayghri/i-have-adhd",
+      "reportedFiles": 62,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "088e7c6a5b64c0e12a6bb7a66263ef1df4e02411",
+      "disposition": "metadata-only",
+      "head": "f665b79bfb435dd663c37594500484c7713ea463",
+      "license": "AGPL-3.0",
+      "mode": "metadata-only",
+      "proposedSkills": [],
+      "repo": "biolend83/tubehaus",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 12,
+      "base": "837c60d370c22da164f6c3d3718666b9f93226b1",
+      "disposition": "candidate-review",
+      "head": "e34bb2ce7338a5fadbf4962ddfa6fd5a31485b86",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "comficker/simplepixelart",
+      "reportedFiles": 193,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "b680081481de20f4a31175946b5210ccb9168637",
+      "disposition": "metadata-only",
+      "head": "4b44808a51b29c8e6905b8429b4b485b043677a2",
+      "license": "AGPL-3.0",
+      "mode": "defensive-only",
+      "proposedSkills": [],
+      "repo": "elder-plinius/OBLITERATUS",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 35,
+      "base": "43cf15eb430454fe354a4a83e9d2f7c066139e0f",
+      "disposition": "candidate-review",
+      "head": "00c5d4efa143c4bce2cfeba8fb73373490d8562b",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-design-system",
+        "ghost-runtime-review",
+        "ghost-web"
+      ],
+      "repo": "erkamyaman/unslop-anything",
+      "reportedFiles": 9,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "60e708c9588cdd027f24cd1b6de29abc0c6c3cb0",
+      "disposition": "metadata-only",
+      "head": "bfdfaca6b87eed404c6b9ce52d1d495a5730e0bf",
+      "license": "AGPL-3.0",
+      "mode": "metadata-only",
+      "proposedSkills": [],
+      "repo": "firecrawl/firecrawl",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 11,
+      "base": "d1b75bce2cf9a7ed2390f0d15b2a5f1a5fe04432",
+      "disposition": "candidate-review",
+      "head": "3a3d32f7a51ef78eb542aac793ba72d53ae122cd",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "marmottajr/habblaud",
+      "reportedFiles": 15,
+      "status": "ahead"
+    },
+    {
+      "ahead": 24,
+      "base": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "disposition": "candidate-review",
+      "head": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-domain-contract",
+        "ghost-continuity"
+      ],
+      "repo": "mattpocock/skills",
+      "reportedFiles": 50,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "2601a0f615ff6cf9b9c14d25d1460065ec513081",
+      "disposition": "metadata-only",
+      "head": "0af24b07b4a2153ca32a6c1b315a17ae41fc072b",
+      "license": "MIT",
+      "mode": "defensive-only",
+      "proposedSkills": [],
+      "repo": "morluto/rea",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 0,
+      "base": "30c3db698b5ac3df694da5c2194927b1e5043d30",
+      "disposition": "metadata-only",
+      "head": "22a486da46cb5c5a5404e2264c3fbc6e0e36b76e",
+      "license": "Apache-2.0",
+      "mode": "defensive-only",
+      "proposedSkills": [],
+      "repo": "nationalsecurityagency/ghidra",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 23,
+      "base": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
+      "disposition": "candidate-review",
+      "head": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [
+        "ghost-design-system"
+      ],
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "reportedFiles": 86,
+      "status": "ahead"
+    },
+    {
+      "ahead": 0,
+      "base": "52532d8f3d082d21360a192c6d76c8783847de97",
+      "disposition": "metadata-only",
+      "head": "4b6f627dd4bd86c76248fd5f3e1fbbc01545bdc2",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "router-for-me/CLIProxyAPI",
+      "reportedFiles": 300,
+      "status": "unknown"
+    },
+    {
+      "ahead": 42,
+      "base": "73b7d49938b38d1df25f61ec31e1497953254399",
+      "disposition": "manual-review",
+      "head": "4999a65ee5b03b3ba5902352e1d2b029a53d6c11",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "thesysdev/openui",
+      "reportedFiles": 300,
+      "status": "ahead"
+    },
+    {
+      "ahead": 2,
+      "base": "ea3c6f99fe039ca7a7a78cfad5faec3a59257e38",
+      "disposition": "candidate-review",
+      "head": "2323530f91cf9e2a490ba6c77bf6c34fbdb402dc",
+      "license": "MIT",
+      "mode": "adaptation",
+      "proposedSkills": [],
+      "repo": "uditakhourii/adhd",
+      "reportedFiles": 4,
+      "status": "ahead"
+    }
+  ],
+  "schema": 1
+}
