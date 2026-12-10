@@ -165,7 +165,10 @@ def compile_plan(plan,semantic_plan=None):
 def snapshot_key(report):
     # Stable across repeated observations; model output does not determine the branch name.
     config={k:os.environ.get(k,"") for k in ("GHOST_SEMANTIC_AUTHOR_ENABLED","GHOST_AUTHOR_PROVIDER","GHOST_AUTHOR_MODEL","GHOST_AUTHOR_REVIEW_MODEL","GHOST_LIVE_EVAL_ENABLED","GHOST_EVAL_PROVIDER","GHOST_EVAL_MODEL","GHOST_EVAL_JUDGE_MODEL")}
-    material=scan.canonical(report)+LEDGER.read_text(encoding="utf-8")+RULES.read_text(encoding="utf-8")+json.dumps(config,sort_keys=True)+Path(__file__).read_text(encoding="utf-8")+Path(__file__).with_name("ghost-semantic-author.py").read_text(encoding="utf-8")
+    # Only records that can change Ghost (candidate-review) define the candidate. New commits in
+    # metadata-only or manual-review sources must not open another PR for the same compiled skills.
+    keyed=dict(report,records=[r for r in report.get("records",[]) if r.get("disposition")=="candidate-review"])
+    material=scan.canonical(keyed)+LEDGER.read_text(encoding="utf-8")+RULES.read_text(encoding="utf-8")+json.dumps(config,sort_keys=True)+Path(__file__).read_text(encoding="utf-8")+Path(__file__).with_name("ghost-semantic-author.py").read_text(encoding="utf-8")
     return hashlib.sha256(material.encode()).hexdigest()[:24]
 def candidate_exists(key):
     if os.environ.get("GITHUB_REPOSITORY","").lower()!="dailyassassinsnotes/anthropics": return False
