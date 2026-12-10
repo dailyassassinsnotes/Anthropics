@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [Unreleased] — challenge-aware connectors
+- Mastery Library (Claude and Codex, identical): CHALLENGE-AWARE VERIFICATION HANDOFF (explicit challenge states, stop and hand over to the authorized person, owned-app testing with official test keys; no solving, token injection, spoofing or stealth) and CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE (default-deny tool allowlists, per-call timeouts, bounded Retry-After retries, idempotency keys, concurrency and spend caps, job states, cancellation, audit).
+- Router routes for challenges and batch jobs; 3 evaluation cases; router test.
+- Upstream registry: 2captcha/2captcha-mcp at 877598b (v0.1.3, MIT) as defensive-only, metadata only. Excluded: the captcha tool group (on by default upstream), anti-bot bypass scraping, browser session reuse and page evaluation. Registry 58 -> 59 sources, defensive-only 10 -> 11.
 ### [Unreleased] — routing precision
 - Advisory mastery router (native and Bridge copies, kept identical): word-boundary patterns and narrower triggers. Fixes substring matches (quickstart/chart -> art, author -> auth, upstream -> stream), generic words (payment provider, public API, database design, SEO audit, CV resume, documentation) and adds routes to existing methods for Docker/Kubernetes/Terraform/CI, games, numerical solvers and audio/video editing.
 - `scripts/ghost-routing-benchmark.mjs`: 62 labelled drafts (must / must-not domains), offline, thresholds fixed before measuring (pass 95%, recall 95%, forbidden avoided 98%); run in CI and in `mastery-router.test.mjs`. main 4d17d4f: 42/62, recall 0.825, forbidden avoided 0.862. Candidate: 62/62, 1.0, 1.0. Five cases come from research/evaluation-cases.json. Routing hints stay advisory; no model calls.

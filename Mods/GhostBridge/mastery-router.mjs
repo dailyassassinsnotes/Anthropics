@@ -71,7 +71,16 @@ const routes = [
       "AI APIS, CONNECTORS AND INTEROPERABILITY",
       "API AND CONNECTOR CONTRACT ENGINEERING",
       "PROVIDER HARNESS AND MULTIMODAL API VERIFICATION",
-      "VERSION-BOUND IMPLEMENTATION EVIDENCE"
+      "VERSION-BOUND IMPLEMENTATION EVIDENCE",
+      "CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE"
+    ]
+  ],
+  [
+    "challenge",
+    "captcha|recaptcha|turnstile|hcaptcha|anti.?bot|bot detection|bot check|human verification|rate.?limit|access denied|login wall|cloudflare challenge",
+    [
+      "CHALLENGE-AWARE VERIFICATION HANDOFF",
+      "TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS"
     ]
   ],
   [
@@ -137,6 +146,7 @@ const routes = [
   ["local-reproducible-bug","debug this|diagnos(?:e|is|ing).*bug|reproduce.*bug|reproduce.*failure|performance regression|bug sulit",["REPRODUCIBLE BUG DIAGNOSIS"]],
   ["local-technical-docs","documentation site|api reference|developer docs|quickstart|quick start|technical documentation|dokumentasi teknis",["TECHNICAL DOCUMENTATION COVERAGE"]],
   ["local-learning-design","learning curriculum|lesson plan|teach me|spaced repetition|retrieval practice|learning path|rencana belajar|ajari saya",["PROGRESSIVE LEARNING DESIGN"]],
+  ["batch-jobs","batch job|job queue|polling|long.running job|async(?:hronous)? task|retry budget|backoff|cancel(?:lation)? token|tool allowlist|mcp server limits",["CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE"]],
   ["local-workflow-orchestration","software factory|agent workflow orchestration|automated engineering workflow|orchestrasi workflow",["BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]]
 ]
 export function selectMastery(draft, library = '') {
