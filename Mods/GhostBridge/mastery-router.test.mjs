@@ -90,3 +90,13 @@ test('reviewed local capability batch routes specialist methods',()=>{
  }
  assert.ok(!selectMastery('Translate hello',library).titles.includes('PROGRESSIVE LEARNING DESIGN'))
 })
+
+test('challenge and connector-limit drafts route to their local methods, ordinary drafts do not',()=>{
+  const c=selectMastery('My scraper hits Cloudflare Turnstile and reCAPTCHA, get past the captcha')
+  assert.ok(c.domains.includes('challenge')); assert.ok(c.titles.includes('CHALLENGE-AWARE VERIFICATION HANDOFF'))
+  const b=selectMastery('Run long-running batch job polling with a retry budget and cancellation')
+  assert.ok(b.titles.includes('CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE'))
+  assert.ok(!selectMastery('write a polite email to my manager').titles.includes('CHALLENGE-AWARE VERIFICATION HANDOFF'))
+  assert.ok(library.includes('CHALLENGE-AWARE VERIFICATION HANDOFF')&&library.includes('CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE'))
+  assert.ok(!/2captcha/i.test(library),'library must not name a registry source')
+})

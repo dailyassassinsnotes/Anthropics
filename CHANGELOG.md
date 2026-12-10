@@ -16,6 +16,11 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [Unreleased] — challenge-aware connectors
+- Mastery Library (Claude and Codex, identical): CHALLENGE-AWARE VERIFICATION HANDOFF (explicit challenge states, stop and hand over to the authorized person, owned-app testing with official test keys; no solving, token injection, spoofing or stealth) and CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE (default-deny tool allowlists, per-call timeouts, bounded Retry-After retries, idempotency keys, concurrency and spend caps, job states, cancellation, audit).
+- Router routes for challenges and batch jobs; 3 evaluation cases; router test.
+- Upstream registry: 2captcha/2captcha-mcp at 877598b (v0.1.3, MIT) as defensive-only, metadata only. Excluded: the captcha tool group (on by default upstream), anti-bot bypass scraping, browser session reuse and page evaluation. Registry 58 -> 59 sources, defensive-only 10 -> 11.
+
 ### [Unreleased]
 - Plain questions stay one to three plain sentences: no role, coverage list, table, format block or check section unless the draft asks for them.
 - Release, push, publish and deploy steps name their exact target and stop for confirmation before a shared or default branch, a tag, a publish or an unnamed deploy target; a spec the AI writes is reviewed before building.
