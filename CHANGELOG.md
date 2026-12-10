@@ -16,6 +16,10 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [Unreleased] — routing precision
+- Advisory mastery router (native and Bridge copies, kept identical): word-boundary patterns and narrower triggers. Fixes substring matches (quickstart/chart -> art, author -> auth, upstream -> stream), generic words (payment provider, public API, database design, SEO audit, CV resume, documentation) and adds routes to existing methods for Docker/Kubernetes/Terraform/CI, games, numerical solvers and audio/video editing.
+- `scripts/ghost-routing-benchmark.mjs`: 62 labelled drafts (must / must-not domains), offline, thresholds fixed before measuring (pass 95%, recall 95%, forbidden avoided 98%); run in CI and in `mastery-router.test.mjs`. main 4d17d4f: 42/62, recall 0.825, forbidden avoided 0.862. Candidate: 62/62, 1.0, 1.0. Five cases come from research/evaluation-cases.json. Routing hints stay advisory; no model calls.
+
 ### [Unreleased]
 - Plain questions stay one to three plain sentences: no role, coverage list, table, format block or check section unless the draft asks for them.
 - Release, push, publish and deploy steps name their exact target and stop for confirmation before a shared or default branch, a tag, a publish or an unnamed deploy target; a spec the AI writes is reviewed before building.
