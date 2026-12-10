@@ -14,6 +14,16 @@ class CompilerTests(unittest.TestCase):
     def api(self,path):
         if "/license?" in path: return {"license":{"spdx_id":"MIT"}}
         return {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"@@ -1 +1 @@\n+review from a fixed point, including untracked files; EXTERNAL_TEXT_NOT_COPIED"}]}
+    def test_key_ignores_metadata_only_and_manual_review_heads(self):
+        # Real registered sources, as reported by the scheduled scan; only their head moves.
+        meta=dict(repo="BaaRai/ARTEX",base="8f91643b786eadbdd160a6298e13215b8943b9c8",mode="defensive-only",license="AGPL-3.0",status="unknown",ahead=0,reportedFiles=300,disposition="metadata-only",proposedSkills=[])
+        manual=dict(repo="Niko1221/Strata",base="209be8e612f987e3f1ccb76f74e2dd16368106eb",mode="adaptation",license="MIT",status="ahead",ahead=426,reportedFiles=300,disposition="manual-review",proposedSkills=[])
+        base=self.report()
+        a=dict(base,records=sorted(base["records"]+[dict(meta,head="1"*40),dict(manual,head="3"*40)],key=lambda r:r["repo"]))
+        b=dict(base,records=sorted(base["records"]+[dict(meta,head="2"*40),dict(manual,head="4"*40,ahead=427)],key=lambda r:r["repo"]))
+        self.assertEqual(c.snapshot_key(a),c.snapshot_key(b))
+        moved=dict(base,records=[dict(base["records"][0],head="f"*40)])
+        self.assertNotEqual(c.snapshot_key(base),c.snapshot_key(moved))
     def test_actual_diff_evidence_and_no_external_text(self):
         plan=c.candidates(self.report(),self.api)
         self.assertEqual([r["id"] for r in plan],["ghost-review-scope"])
