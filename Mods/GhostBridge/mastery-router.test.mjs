@@ -100,3 +100,13 @@ test('challenge and connector-limit drafts route to their local methods, ordinar
   assert.ok(library.includes('CHALLENGE-AWARE VERIFICATION HANDOFF')&&library.includes('CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE'))
   assert.ok(!/2captcha/i.test(library),'library must not name a registry source')
 })
+
+test('routing benchmark meets the fixed precision and recall thresholds',async()=>{
+ const b=await import('../../scripts/ghost-routing-benchmark.mjs')
+ const r=b.run(selectMastery)
+ assert.ok(r.passed/r.cases>=b.THRESHOLDS.passRate,JSON.stringify(r.failures))
+ assert.ok(r.recall>=b.THRESHOLDS.recall)
+ assert.ok(r.forbiddenAvoided>=b.THRESHOLDS.forbiddenAvoided)
+ // The reported misroute: a payment-retry refactor is engineering, not AI-provider work.
+ assert.deepEqual(selectMastery('refactor our Express order service so payment retries are idempotent, keep the public API unchanged').domains,['engineering'])
+})

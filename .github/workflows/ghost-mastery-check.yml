@@ -15,6 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/check-ghost-mastery.mjs
+      - run: node scripts/ghost-routing-benchmark.mjs
       - run: python3 -m py_compile scripts/watch-ghost-upstreams.py scripts/ghost-upstream-intelligence.py
       - run: python3 scripts/test-ghost-upstream-intelligence.py
       - run: python3 scripts/test-ghost-static-compiler.py
