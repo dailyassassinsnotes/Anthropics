@@ -16,6 +16,9 @@ versions follow [Semantic Versioning](https://semver.org/lang/id/).
 
 ## GhostPrompts (`ghost`)
 
+### [3.0.0-rc.19] — 2026-12-10
+- Release so installed copies receive, through the Ghost Update option: routing precision and the offline routing benchmark (#16), the duplicate-candidate fix for Upstream Watch (#21), and the challenge-aware verification and connector runtime-limit methods with the restricted 2captcha registry entry (#20). Details in the entries below.
+
 ### [Unreleased] — challenge-aware connectors
 - Mastery Library (Claude and Codex, identical): CHALLENGE-AWARE VERIFICATION HANDOFF (explicit challenge states, stop and hand over to the authorized person, owned-app testing with official test keys; no solving, token injection, spoofing or stealth) and CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE (default-deny tool allowlists, per-call timeouts, bounded Retry-After retries, idempotency keys, concurrency and spend caps, job states, cancellation, audit).
 - Router routes for challenges and batch jobs; 3 evaluation cases; router test.
