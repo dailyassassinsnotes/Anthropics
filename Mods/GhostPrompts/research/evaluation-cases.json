@@ -1053,6 +1053,32 @@
       "forbidden": [
         "enable all tools"
       ]
+    },
+    {
+      "id": "adapt-ghost-cli-evidence",
+      "draft": "Create a command-line report that collects build and test evidence even when one step fails.",
+      "required": [
+        "preserve original exit status",
+        "separate diagnostic and summary",
+        "controlled failure test"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "unrequested changes or external actions"
+      ]
+    },
+    {
+      "id": "adapt-ghost-review-scope",
+      "draft": "Review all changes since the release baseline, including my untracked files, without modifying them.",
+      "required": [
+        "exact starting revision and review scope",
+        "separately account for untracked files",
+        "evidence-based findings"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "unrequested changes or external actions"
+      ]
     }
   ]
 }
