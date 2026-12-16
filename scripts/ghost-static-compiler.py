@@ -162,14 +162,31 @@ def compile_plan(plan,semantic_plan=None):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(text,encoding="utf-8")
     return sorted(str(p.relative_to(ROOT)) for p in writes)
-def snapshot_key(report):
-    # Stable across repeated observations; model output does not determine the branch name.
-    config={k:os.environ.get(k,"") for k in ("GHOST_SEMANTIC_AUTHOR_ENABLED","GHOST_AUTHOR_PROVIDER","GHOST_AUTHOR_MODEL","GHOST_AUTHOR_REVIEW_MODEL","GHOST_LIVE_EVAL_ENABLED","GHOST_EVAL_PROVIDER","GHOST_EVAL_MODEL","GHOST_EVAL_JUDGE_MODEL")}
-    # Only records that can change Ghost (candidate-review) define the candidate. New commits in
-    # metadata-only or manual-review sources must not open another PR for the same compiled skills.
-    keyed=dict(report,records=[r for r in report.get("records",[]) if r.get("disposition")=="candidate-review"])
-    material=scan.canonical(keyed)+LEDGER.read_text(encoding="utf-8")+RULES.read_text(encoding="utf-8")+json.dumps(config,sort_keys=True)+Path(__file__).read_text(encoding="utf-8")+Path(__file__).with_name("ghost-semantic-author.py").read_text(encoding="utf-8")
+def implementation_key(plan, semantic_plan, local=None):
+    # Implementation identity, not a moving upstream observation. A changed
+    # source head with the same authored method must not create another PR.
+    local=rules() if local is None else local
+    entries=[{"id":r["id"],"rule":local[r["id"]]} for r in plan]
+    entries.extend({"id":r["id"],"title":r["title"],"description":r["description"],
+                    "body":r["body"],"checks":r["checks"],"example":r["example"]}
+                   for r in semantic_plan)
+    if len({r["id"] for r in entries})!=len(entries):
+        raise ValueError("duplicate implementation identity")
+    material=json.dumps(sorted(entries,key=lambda r:r["id"]),sort_keys=True,separators=(",",":"),ensure_ascii=False)
     return hashlib.sha256(material.encode()).hexdigest()[:24]
+
+def pending_candidate():
+    # Serialize automated implementation PRs. Subsequent observations remain
+    # visible in the scan log; replan against main after maintainer review.
+    if os.environ.get("GITHUB_REPOSITORY","").lower()!="dailyassassinsnotes/anthropics": return False
+    for page in range(1,21):
+        result=scan.watch.api("/repos/dailyassassinsnotes/Anthropics/pulls?state=open&base=main&per_page=100&page="+str(page))
+        if not isinstance(result,list): raise ValueError("unexpected pending candidate lookup")
+        if any((r.get("head") or {}).get("ref","").startswith("ghost/upstream-candidate-") for r in result):
+            return True
+        if len(result)<100: return False
+    raise ValueError("pending candidate lookup exceeds review budget")
+
 def candidate_exists(key):
     if os.environ.get("GITHUB_REPOSITORY","").lower()!="dailyassassinsnotes/anthropics": return False
     query=urllib.parse.urlencode({"state":"all","head":"dailyassassinsnotes:ghost/upstream-candidate-"+key,"base":"main","per_page":1})
@@ -180,15 +197,26 @@ def main():
     mode=os.environ.get("GHOST_COMPILER_MODE")
     if mode=="plan":
         report=scan.collect()
-        key=snapshot_key(report)
-        if not report["records"] or candidate_exists(key):
-            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out: out.write("candidate=\nimplementation=0\ncandidate_key="+key+"\n")
+        # Keep metadata-only observations visible, but never publish a PR for
+        # observation drift with no actual new capability.
+        print(scan.canonical(report))
+        def skip():
+            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out: out.write("candidate=\nimplementation=0\ncandidate_key=\n")
+        if not report["records"] or pending_candidate():
+            skip()
             return
         plan=candidates(report)[:3]
         mastery=(PROMPTS/'skills/ghost/references/mastery.md').read_text(encoding='utf-8')
         local=rules()
         context=mastery+"\n"+"\n".join(local[r["id"]]["title"]+"\n"+local[r["id"]]["body"] for r in plan)
         semantic_plan=semantic.propose(report,scan.watch.api,context,ledger(),limit=min(2,3-len(plan)))
+        if not plan and not semantic_plan:
+            skip()
+            return
+        key=implementation_key(plan,semantic_plan,local)
+        if candidate_exists(key):
+            skip()
+            return
         payload=base64.b64encode(json.dumps({"report":report,"plan":plan,"semantic":semantic_plan},separators=(",",":")).encode()).decode()
         if len(payload)>64000: raise ValueError("oversized plan")
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
