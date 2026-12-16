@@ -564,6 +564,26 @@
       "license": "NOASSERTION",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "shoelace-style/webawesome",
+      "branch": "HEAD",
+      "sha": "11bdb640695ead3288ffb59bb983e403723ff1e5",
+      "principle": "Track public component and theme contracts; no proprietary implementation import.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "11ty/buildawesome",
+      "branch": "HEAD",
+      "sha": "a44774c8b11f2eaedc094a87f1c332e37ca93937",
+      "principle": "Track versioned static site architecture and content pipeline; distinguish stable and prerelease.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
   "lastObserved": "2026-12-16",

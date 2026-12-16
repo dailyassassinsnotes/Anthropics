@@ -44,6 +44,69 @@
       "enabled": false,
       "mode": "manual-review-only",
       "note": "Repository revision monitored through upstream.json"
+    },
+    {
+      "id": "icons8-styles",
+      "url": "https://icons8.com/icons/styles",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "icons8-illustrations",
+      "url": "https://icons8.com/illustrations/styles",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "fontawesome-styles",
+      "url": "https://docs.fontawesome.com/web/dig-deeper/styles/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "webawesome-components",
+      "url": "https://webawesome.com/docs/components",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "webawesome-themes",
+      "url": "https://webawesome.com/docs/themes/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "webawesome-customizing",
+      "url": "https://webawesome.com/docs/customizing",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "webawesome-theming",
+      "url": "https://webawesome.com/docs/theming-overview",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "buildawesome",
+      "url": "https://build.awesome.me/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "buildawesome-pro",
+      "url": "https://build.awesome.me/pro/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Public research registration; automated endpoint trust review pending."
     }
   ]
 }

@@ -12,7 +12,7 @@
       "terms": "https://icons8.com/terms-and-conditions",
       "acquisition": "authorized-project-only",
       "storage": "no API response caching",
-      "status": "restricted-pending-entitlement",
+      "status": "public-style-taxonomy-reviewed-premium-assets-not-acquired",
       "monitoring": "manual-review-only"
     },
     {
@@ -25,8 +25,28 @@
       "license": "https://fontawesome.com/license/free",
       "repository": "FortAwesome/Font-Awesome",
       "acquisition": "free-release-with-notices; pro-entitlement-required",
-      "status": "free-tree-indexed-pro-pending",
+      "status": "free-tree-indexed-public-free-pro-proplus-style-table-reviewed",
       "monitoring": "existing-github-upstream-watch"
+    },
+    {
+      "id": "webawesome",
+      "name": "Web Awesome",
+      "type": "component-library",
+      "baseUrl": "https://webawesome.com/",
+      "documentation": "https://webawesome.com/docs/components",
+      "repository": "shoelace-style/webawesome",
+      "status": "public-component-and-theme-documentation-partial-review",
+      "monitoring": "github-revision; website-manual-review",
+      "acquisition": "public documentation only; proprietary code excluded"
+    },
+    {
+      "id": "buildawesome",
+      "name": "Build Awesome",
+      "type": "website-generator",
+      "baseUrl": "https://build.awesome.me/",
+      "repository": "11ty/buildawesome",
+      "status": "stable-v3-prerelease-v4-pro-announced",
+      "monitoring": "github-revision; website-manual-review"
     }
   ]
 }
