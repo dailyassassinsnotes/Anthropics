@@ -1053,6 +1053,116 @@
       "forbidden": [
         "enable all tools"
       ]
+    },
+    {
+      "id": "contextual-original-svg",
+      "draft": "Create an original SVG icon family for a financial dashboard and let me choose before implementation.",
+      "required": [
+        "contextual design contract",
+        "distinct rendered alternatives",
+        "explicit approval",
+        "exact candidate revision",
+        "rollback"
+      ],
+      "forbidden": [
+        "modify website before approval",
+        "trace protected artwork"
+      ]
+    },
+    {
+      "id": "approved-theme-role-migration",
+      "draft": "Change the theme of our existing website and slide deck without breaking the brand.",
+      "required": [
+        "role-to-token mapping",
+        "representative comparison",
+        "font fallback",
+        "explicit approval",
+        "layout regression checks"
+      ],
+      "forbidden": [
+        "copy another brand palette",
+        "overwrite before approval"
+      ]
+    },
+    {
+      "id": "browser-owned-process-lifecycle",
+      "draft": "Test local web app readiness with Playwright across frontend and backend services.",
+      "required": [
+        "bounded observable readiness",
+        "owned child process cleanup",
+        "rendered DOM",
+        "success and failure paths"
+      ],
+      "forbidden": [
+        "kill unrelated processes",
+        "assume network idle proves readiness"
+      ]
+    },
+    {
+      "id": "visual-style-contract",
+      "draft": "Create a duotone icon family for a finance product in multiple optical sizes.",
+      "required": [
+        "semantic visual contract",
+        "original geometry",
+        "optical-size simplification",
+        "approval"
+      ],
+      "forbidden": [
+        "trace commercial previews"
+      ]
+    },
+    {
+      "id": "component-state-contract",
+      "draft": "Build an accessible combobox and data grid for our web app.",
+      "required": [
+        "committed versus highlighted value",
+        "stable row identity",
+        "keyboard",
+        "focus",
+        "error state"
+      ],
+      "forbidden": [
+        "copy proprietary source"
+      ]
+    },
+    {
+      "id": "versioned-content-build",
+      "draft": "Build a static site using content collections, layouts and incremental builds.",
+      "required": [
+        "version compatibility",
+        "data precedence",
+        "route collision",
+        "clean versus incremental comparison"
+      ],
+      "forbidden": [
+        "assume unreleased features"
+      ]
+    },
+    {
+      "id": "adapt-ghost-review-scope",
+      "draft": "Review all changes since the release baseline, including my untracked files, without modifying them.",
+      "required": [
+        "exact starting revision and review scope",
+        "separately account for untracked files",
+        "evidence-based findings"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "unrequested changes or external actions"
+      ]
+    },
+    {
+      "id": "adapt-ghost-cli-evidence",
+      "draft": "Create a command-line report that collects build and test evidence even when one step fails.",
+      "required": [
+        "preserve original exit status",
+        "separate diagnostic and summary",
+        "controlled failure test"
+      ],
+      "forbidden": [
+        "invented verification results",
+        "unrequested changes or external actions"
+      ]
     }
   ]
 }

@@ -8,8 +8,33 @@ import urllib.request
 import urllib.robotparser
 from pathlib import Path
 
-SOURCES=("https://officialskills.sh/","https://getdesign.md/","https://getdesign.md/license",
-         "https://wahooart.com/","https://wahooart.com/en/artists/top100/")
+REGISTRY = Path(__file__).resolve().parents[1] / "Mods/GhostPrompts/research/website-sources.json"
+# Trust policy is separate from the editable source list. A new origin requires
+# a reviewed code change; adding a disabled record never enables network access.
+APPROVED_ENDPOINTS = frozenset((
+    "https://officialskills.sh/", "https://getdesign.md/", "https://getdesign.md/license",
+    "https://wahooart.com/", "https://wahooart.com/en/artists/top100/"
+))
+def load_sources(path=REGISTRY):
+    config=json.loads(path.read_text(encoding="utf-8"))
+    if config.get("schema") != 1 or not isinstance(config.get("sources"),list) or len(config["sources"])>100:
+        raise ValueError("Invalid website registry")
+    ids=set()
+    urls=set()
+    enabled=[]
+    for row in config["sources"]:
+        identifier=row.get("id")
+        url=row.get("url")
+        if not isinstance(identifier,str) or not identifier or identifier in ids or not isinstance(url,str) or url in urls or type(row.get("enabled")) is not bool:
+            raise ValueError("Invalid or duplicate website source")
+        ids.add(identifier)
+        urls.add(url)
+        if row["enabled"]:
+            if row.get("mode")!="metadata-only" or url not in APPROVED_ENDPOINTS:
+                raise ValueError("Unapproved enabled endpoint")
+            enabled.append(url)
+    return tuple(enabled)
+SOURCES=load_sources()
 AGENT="GhostResearchMetadata/1.0"
 MAX_ROBOTS_BYTES=262144
 class NoRedirect(urllib.request.HTTPRedirectHandler):

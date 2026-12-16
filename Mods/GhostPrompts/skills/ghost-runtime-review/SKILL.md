@@ -20,3 +20,7 @@ Before an authorized interface refactor, record a compact functional contract fr
 ## REPRODUCIBLE BUG DIAGNOSIS
 
 For a nontrivial defect, turn the reported symptom into a repeatable pass or fail observation at an authorized boundary. Fix seeds, inputs, clocks and service fixtures where practical; minimize the scenario without losing the symptom. Rank plausible causes with predictions that distinguish them and change one meaningful variable per probe. Use targeted instrumentation or revision bisection only in an authorized environment; redact captured secrets and remove temporary probes. Measure a performance baseline before tuning. Confirm that the same reproduction detects the defect before the repair and no longer detects it afterward; preserve a regression test at a meaningful seam or explain why one is unavailable.
+
+## Command-line evidence and scoped change review
+
+When collecting CLI results or reviewing a commit range, staged changes or working-tree changes, load [engineering evidence methods](references/engineering-evidence.md). Keep the exact authorized review scope and distinguish process exit status from formatted output. Select only the relevant method; never run a draft simply to optimize it.

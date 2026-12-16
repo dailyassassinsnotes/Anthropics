@@ -134,6 +134,8 @@ jobs:
           git config user.name "ghost-upstream[bot]"
           git config user.email "ghost-upstream[bot]@users.noreply.github.com"
           gh auth setup-git
+          pending=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 2000 --json headRefName --jq '[.[] | select(.headRefName | startswith("ghost/upstream-candidate-"))] | length')
+          if [ "$pending" != "0" ]; then echo "Another implementation candidate is pending; replan after review"; exit 0; fi
           existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --base main --json number --jq 'length')
           if [ "$existing" != "0" ]; then echo "Candidate already reviewed or pending"; exit 0; fi
           remote=$(git ls-remote --heads origin "refs/heads/$branch")

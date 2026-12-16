@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "All four upstream candidate PRs; merge parents retain every original snapshot. Observed revisions are not reviewed pins.",
+  "prs": [
+    {
+      "number": 17,
+      "head": "d982c93aa71e22593f5a788f1c52cd265a28ad23",
+      "observations": 26
+    },
+    {
+      "number": 23,
+      "head": "0f479c53f3e7a8cc6d282807da2b9c6b1a1803ce",
+      "observations": 32
+    },
+    {
+      "number": 24,
+      "head": "8950af5203dd895c739db990dd2799b94e9c3933",
+      "observations": 34
+    },
+    {
+      "number": 25,
+      "head": "a49a9505a392eb7c54b62fa919ee535ecb7b5c9a",
+      "observations": 34
+    }
+  ],
+  "methods": [
+    {
+      "id": "ghost-review-scope",
+      "owner": "ghost-runtime-review",
+      "reference": "references/engineering-evidence.md",
+      "skillBlob": "45784c6653d84b3afdde9eb6020ded1546d94349",
+      "sourcePatchSha256": "49c6f935e2a2b769ac3bcd4a89286bfb5568e590fd1bbc280924dcddf5055373"
+    },
+    {
+      "id": "ghost-cli-evidence",
+      "owner": "ghost-runtime-review",
+      "reference": "references/engineering-evidence.md",
+      "skillBlob": "ef78553beb8d64d6c4d89d16446783dcf707087b",
+      "sourcePatchSha256": "9ff8eaec45524263b54f0eac444411c2d909b9c1de827986ac37291b7383a84e"
+    }
+  ],
+  "scopeLimit": "Two unique methods, no new standalone skill. All source snapshots historical; no claim of new full upstream review."
+}

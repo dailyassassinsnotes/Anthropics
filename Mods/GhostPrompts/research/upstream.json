@@ -554,8 +554,38 @@
         "CHALLENGE-AWARE VERIFICATION HANDOFF",
         "CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE"
       ]
+    },
+    {
+      "repo": "FortAwesome/Font-Awesome",
+      "branch": "HEAD",
+      "sha": "14c65a3747d0f3b751f15831fc719236aea8729d",
+      "principle": "Track official Free icon catalog revisions; distinguish icon, font and software licenses. No Pro asset acquisition or copying protected geometry.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "shoelace-style/webawesome",
+      "branch": "HEAD",
+      "sha": "11bdb640695ead3288ffb59bb983e403723ff1e5",
+      "principle": "Track public component and theme contracts; no proprietary implementation import.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "11ty/buildawesome",
+      "branch": "HEAD",
+      "sha": "a44774c8b11f2eaedc094a87f1c332e37ca93937",
+      "principle": "Track versioned static site architecture and content pipeline; distinguish stable and prerelease.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
-  "lastObserved": "2026-12-08",
+  "lastObserved": "2026-12-16",
   "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }

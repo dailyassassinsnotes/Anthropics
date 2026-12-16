@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "Bounded entrypoint and license review only; referenced bundle, catalog coverage and live behavioral validation remain pending. No third-party code, palettes or prompt text copied.",
+  "records": [
+    {
+      "source": "https://officialskills.sh/anthropics/skills/theme-factory",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/theme-factory/SKILL.md",
+      "blob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "license": "Apache-2.0",
+      "licensePath": "skills/theme-factory/LICENSE.txt",
+      "licenseBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "state": "entrypoint-reviewed",
+      "owner": "ghost-design-system",
+      "section": "APPROVED THEME AND BRAND ROLE MIGRATION",
+      "fixture": "approved-theme-role-migration",
+      "adaptation": "independent-method",
+      "completeBundleReview": false
+    },
+    {
+      "source": "https://officialskills.sh/anthropics/skills/brand-guidelines",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/brand-guidelines/SKILL.md",
+      "blob": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59",
+      "license": "Apache-2.0",
+      "licensePath": "skills/brand-guidelines/LICENSE.txt",
+      "licenseBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "state": "entrypoint-reviewed",
+      "owner": "ghost-design-system",
+      "section": "APPROVED THEME AND BRAND ROLE MIGRATION",
+      "fixture": "approved-theme-role-migration",
+      "adaptation": "independent-method",
+      "completeBundleReview": false
+    },
+    {
+      "source": "https://officialskills.sh/anthropics/skills/webapp-testing",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/webapp-testing/SKILL.md",
+      "blob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+      "license": "Apache-2.0",
+      "licensePath": "skills/webapp-testing/LICENSE.txt",
+      "licenseBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "state": "entrypoint-reviewed",
+      "owner": "ghost-browser-evidence",
+      "section": "BROWSER READINESS AND OWNED PROCESS LIFECYCLE",
+      "fixture": "browser-owned-process-lifecycle",
+      "adaptation": "independent-method",
+      "completeBundleReview": false
+    }
+  ]
+}

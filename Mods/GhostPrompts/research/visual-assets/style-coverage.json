@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "observed": "2026-12-16",
+  "scope": "Public style table and owner taxonomy; no premium geometry, preview tracing, asset acquisition or completeness claim for Icons8 individual styles.",
+  "icons8": {
+    "source": "https://icons8.com/icons/styles",
+    "publisherStatement": "130+ styles",
+    "taxonomyBasis": "owner requested dimensions; not exhaustive pack list"
+  },
+  "fontawesome": {
+    "source": "https://docs.fontawesome.com/web/dig-deeper/styles/",
+    "columns": [
+      "family",
+      "documentedWeights",
+      "availability"
+    ],
+    "records": [
+      [
+        "Classic",
+        "solid regular",
+        "Free or Pro"
+      ],
+      [
+        "Classic",
+        "light thin",
+        "Pro"
+      ],
+      [
+        "Duotone",
+        "solid regular light thin",
+        "Pro"
+      ],
+      [
+        "Sharp",
+        "solid regular light thin",
+        "Pro"
+      ],
+      [
+        "Sharp Duotone",
+        "solid regular light thin",
+        "Pro"
+      ],
+      [
+        "Brands",
+        "brands",
+        "Free"
+      ],
+      [
+        "Chisel",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Etch",
+        "solid",
+        "Pro+"
+      ],
+      [
+        "Graphite",
+        "thin",
+        "Pro+"
+      ],
+      [
+        "Jelly",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Jelly Fill",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Jelly Duo",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Mosaic",
+        "solid",
+        "Pro+"
+      ],
+      [
+        "Notdog",
+        "solid",
+        "Pro+"
+      ],
+      [
+        "Notdog Duo",
+        "solid",
+        "Pro+"
+      ],
+      [
+        "Pixel",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Slab",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Slab Press",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Slab Duo",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Slab Press Duo",
+        "regular",
+        "Pro+"
+      ],
+      [
+        "Thumbprint",
+        "light",
+        "Pro+"
+      ],
+      [
+        "Utility",
+        "semibold",
+        "Pro+"
+      ],
+      [
+        "Utility Fill",
+        "semibold",
+        "Pro+"
+      ],
+      [
+        "Utility Duo",
+        "semibold",
+        "Pro+"
+      ],
+      [
+        "Vellum",
+        "solid",
+        "Pro+"
+      ],
+      [
+        "Whiteboard",
+        "semibold",
+        "Pro+"
+      ]
+    ]
+  },
+  "taxonomy": {
+    "animation": [
+      "static",
+      "animated",
+      "interactive",
+      "state-transition",
+      "looping",
+      "trigger-based"
+    ],
+    "platform": [
+      "android",
+      "ios",
+      "windows",
+      "apple",
+      "independent"
+    ],
+    "technique": [
+      "3d",
+      "filled",
+      "line",
+      "outline",
+      "hand-drawn",
+      "geometric",
+      "organic",
+      "procedural",
+      "pixel",
+      "isometric",
+      "technical"
+    ],
+    "color": [
+      "multi",
+      "duo",
+      "mono",
+      "gradient",
+      "semantic",
+      "theme-adaptive"
+    ],
+    "corner": [
+      "round",
+      "sharp",
+      "chamfered",
+      "softened",
+      "mixed"
+    ],
+    "opticalSize": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "aesthetic": [
+      "professional",
+      "decorative",
+      "games",
+      "classic",
+      "kids",
+      "luxury",
+      "industrial",
+      "editorial",
+      "scientific",
+      "technical",
+      "contemporary",
+      "minimalist"
+    ],
+    "stroke": [
+      1,
+      1.4,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      6,
+      8,
+      10
+    ],
+    "era": [
+      "retro",
+      "2000s",
+      "2010s",
+      "2020s",
+      "contemporary",
+      "new"
+    ],
+    "authorship": [
+      "publisher",
+      "guest",
+      "independent",
+      "user",
+      "ghost"
+    ]
+  },
+  "webawesome": {
+    "source": "https://webawesome.com/docs/components",
+    "reviewedDocs": [
+      "component index",
+      "combobox",
+      "data grid",
+      "date picker",
+      "customizing",
+      "built-in themes"
+    ],
+    "proDocumented": [
+      "combobox",
+      "date input",
+      "date picker",
+      "file input",
+      "rich text editor",
+      "video",
+      "video playlist",
+      "data visualization"
+    ],
+    "status": "partial public documentation review"
+  },
+  "buildawesome": {
+    "source": "https://build.awesome.me/",
+    "pro": "announced-not-released in reviewed documentation",
+    "stable": "3.1.8",
+    "prerelease": "4.0.0-alpha.13",
+    "reviewedDocs": [
+      "https://build.awesome.me/pro/",
+      "https://www.11ty.dev/docs/data-configuration/",
+      "https://www.11ty.dev/docs/collections/",
+      "https://www.11ty.dev/docs/data-cascade/",
+      "https://www.11ty.dev/docs/layouts/"
+    ]
+  }
+}

@@ -21,8 +21,8 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 59)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 59)
+assert.equal(upstream.sources.length, 62)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 62)
 assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 11)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
@@ -135,7 +135,16 @@ const rules=JSON.parse(read('scripts/ghost-capability-rules.json')).rules
 assert.equal(new Set(compiled.records.map(x=>x.id)).size,compiled.records.length)
 for(const rec of compiled.records){
   const r=rec.method==='semantic-draft'?rec:rules.find(x=>x.id===rec.id)
-  assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
+  assert.ok(r);assert.ok(catalog.includes(r.title))
+  if(rec.owner){
+    assert.match(rec.owner,/^ghost-[a-z0-9-]+$/)
+    assert.match(rec.reference,/^references\/[a-z0-9-]+\.md$/)
+    const path='skills/'+rec.owner+'/'+rec.reference
+    assert.ok(read('Mods/GhostCodex/'+path).includes(r.body))
+    assert.equal(read('Mods/GhostPrompts/'+path),read('Mods/GhostCodex/'+path))
+    assert.ok(read('Mods/GhostCodex/skills/'+rec.owner+'/SKILL.md').includes(rec.reference))
+    assert.ok(!portablePaths.includes(r.id+'/SKILL.md'),'Consolidated method must not create a duplicate native skill')
+  }else assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
   if(rec.method==='semantic-draft'){
     assert.match(rec.id,/^ghost-research-[a-f0-9]{16}$/)
     assert.match(rec.patchSha256,/^[a-f0-9]{64}$/)

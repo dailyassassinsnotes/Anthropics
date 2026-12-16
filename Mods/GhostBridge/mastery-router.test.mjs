@@ -110,3 +110,20 @@ test('routing benchmark meets the fixed precision and recall thresholds',async()
  // The reported misroute: a payment-retry refactor is engineering, not AI-provider work.
  assert.deepEqual(selectMastery('refactor our Express order service so payment retries are idempotent, keep the public API unchanged').domains,['engineering'])
 })
+
+test('original SVG work receives contextual approval contract without affecting plain questions',()=>{
+ const result=compileMastery('Create an original SVG icon family for a banking dashboard',library)
+ assert.ok(result.library.includes('CONTEXTUAL ORIGINAL SVG AND APPROVAL'))
+ assert.ok(selectMastery('Buat ikon SVG untuk aplikasi').titles.includes('CONTEXTUAL ORIGINAL SVG AND APPROVAL'))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})
+
+test('knowledge review adaptations activate without upstream retrieval',()=>{
+ for(const [draft,title] of [['Plan a theme migration for our existing website','APPROVED THEME AND BRAND ROLE MIGRATION'],['Test local web app readiness with Playwright','BROWSER READINESS AND OWNED PROCESS LIFECYCLE']])assert.ok(compileMastery(draft,library).library.includes(title))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})
+
+test('visual, component and content build contracts are routed locally',()=>{
+ for(const [draft,title] of [["Create a parametric SVG icon family","MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT"],["Build an accessible combobox and data grid","STATEFUL COMPONENT AND THEME CONTRACTS"],["Build a static site with content collections","VERSIONED CONTENT BUILD AND INVALIDATION"]])assert.ok(compileMastery(draft,library).library.includes(title))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})
