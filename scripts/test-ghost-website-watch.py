@@ -10,6 +10,19 @@ class Response(io.BytesIO):
         super().__init__(body)
         self.headers=headers or {}
 class WatchTests(unittest.TestCase):
+    def test_registry_rejects_unreviewed_enabled_endpoint(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)/"sources.json"
+            row={"id":"local","url":"https://127.0.0.1/","enabled":True,"mode":"metadata-only"}
+            p.write_text(json.dumps({"schema":1,"sources":[row]}),encoding="utf-8")
+            with self.assertRaises(ValueError): watch.load_sources(p)
+            row["enabled"]=False
+            row["mode"]="manual-review-only"
+            p.write_text(json.dumps({"schema":1,"sources":[row]}),encoding="utf-8")
+            self.assertEqual(watch.load_sources(p),())
+        self.assertEqual(len(watch.SOURCES),5)
     def test_metadata_only(self):
         calls=[]
         def fetch(url,method):

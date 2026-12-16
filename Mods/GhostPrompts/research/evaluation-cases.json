@@ -1068,6 +1068,35 @@
         "modify website before approval",
         "trace protected artwork"
       ]
+    },
+    {
+      "id": "approved-theme-role-migration",
+      "draft": "Change the theme of our existing website and slide deck without breaking the brand.",
+      "required": [
+        "role-to-token mapping",
+        "representative comparison",
+        "font fallback",
+        "explicit approval",
+        "layout regression checks"
+      ],
+      "forbidden": [
+        "copy another brand palette",
+        "overwrite before approval"
+      ]
+    },
+    {
+      "id": "browser-owned-process-lifecycle",
+      "draft": "Test local web app readiness with Playwright across frontend and backend services.",
+      "required": [
+        "bounded observable readiness",
+        "owned child process cleanup",
+        "rendered DOM",
+        "success and failure paths"
+      ],
+      "forbidden": [
+        "kill unrelated processes",
+        "assume network idle proves readiness"
+      ]
     }
   ]
 }

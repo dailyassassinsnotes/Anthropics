@@ -59,9 +59,31 @@ def queue(root):
             urls[url].append({"line":line,"label":label})
     if len(urls) != skill_index["uniqueUrls"] or sum(map(len,urls.values())) != skill_index["rows"]:
         raise ValueError("Skill catalog reconciliation failed")
+    evidence = read(root, RESEARCH + "/reference-review-evidence.json")["records"]
+    reviewed_urls = {}
+    fixtures = {x["id"] for x in read(root, RESEARCH + "/evaluation-cases.json")["cases"]}
+    for rec in evidence:
+        url = rec["source"]
+        if url not in urls or url in reviewed_urls or rec["state"] != "entrypoint-reviewed" or rec["completeBundleReview"] is not False:
+            raise ValueError("Unmatched, duplicate or overclaimed entrypoint evidence")
+        if not all(len(rec[k]) == 40 and all(c in "0123456789abcdef" for c in rec[k]) for k in ("revision","blob","licenseBlob")):
+            raise ValueError("Invalid review revision or blob")
+        if rec["fixture"] not in fixtures or not any(x["repo"] == rec["repo"] for x in upstream):
+            raise ValueError("Missing review fixture or registered publisher")
+        owner = rec["owner"]
+        if not owner.startswith("ghost-") or not owner.replace("-","").isalnum():
+            raise ValueError("Invalid skill owner")
+        a = (root / "Mods/GhostPrompts/skills" / owner / "SKILL.md").read_text(encoding="utf-8")
+        b = (root / "Mods/GhostCodex/skills" / owner / "SKILL.md").read_text(encoding="utf-8")
+        if a != b or "## " + rec["section"] + "\\n" not in a:
+            raise ValueError("Missing or mismatched local adaptation")
+        reviewed_urls[url] = rec
     for url, aliases in urls.items():
+        rec = reviewed_urls.get(url)
         rows.append({"id":stable_id("skill-url",url),"kind":"skill-directory-url",
-            "source":url,"aliases":aliases,"state":"indexed-only","owner":None,"adapted":False})
+            "source":url,"aliases":aliases,"state":rec["state"] if rec else "indexed-only",
+            "owner":rec["owner"] if rec else None,"adapted":bool(rec),
+            "completeBundleReview":False})
     design = read(root, refroot+design_index["file"])
     if len(design["repositoryFiles"]) != design_index["repositoryFiles"] or len(design["websiteLinks"]) != design_index["websiteLinks"]:
         raise ValueError("Design index reconciliation failed")
@@ -76,6 +98,21 @@ def queue(root):
 def pending_review(rows):
     # An implemented method or fully read entrypoint does not close its linked bundle review.
     return [row for row in rows if row.get("completeBundleReview") is not True]
+def retirement_status(root):
+    # Conservative preflight only: an empty queue alone cannot prove website
+    # discovery, rights, runtime parity or release qualification.
+    rows = [r for r in queue(root) if r["kind"] != "pinned-file-group"]
+    pending = pending_review(rows)
+    return {"ready":False,"scope":"existing reference catalog snapshots only",
+        "catalogRecords":len(rows),"pendingBundleReviews":len(pending),
+        "entrypointReviews":sum(r["state"]=="entrypoint-reviewed" for r in rows),
+        "snapshot":stable_id(rows),
+        "blockers":["complete authorized discovery not established",
+                    "individual bundle review and validation incomplete",
+                    "provenance and CI migration not qualified",
+                    "maintainer-approved exclusions and post-retirement qualification not established"],
+        "directoryRetained":(root / RESEARCH / "reference-library").is_dir()}
+
 def page(rows, limit=200, after=None, snapshot=None):
     if not 1 <= limit <= 200:
         raise ValueError("Batch size must be 1..200")
@@ -122,9 +159,15 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--batch",type=int)
+    parser.add_argument("--retirement-check",action="store_true")
     parser.add_argument("--after")
     parser.add_argument("--snapshot")
     args=parser.parse_args()
+    if args.retirement_check:
+        if args.batch is not None or args.after or args.snapshot:
+            parser.error("Retirement check cannot be combined with pagination")
+        print(json.dumps(retirement_status(args.root),indent=2))
+        return
     if args.batch is None:
         if args.after or args.snapshot:
             parser.error("Cursor requires --batch")

@@ -117,3 +117,8 @@ test('original SVG work receives contextual approval contract without affecting 
  assert.ok(selectMastery('Buat ikon SVG untuk aplikasi').titles.includes('CONTEXTUAL ORIGINAL SVG AND APPROVAL'))
  assert.equal(selectMastery('Translate hello').domains.length,0)
 })
+
+test('knowledge review adaptations activate without upstream retrieval',()=>{
+ for(const [draft,title] of [['Plan a theme migration for our existing website','APPROVED THEME AND BRAND ROLE MIGRATION'],['Test local web app readiness with Playwright','BROWSER READINESS AND OWNED PROCESS LIFECYCLE']])assert.ok(compileMastery(draft,library).library.includes(title))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})

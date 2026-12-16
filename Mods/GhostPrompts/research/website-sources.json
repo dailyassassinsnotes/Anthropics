@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "policy": "Reviewed exact HTTPS endpoints; metadata-only HEAD after robots check. Unapproved origins remain manual-review-only.",
+  "sources": [
+    {
+      "id": "officialskills",
+      "url": "https://officialskills.sh/",
+      "enabled": true,
+      "mode": "metadata-only"
+    },
+    {
+      "id": "getdesign",
+      "url": "https://getdesign.md/",
+      "enabled": true,
+      "mode": "metadata-only"
+    },
+    {
+      "id": "getdesign-license",
+      "url": "https://getdesign.md/license",
+      "enabled": true,
+      "mode": "metadata-only"
+    },
+    {
+      "id": "wahooart",
+      "url": "https://wahooart.com/",
+      "enabled": true,
+      "mode": "metadata-only"
+    },
+    {
+      "id": "wahooart-top100",
+      "url": "https://wahooart.com/en/artists/top100/",
+      "enabled": true,
+      "mode": "metadata-only"
+    },
+    {
+      "id": "icons8",
+      "url": "https://icons8.com/",
+      "enabled": false,
+      "mode": "manual-review-only"
+    },
+    {
+      "id": "fontawesome",
+      "url": "https://fontawesome.com/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Repository revision monitored through upstream.json"
+    }
+  ]
+}
