@@ -75,7 +75,7 @@ def queue(root):
             raise ValueError("Invalid skill owner")
         a = (root / "Mods/GhostPrompts/skills" / owner / "SKILL.md").read_text(encoding="utf-8")
         b = (root / "Mods/GhostCodex/skills" / owner / "SKILL.md").read_text(encoding="utf-8")
-        if a != b or "## " + rec["section"] + "\\n" not in a:
+        if a != b or "## " + rec["section"] not in a.splitlines():
             raise ValueError("Missing or mismatched local adaptation")
         reviewed_urls[url] = rec
     for url, aliases in urls.items():
