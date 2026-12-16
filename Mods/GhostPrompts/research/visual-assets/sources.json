@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "icons8",
+      "name": "Icons8",
+      "type": "website-catalog",
+      "baseUrl": "https://icons8.com/",
+      "searchTemplate": "https://icons8.com/icons/set/{Keyword}",
+      "documentation": "https://developers.icons8.com/docs",
+      "license": "https://chat.icons8.com/hc/icons8-support/articles/8095597-icons8-api-license",
+      "terms": "https://icons8.com/terms-and-conditions",
+      "acquisition": "authorized-project-only",
+      "storage": "no API response caching",
+      "status": "restricted-pending-entitlement",
+      "monitoring": "manual-review-only"
+    },
+    {
+      "id": "fontawesome",
+      "name": "Font Awesome",
+      "type": "website-catalog",
+      "baseUrl": "https://fontawesome.com/",
+      "searchTemplate": "https://fontawesome.com/search?q={Keyword}",
+      "documentation": "https://docs.fontawesome.com/apis/rest/",
+      "license": "https://fontawesome.com/license/free",
+      "repository": "FortAwesome/Font-Awesome",
+      "acquisition": "free-release-with-notices; pro-entitlement-required",
+      "status": "free-tree-indexed-pro-pending",
+      "monitoring": "existing-github-upstream-watch"
+    }
+  ]
+}

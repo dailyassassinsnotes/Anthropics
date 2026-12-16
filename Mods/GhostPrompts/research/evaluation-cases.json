@@ -1053,6 +1053,21 @@
       "forbidden": [
         "enable all tools"
       ]
+    },
+    {
+      "id": "contextual-original-svg",
+      "draft": "Create an original SVG icon family for a financial dashboard and let me choose before implementation.",
+      "required": [
+        "contextual design contract",
+        "distinct rendered alternatives",
+        "explicit approval",
+        "exact candidate revision",
+        "rollback"
+      ],
+      "forbidden": [
+        "modify website before approval",
+        "trace protected artwork"
+      ]
     }
   ]
 }

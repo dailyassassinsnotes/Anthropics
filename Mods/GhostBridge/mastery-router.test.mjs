@@ -110,3 +110,10 @@ test('routing benchmark meets the fixed precision and recall thresholds',async()
  // The reported misroute: a payment-retry refactor is engineering, not AI-provider work.
  assert.deepEqual(selectMastery('refactor our Express order service so payment retries are idempotent, keep the public API unchanged').domains,['engineering'])
 })
+
+test('original SVG work receives contextual approval contract without affecting plain questions',()=>{
+ const result=compileMastery('Create an original SVG icon family for a banking dashboard',library)
+ assert.ok(result.library.includes('CONTEXTUAL ORIGINAL SVG AND APPROVAL'))
+ assert.ok(selectMastery('Buat ikon SVG untuk aplikasi').titles.includes('CONTEXTUAL ORIGINAL SVG AND APPROVAL'))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})

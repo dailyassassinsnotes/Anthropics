@@ -1,3 +1,4 @@
+import './visual-assets-ui.mjs'
 import { setupManagement } from './management-ui.mjs'
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')

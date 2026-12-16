@@ -554,8 +554,18 @@
         "CHALLENGE-AWARE VERIFICATION HANDOFF",
         "CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE"
       ]
+    },
+    {
+      "repo": "FortAwesome/Font-Awesome",
+      "branch": "HEAD",
+      "sha": "14c65a3747d0f3b751f15831fc719236aea8729d",
+      "principle": "Track official Free icon catalog revisions; distinguish icon, font and software licenses. No Pro asset acquisition or copying protected geometry.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
-  "lastObserved": "2026-12-08",
+  "lastObserved": "2026-12-16",
   "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }
