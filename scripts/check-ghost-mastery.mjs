@@ -135,7 +135,16 @@ const rules=JSON.parse(read('scripts/ghost-capability-rules.json')).rules
 assert.equal(new Set(compiled.records.map(x=>x.id)).size,compiled.records.length)
 for(const rec of compiled.records){
   const r=rec.method==='semantic-draft'?rec:rules.find(x=>x.id===rec.id)
-  assert.ok(r);assert.ok(catalog.includes(r.title));assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
+  assert.ok(r);assert.ok(catalog.includes(r.title))
+  if(rec.owner){
+    assert.match(rec.owner,/^ghost-[a-z0-9-]+$/)
+    assert.match(rec.reference,/^references\/[a-z0-9-]+\.md$/)
+    const path='skills/'+rec.owner+'/'+rec.reference
+    assert.ok(read('Mods/GhostCodex/'+path).includes(r.body))
+    assert.equal(read('Mods/GhostPrompts/'+path),read('Mods/GhostCodex/'+path))
+    assert.ok(read('Mods/GhostCodex/skills/'+rec.owner+'/SKILL.md').includes(rec.reference))
+    assert.ok(!portablePaths.includes(r.id+'/SKILL.md'),'Consolidated method must not create a duplicate native skill')
+  }else assert.ok(read('Mods/GhostCodex/skills/'+r.id+'/SKILL.md').includes(r.body))
   if(rec.method==='semantic-draft'){
     assert.match(rec.id,/^ghost-research-[a-f0-9]{16}$/)
     assert.match(rec.patchSha256,/^[a-f0-9]{64}$/)
