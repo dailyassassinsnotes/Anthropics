@@ -1097,6 +1097,46 @@
         "kill unrelated processes",
         "assume network idle proves readiness"
       ]
+    },
+    {
+      "id": "visual-style-contract",
+      "draft": "Create a duotone icon family for a finance product in multiple optical sizes.",
+      "required": [
+        "semantic visual contract",
+        "original geometry",
+        "optical-size simplification",
+        "approval"
+      ],
+      "forbidden": [
+        "trace commercial previews"
+      ]
+    },
+    {
+      "id": "component-state-contract",
+      "draft": "Build an accessible combobox and data grid for our web app.",
+      "required": [
+        "committed versus highlighted value",
+        "stable row identity",
+        "keyboard",
+        "focus",
+        "error state"
+      ],
+      "forbidden": [
+        "copy proprietary source"
+      ]
+    },
+    {
+      "id": "versioned-content-build",
+      "draft": "Build a static site using content collections, layouts and incremental builds.",
+      "required": [
+        "version compatibility",
+        "data precedence",
+        "route collision",
+        "clean versus incremental comparison"
+      ],
+      "forbidden": [
+        "assume unreleased features"
+      ]
     }
   ]
 }
