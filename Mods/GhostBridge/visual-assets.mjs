@@ -1,3 +1,4 @@
+import {compilePlans} from './style-contract.mjs'
 /* Original procedural symbols; no upstream geometry or network access. */
 export const concepts=Object.freeze(['dashboard','search','settings','shield','analytics','folder'])
 export const families=Object.freeze(['Precision','Rounded','Angular','Compact','Open','Solid'])
@@ -18,9 +19,11 @@ export function generate(concept,{count=6,weight=1.6}={}){
  }))
 }
 export function createSelection(){
- let candidates=[],selected=null,approved=null
+ let candidates=[],selected=null,approved=null,revision=0
+ function stage(next){revision++;candidates=Object.freeze(next.map(x=>Object.freeze({...x,id:revision+':'+x.id})));selected=approved=null;return candidates}
  return Object.freeze({
-  generate(concept,options){const next=generate(concept,options);candidates=next;selected=approved=null;return next},
+  generate(concept,options){return stage(generate(concept,options))},
+  generatePlans(concept,plans,style){return stage(compilePlans(concept,plans,style))},
   select(id){const item=candidates.find(x=>x.id===id);if(!item)throw Error('Unknown candidate');selected=item;approved=null;return item},
   approve(id){if(!selected||selected.id!==id)throw Error('Select exact candidate first');approved=selected;return approved},
   export(){if(!approved||approved!==selected)throw Error('Approval required');return approved.svg},

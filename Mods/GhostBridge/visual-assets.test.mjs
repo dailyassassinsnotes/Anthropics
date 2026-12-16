@@ -22,3 +22,12 @@ test('selection and regeneration invalidate approval; rejected choices cannot ex
  s.approve(a[1].id);s.generate('shield',{weight:2});assert.throws(()=>s.export())
  s.clear();assert.throws(()=>s.export())
 })
+
+test('custom plans use revision-specific export approval',()=>{
+ const s=createSelection(),plans=[[{type:'circle',cx:12,cy:12,r:5}],[{type:'rect',x:7,y:7,width:10,height:10}]]
+ const a=s.generatePlans('new concept',plans,{stroke:2})
+ s.select(a[0].id);s.approve(a[0].id);assert.match(s.export(),/<circle/)
+ const b=s.generatePlans('new concept',plans,{stroke:1})
+ assert.notEqual(a[0].id,b[0].id)
+ assert.throws(()=>s.select(a[0].id));assert.throws(()=>s.export())
+})

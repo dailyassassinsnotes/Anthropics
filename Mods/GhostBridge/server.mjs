@@ -39,6 +39,7 @@ const assets = new Map([
   ['/style.css', ['text/css; charset=utf-8', 'style.css']],
   ['/app.mjs', ['text/javascript; charset=utf-8', 'app.mjs']],
   ['/management-ui.mjs', ['text/javascript; charset=utf-8', 'management-ui.mjs']],
+  ['/style-contract.mjs', ['text/javascript; charset=utf-8', 'style-contract.mjs']],
   ['/visual-assets.mjs', ['text/javascript; charset=utf-8', 'visual-assets.mjs']],
   ['/visual-assets-ui.mjs', ['text/javascript; charset=utf-8', 'visual-assets-ui.mjs']],
 ].map(([route, [type, name]]) => [route, { type, body: readFileSync(new URL(name, import.meta.url)) }]))
