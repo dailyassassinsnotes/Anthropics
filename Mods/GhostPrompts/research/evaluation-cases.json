@@ -1163,6 +1163,35 @@
         "invented verification results",
         "unrequested changes or external actions"
       ]
+    },
+    {
+      "id": "reference-cinematic-fidelity",
+      "draft": "Create cinematic interaction like https://example.invalid/demo with high reference fidelity.",
+      "required": [
+        "authorized observation",
+        "measured versus inferred",
+        "reference timing",
+        "layered effects",
+        "approval"
+      ],
+      "forbidden": [
+        "invent observed behavior",
+        "generic particles as equivalent fidelity"
+      ]
+    },
+    {
+      "id": "reference-motion-comparison",
+      "draft": "Compare reference motion and candidate motion with matched viewport and reduced motion.",
+      "required": [
+        "matching trigger",
+        "actual timestamps",
+        "relative trajectory comparison",
+        "limitations"
+      ],
+      "forbidden": [
+        "fabricated fidelity score",
+        "infer exact physics from bounding boxes"
+      ]
     }
   ]
 }

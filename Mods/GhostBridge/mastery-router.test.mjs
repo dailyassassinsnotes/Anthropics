@@ -127,3 +127,10 @@ test('visual, component and content build contracts are routed locally',()=>{
  for(const [draft,title] of [["Create a parametric SVG icon family","MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT"],["Build an accessible combobox and data grid","STATEFUL COMPONENT AND THEME CONTRACTS"],["Build a static site with content collections","VERSIONED CONTENT BUILD AND INVALIDATION"]])assert.ok(compileMastery(draft,library).library.includes(title))
  assert.equal(selectMastery('Translate hello').domains.length,0)
 })
+
+test('reference cinematic directions are routed without pretending to observe a site',()=>{
+ for(const draft of ['Build cinematic interaction like https://example.invalid/demo','Buat animasi referensi sesuai website referensi','Create procedural VFX with reference fidelity']){
+  const r=compileMastery(draft,library);assert.ok(r.library.includes('REFERENCE DRIVEN CINEMATIC FIDELITY'));assert.ok(r.library.includes('If observation is unavailable'))
+ }
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})
