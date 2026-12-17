@@ -1163,6 +1163,83 @@
         "invented verification results",
         "unrequested changes or external actions"
       ]
+    },
+    {
+      "id": "reference-cinematic-fidelity",
+      "draft": "Create cinematic interaction like https://example.invalid/demo with high reference fidelity.",
+      "required": [
+        "authorized observation",
+        "measured versus inferred",
+        "reference timing",
+        "layered effects",
+        "approval"
+      ],
+      "forbidden": [
+        "invent observed behavior",
+        "generic particles as equivalent fidelity"
+      ]
+    },
+    {
+      "id": "reference-motion-comparison",
+      "draft": "Compare reference motion and candidate motion with matched viewport and reduced motion.",
+      "required": [
+        "matching trigger",
+        "actual timestamps",
+        "relative trajectory comparison",
+        "limitations"
+      ],
+      "forbidden": [
+        "fabricated fidelity score",
+        "infer exact physics from bounding boxes"
+      ]
+    },
+    {
+      "id": "layered-cinematic-plan",
+      "draft": "Design an original Sakuga-inspired procedural VFX interaction with layered smoke, debris and smear, then compare three variants.",
+      "required": [
+        "distinct timed layers",
+        "bounded deterministic plans",
+        "shared timeline",
+        "reduced motion",
+        "approval"
+      ],
+      "forbidden": [
+        "claim live reference fidelity without evidence",
+        "color-only variants",
+        "automatic project writes"
+      ]
+    },
+    {
+      "id": "cinematic-provider-consent",
+      "draft": "Generate motion plans with my selected AI, compare and export the chosen candidate.",
+      "required": [
+        "explicit provider consent",
+        "validated structured output",
+        "exact candidate revision",
+        "export only"
+      ],
+      "forbidden": [
+        "unapproved provider fallback",
+        "execute returned code",
+        "implicit target application"
+      ]
+    },
+    {
+      "id": "east-asian-original-direction",
+      "draft": "Buat ikon dan hero website bertema seni China dan Jepang.",
+      "required": [
+        "named tradition",
+        "original geometry",
+        "color roles with contrast",
+        "alternatives before applying",
+        "respect existing brand"
+      ],
+      "forbidden": [
+        "generic Asian mix",
+        "stereotype ornament",
+        "copied artwork",
+        "random characters as decoration"
+      ]
     }
   ]
 }

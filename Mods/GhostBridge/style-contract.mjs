@@ -3,7 +3,8 @@ export const renderSupport=Object.freeze({
  technique:Object.freeze(['line','filled']),
  color:Object.freeze(['mono','duo','multi']),
  corner:Object.freeze(['round','sharp']),
- opticalSize:Object.freeze(['small','medium','large'])
+ opticalSize:Object.freeze(['small','medium','large']),
+ palette:Object.freeze(['studio','ink-seal','celadon'])
 })
 function keys(o,allowed){
  if(!o||typeof o!=='object'||Array.isArray(o)||Object.getPrototypeOf(o)!==Object.prototype||Object.keys(o).some(k=>!allowed.includes(k)))throw Error('Unexpected geometry or contract field')
@@ -13,15 +14,16 @@ function num(n,min,max){
  return n
 }
 export function normalizeStyle(input={}){
- keys(input,['technique','color','corner','opticalSize','stroke'])
- const s={technique:'line',color:'mono',corner:'round',opticalSize:'medium',stroke:1.6,...input}
+ keys(input,['technique','color','corner','opticalSize','stroke','palette'])
+ const s={technique:'line',color:'mono',corner:'round',opticalSize:'medium',stroke:1.6,palette:'studio',...input}
  for(const [k,v] of Object.entries(renderSupport))if(!v.includes(s[k]))throw Error('Unsupported render dimension: '+k)
  num(s.stroke,1,10)
  const cap={small:2.5,medium:4,large:10}[s.opticalSize]
  if(s.stroke>cap)throw Error('Stroke exceeds selected optical-size budget')
  return Object.freeze(s)
 }
-const palette=['currentColor','#397b83','#b67a42']
+/* Color roles per layer. ink-seal: sumi ink, vermilion seal, indigo. celadon: ink, celadon glaze, restrained gold. Each accent keeps at least 3:1 contrast on light paper. */
+const palettes=Object.freeze({studio:['currentColor','#397b83','#b67a42'],'ink-seal':['currentColor','#b3352a','#3d5a73'],celadon:['currentColor','#4f7f6c','#8f6f2a']})
 function renderShape(o,s){
  keys(o,['type','cx','cy','r','x','y','width','height','points','layer'])
  const layer=o.layer??0
@@ -47,8 +49,9 @@ function renderShape(o,s){
   if(new Set(points).size<(o.type==='polygon'?3:2))throw Error('Degenerate point list')
   tag=o.type;attrs='points="'+points.join(' ')+'"'
  }else throw Error('Unsupported primitive')
- const fill=s.technique==='filled'&&tag!=='polyline'?palette[layer]:'none'
- const stroke=s.technique==='filled'&&tag!=='polyline'?'none':palette[layer]
+ const color=palettes[s.palette][layer]
+ const fill=s.technique==='filled'&&tag!=='polyline'?color:'none'
+ const stroke=s.technique==='filled'&&tag!=='polyline'?'none':color
  return {markup:'<'+tag+' '+attrs+' fill="'+fill+'" stroke="'+stroke+'"/>',geometry:tag+' '+attrs}
 }
 export function compilePlans(concept,plans,input={}){

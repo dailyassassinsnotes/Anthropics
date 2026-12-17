@@ -1,4 +1,6 @@
 import './visual-assets-ui.mjs'
+import './reference-motion-ui.mjs'
+import './cinematic-studio-ui.mjs'
 import { setupManagement } from './management-ui.mjs'
 const $ = id => document.getElementById(id)
 const draft = $('draft'), ghost = $('ghost'), status = $('status'), provider = $('provider'), preview = $('preview'), candidate = $('candidate')
@@ -137,6 +139,23 @@ async function post(path,payload) {
   if(!response.ok)throw new Error(result.error||'Ghost request failed.')
   return result
 }
+$('cinematic-generate').addEventListener('click',async()=>{
+ if(running||statusBusy||editorEnding||!config)return
+ const concept=$('cinematic-concept'),plans=$('cinematic-plans'),feedback=$('cinematic-generation-status'),button=$('cinematic-generate'),consent=$('cinematic-consent')
+ if(!consent.checked||!config.providers[provider.value]){feedback.textContent='Select a configured provider and confirm transmission first.';return}
+ const original=concept.value,previous=plans.value,count=Number($('cinematic-count').value),primary=provider.value
+ running=true;button.disabled=true;sync();feedback.textContent='Requesting structured motion plans from '+primary+'…'
+ let edited=false
+ const changed=()=>{edited=true}
+ concept.addEventListener('input',changed);plans.addEventListener('input',changed)
+ try{
+  const result=await post('/cinematic/generate',{concept:original,count,primary,chatgptModel:model.value,consent:true})
+  if(edited||concept.value!==original||plans.value!==previous){feedback.textContent='Inputs changed; generated plans were not applied.';return}
+  plans.value=JSON.stringify(result.plans,null,2);plans.dispatchEvent(new Event('input'))
+  feedback.textContent='Validated plans received from '+result.provider+'. Render and inspect before selecting; no project files changed.'
+ }catch(e){feedback.textContent=e.message}
+ finally{concept.removeEventListener('input',changed);plans.removeEventListener('input',changed);consent.checked=false;running=false;button.disabled=false;await loadConfig().catch(()=>{});sync()}
+})
 $('login').addEventListener('click',async()=>{
   if(authBusy||running||statusBusy||config?.account?.active!==null||['pending','exchanging'].includes(config?.account?.status))return
   authBusy=true;$('login').disabled=true

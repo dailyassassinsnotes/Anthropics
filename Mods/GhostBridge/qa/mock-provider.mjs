@@ -1,3 +1,4 @@
+import {examplePlans} from '../cinematic-plans.mjs'
 // Loaded only by the QA child process. No outbound network or real credentials.
 globalThis.fetch=async(url,options={})=>{
   if(url==='https://api.openai.com/v1/models')return Response.json({data:[{id:'qa-model'},{id:'qa-second'}]})
@@ -9,6 +10,6 @@ globalThis.fetch=async(url,options={})=>{
   const input=JSON.parse(body.input??body.messages[0].content)
   if(input.draft==='provider failure')return new Response('',{status:401})
   if(input.draft==='slow draft')await new Promise(r=>setTimeout(r,1000))
-  const wire='<prompt>Improved: '+input.draft+'</prompt><notes>QA fixture only.</notes>'
+  const wire=input.operation==='cinematic-plans'?JSON.stringify(examplePlans):'<prompt>Improved: '+input.draft+'</prompt><notes>QA fixture only.</notes>'
   return url.includes('openai.com')?Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:wire}]}]},{headers:{'x-ratelimit-remaining-requests':'7','x-ratelimit-remaining-tokens':'4000'}}):Response.json({stop_reason:'end_turn',content:[{type:'text',text:wire}]})
 }

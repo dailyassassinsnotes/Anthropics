@@ -584,6 +584,16 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review"
+    },
+    {
+      "repo": "finktheartist/sakuga-vfx",
+      "branch": "HEAD",
+      "sha": "7528b254aad27dbb60273ad37961457139da6680",
+      "principle": "Observe original cinematic interaction, temporal composition, procedural effects and component contracts; independently implement methods with evidence and preserve license notices for any authorized reuse.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review"
     }
   ],
   "lastObserved": "2026-12-16",

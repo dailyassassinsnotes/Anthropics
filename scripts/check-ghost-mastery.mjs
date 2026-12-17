@@ -21,8 +21,8 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 62)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 62)
+assert.equal(upstream.sources.length, 63)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 63)
 assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 11)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
@@ -211,21 +211,16 @@ for(const r of unslop.adaptations){
  assert.ok(evaluation.cases.some(c=>c.id===r.fixture))
 }
 
-const referenceRoot='Mods/GhostPrompts/research/reference-library/'
-const referenceManifest=JSON.parse(read(referenceRoot+'manifest.json'))
-assert.equal(referenceManifest.status,'partial-coverage')
-const [skillIndex,designIndex]=referenceManifest.sources
-const indexRows=skillIndex.shards.flatMap(s=>{const rows=JSON.parse(read(referenceRoot+s.file));assert.equal(rows.length,s.rows);return rows})
-assert.equal(indexRows.length,skillIndex.rows)
-assert.equal(new Set(indexRows.map(r=>r[2])).size,skillIndex.uniqueUrls)
-assert.equal(new Set(indexRows.map(r=>r[0])).size,indexRows.length)
-for(const r of indexRows){assert.ok(Number.isInteger(r[0])&&r[0]>0&&typeof r[1]==='string'&&/^https?:\/\//.test(r[2]))}
-const designRows=JSON.parse(read(referenceRoot+designIndex.file))
-assert.equal(designRows.websiteLinks.length,designIndex.websiteLinks)
-assert.equal(designRows.repositoryFiles.length,designIndex.repositoryFiles)
-assert.equal(new Set(designRows.repositoryFiles.map(r=>r[0])).size,designIndex.repositoryFiles)
-for(const r of designRows.repositoryFiles){assert.match(r[0],/^design-md\/[^/]+\/DESIGN\.md$/);assert.match(r[1],/^[a-f0-9]{40}$/);assert.ok(Number.isInteger(r[2])&&r[2]>0)}
-for(const src of referenceManifest.sources){assert.ok(upstream.sources.some(s=>s.repo===src.repo&&s.sha===src.revision&&s.reviewMode==='metadata-only'));assert.equal(src.entryState,'indexed-only')}
+// Catalog snapshot retired to the upstream watch: pins stay watched, notices and card provenance stay local.
+const catalogProvenance=JSON.parse(read('Mods/GhostPrompts/research/catalog-provenance.json'))
+assert.equal(catalogProvenance.status,'retired-to-upstream-watch')
+assert.ok(!fs.existsSync(fileURLToPath(new URL('Mods/GhostPrompts/research/reference-library', root))))
+assert.ok(read('Mods/GhostPrompts/research/'+catalogProvenance.notices).includes('MIT License'))
+for(const src of catalogProvenance.sources){assert.ok(upstream.sources.some(s=>s.repo===src.repo&&s.sha===src.revision&&s.reviewMode==='metadata-only'));assert.equal(src.entryState,'indexed-only')}
+const watchedSites=JSON.parse(read('Mods/GhostPrompts/research/website-sources.json')).sources.map(s=>s.url)
+for(const r of catalogProvenance.additionalWebsiteReview)assert.ok(watchedSites.includes(r.source))
+assert.equal(catalogProvenance.cards.provenance.length,catalogProvenance.cards.count)
+const referenceManifest=catalogProvenance
 
 const referenceIndex=JSON.parse(read('Mods/GhostCodex/skills/ghost/references/reference-index.json'))
 const compiledReferenceCards=JSON.parse(read('Mods/GhostBridge/mastery-router.mjs').match(/const referenceCards = (.+)\n/)[1])

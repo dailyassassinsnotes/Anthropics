@@ -107,6 +107,13 @@
       "enabled": false,
       "mode": "manual-review-only",
       "note": "Public research registration; automated endpoint trust review pending."
+    },
+    {
+      "id": "sakuga-vfx-demo",
+      "url": "https://sakuga-vfx.vercel.app/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Reference demo; no automated network access until trust policy review."
     }
   ]
 }

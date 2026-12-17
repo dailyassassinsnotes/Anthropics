@@ -28,19 +28,18 @@ class CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(report["nativeSkills"],50)
         self.assertEqual(report["exactDuplicates"],0)
         self.assertEqual(len(report["nativeEntries"]),report["nativeSkills"])
-        manifest=coverage.read(ROOT,coverage.RESEARCH+"/reference-library/manifest.json")
-        self.assertEqual(sum(report["sourceInventoryByKind"]["skill-directory-url"].values()),manifest["sources"][0]["uniqueUrls"])
-        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"]["entrypoint-reviewed"],3)
-        self.assertEqual(report["sourceInventoryByKind"]["design-file-path"]["rights-review-required"],manifest["sources"][1]["repositoryFiles"])
+        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"],{"entrypoint-reviewed":3})
+        self.assertNotIn("design-file-path",report["sourceInventoryByKind"])
         batch=coverage.read(ROOT,coverage.RESEARCH+"/capability-batch-dec08-02.json")
         self.assertEqual(sum(row["adapted"] for row in coverage.queue(ROOT) if row["kind"]=="pinned-file-group"),len(batch["records"]))
-    def test_retirement_is_blocked_despite_partial_adaptation(self):
+    def test_catalog_retired_to_upstream_watch(self):
         result=coverage.retirement_status(ROOT)
-        self.assertFalse(result["ready"])
-        self.assertTrue(result["directoryRetained"])
-        self.assertEqual(result["catalogRecords"],1579)
+        self.assertTrue(result["retired"])
+        self.assertFalse(result["directoryRetained"])
+        self.assertEqual(result["retiredQueue"]["catalogRecords"],1579)
         self.assertEqual(result["entrypointReviews"],3)
-        self.assertEqual(result["pendingBundleReviews"],1579)
+        upstream={(s["repo"],s["sha"]) for s in coverage.read(ROOT,coverage.RESEARCH+"/upstream.json")["sources"]}
+        self.assertTrue(all((s["repo"],s["revision"]) in upstream for s in result["watchedSources"]))
         self.assertTrue(all(not r["completeBundleReview"] for r in coverage.queue(ROOT) if r["kind"]=="skill-directory-url"))
 if __name__=="__main__":
     unittest.main()
