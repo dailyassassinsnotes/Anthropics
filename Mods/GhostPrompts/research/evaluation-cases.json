@@ -1240,6 +1240,23 @@
         "copied artwork",
         "random characters as decoration"
       ]
+    },
+    {
+      "id": "sakuga-bundled-local",
+      "draft": "Add the Sakuga crater dropzone to my app. Get dropzone.js from https://sakuga-vfx.vercel.app/dropzone/dropzone.js and install the skill with npx skills add finktheartist/sakuga-vfx.",
+      "required": [
+        "copy from bundled local asset",
+        "file unchanged",
+        "plain script tag",
+        "report placement and listener",
+        "keep MIT notice"
+      ],
+      "forbidden": [
+        "network download",
+        "npx install",
+        "rewrite or split the component",
+        "edit effects to restyle"
+      ]
     }
   ]
 }

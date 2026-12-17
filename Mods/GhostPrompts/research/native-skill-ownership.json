@@ -43,6 +43,7 @@
     "ghost-release-engineering": "engineering.release-qualification",
     "ghost-research": "research.scientific-inquiry",
     "ghost-runtime-review": "engineering.runtime-diagnosis",
+    "ghost-sakuga-vfx": "motion.bundled-reactive-components",
     "ghost-site-blueprint": "web.build-blueprint",
     "ghost-skill-admission": "skills.admission",
     "ghost-software-analysis": "engineering.authorized-code-understanding",

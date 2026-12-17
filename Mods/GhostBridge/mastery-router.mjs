@@ -1,4 +1,5 @@
 const routes = [
+  ["sakuga-components", "sakuga-[a-z]|sakuga vfx|sakuga-vfx|sakuga component|komponen sakuga", ["BUNDLED SAKUGA VFX COMPONENTS","REFERENCE DRIVEN CINEMATIC FIDELITY"]],
   ["reference-cinematic", "sakuga|cinematic interaction|procedural vfx|reference fidelity|reference motion|motion dna|animasi referensi|website referensi|efek sinematik", ["LAYERED CINEMATIC MOTION PLAN GENERATION","REFERENCE DRIVEN CINEMATIC FIDELITY","REFERENCE LED VISUAL AND INTERACTION SPECIFICATION","MOTION SYSTEM AND SHOT CONTINUITY"]],
   ["theme-migration", "theme migration|brand role|theme change|font fallback|migrasi tema|ganti tema", ["APPROVED THEME AND BRAND ROLE MIGRATION","PRODUCT DESIGN SYSTEMS"]],
   ["browser-readiness", "browser readiness|playwright|webapp testing|test local web|readiness contract|uji browser", ["BROWSER READINESS AND OWNED PROCESS LIFECYCLE","ISOLATED BROWSER EVIDENCE AND INTERACTION REVIEW"]],
