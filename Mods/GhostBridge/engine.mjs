@@ -1,4 +1,3 @@
-import {createCinematicSelection} from './cinematic-plans.mjs'
 import { completedResponse } from './siwc.mjs'
 import { readFileSync } from 'node:fs'
 import { masteryHint, compileMastery, referenceHint } from './mastery-router.mjs'
@@ -115,6 +114,7 @@ export async function generateCinematicPlans(payload,config,fetcher=fetch,observ
  if(!['openai','anthropic','chatgpt'].includes(primary))throw new GhostError('Choose a supported provider.')
  if(typeof concept!=='string'||!concept.trim()||concept.length>8000||!Number.isInteger(count)||count<2||count>6)throw new GhostError('Supply a concept and 2–6 candidates.')
  if(containsSecret(concept,config))throw new GhostError('A likely secret was detected. Remove it before sending.')
+ const {createCinematicSelection}=await import('./cinematic-plans.mjs')
  const decode=text=>{
   if(typeof text!=='string'||text.length>50000||containsSecret(text,config))throw new GhostError('Provider returned unsafe or oversized motion plans.')
   try{
