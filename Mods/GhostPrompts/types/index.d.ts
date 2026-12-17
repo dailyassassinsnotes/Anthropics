@@ -21,6 +21,8 @@ export type GhostView = {
   requestSystem?: string
   /** Which model request of the run that is: 1, or 2 after clarifying questions. */
   requestNo?: number
+  /** Which part of the system prompt preview the pane shows, from 0. */
+  systemPart?: number
 }
 
 export type GhostCrewRole =

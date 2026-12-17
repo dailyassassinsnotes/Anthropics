@@ -13,7 +13,8 @@ REGISTRY = Path(__file__).resolve().parents[1] / "Mods/GhostPrompts/research/web
 # a reviewed code change; adding a disabled record never enables network access.
 APPROVED_ENDPOINTS = frozenset((
     "https://officialskills.sh/", "https://getdesign.md/", "https://getdesign.md/license",
-    "https://wahooart.com/", "https://wahooart.com/en/artists/top100/"
+    "https://wahooart.com/", "https://wahooart.com/en/artists/top100/",
+    "https://sakuga-vfx.vercel.app/", "https://sakuga-vfx.vercel.app/gallery/"
 ))
 def load_sources(path=REGISTRY):
     config=json.loads(path.read_text(encoding="utf-8"))

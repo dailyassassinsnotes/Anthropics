@@ -24,6 +24,7 @@ import type { EngineInterface, Register, RenderSurface } from 'claude-code'
 import type { GhostView } from '../types'
 import { GHOST_BAND_SVG, GHOST_IDLE_SVG, GHOST_SLOT, GHOST_WORKING_SVG, GOLD } from './art'
 import { EMPTY_MESSAGE, GHOST_SYSTEM, WORKING_MESSAGE, fence, improve, makeRedactor } from './core'
+import { systemParts } from './system-parts'
 import type { Completion, GhostQuestion, Improved } from './core'
 import { hostUpdate } from './plugin-update'
 import {
@@ -211,7 +212,7 @@ async function askWith($: EngineInterface, q: GhostQuestion): Promise<string | u
 // never awaits this, and trouble showing it never holds the request up.
 async function showRequest($: EngineInterface, request: string, requestSystem: string): Promise<void> {
   try {
-    await update($, view, v => ({ ...v, request, requestSystem, requestNo: (v.requestNo ?? 0) + 1 }))
+    await update($, view, v => ({ ...v, request, requestSystem, systemPart: 0, requestNo: (v.requestNo ?? 0) + 1 }))
     await $.ui.open({ id: PANE, title: 'Ghost' })
   } catch {
     // a preview only: the request goes out either way
@@ -868,6 +869,8 @@ export const register: Register = on => {
     const v = await read($, view)
     const isWorking = v.phase === 'working'
     const result = v.result
+    const parts = systemParts(v.requestSystem ?? GHOST_SYSTEM)
+    const part = Math.min(Math.max(v.systemPart ?? 0, 0), parts.length - 1)
     return (
       <Box flexDirection="column" gap={1}>
         <Box flexDirection="row" columnGap={1} alignItems="center">
@@ -905,8 +908,22 @@ export const register: Register = on => {
           <Box flexDirection="column">
             <Text dimColor>{`Preview: request ${v.requestNo ?? 1} sent to the model (likely secrets hidden). Nothing waits on this.`}</Text>
             <Code source={v.request} wrap="wrap" />
-            <Text dimColor>Sent with it, Ghost's selected system prompt:</Text>
-            <Code source={v.requestSystem ?? GHOST_SYSTEM} wrap="wrap" />
+            <Text dimColor>
+              {parts.length > 1
+                ? `Sent with it, Ghost's selected system prompt (part ${part + 1} of ${parts.length}):`
+                : "Sent with it, Ghost's selected system prompt:"}
+            </Text>
+            <Code source={parts[part] ?? ''} wrap="wrap" />
+            {parts.length > 1 ? (
+              <Box flexDirection="row" columnGap={1}>
+                {part > 0 ? (
+                  <Button key="system-prev" label="Previous part" onPress={() => update($, view, x => ({ ...x, systemPart: part - 1 }))} />
+                ) : null}
+                {part < parts.length - 1 ? (
+                  <Button key="system-next" label="Next part" onPress={() => update($, view, x => ({ ...x, systemPart: part + 1 }))} />
+                ) : null}
+              </Box>
+            ) : null}
           </Box>
         ) : null}
         {!isWorking ? (

@@ -26,3 +26,4 @@ jobs:
       - run: node --check Mods/GhostBridge/server.mjs && node --check Mods/GhostBridge/app.mjs
       - run: python3 scripts/test-ghost-coverage-audit.py && python3 scripts/ghost-coverage-audit.py
       - run: python3 scripts/test-ghost-website-watch.py
+      - run: python3 scripts/test-ghost-genga-sync.py

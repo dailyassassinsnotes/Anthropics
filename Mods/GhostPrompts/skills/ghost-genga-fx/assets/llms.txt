@@ -1,0 +1,61 @@
+# Sakuga VFX
+
+> Ordinary UI controls that react like anime: squash and overshoot on springs, and drawn effects (smoke, impact bursts, 3D debris cubes, Itano contrails, slashes, splashes) with 38 brushed manga sound-effect words, on one canvas over the page. Each is one plain script that registers a custom element: no dependencies, no build step, no other files to fetch. MIT licensed.
+
+Live gallery: https://sakuga-vfx.vercel.app
+Source: https://github.com/finktheartist/sakuga-vfx
+
+## Drop-in components (30 standalone files)
+
+Each is one plain script that registers a custom element. Load it with a script tag, not as a module. Do not rewrite or split the file. Each file carries a copy of the shared v2 core with its own katakana words; the first one loaded initializes window.SakugaFX and the rest reuse it and register their words, so any mix shares one canvas and one loop.
+
+### New in v2 (19 components)
+- [Dropzone](https://sakuga-vfx.vercel.app/dropzone/dropzone.js): File dropzone with levitating 3D rocks (ゴゴゴゴ) and Yutapon crater slam (ドゴォン!!). `<sakuga-dropzone>`. Listen for `change` (`e.detail.name`). [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/dropzone/README.md)
+- [Command Palette](https://sakuga-vfx.vercel.app/command/command.js): ⌘K palette with focus lines (バシッ!), wrapping slash (スパッ!), and starburst execute (ドン!). `<sakuga-command>`. Listen for `execute` (`e.detail.item`). [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/command/README.md)
+- [AI Agent Status](https://sakuga-vfx.vercel.app/agent-status/agent-status.js): Status pill for idle/thinking/tool/streaming/done with aura, Kutsuna lightning, dry-brush stream, and sparkle done. `<sakuga-agent-status>`. Set `el.state` or call `el.runTurn()`; listen for `statechange`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/agent-status/README.md)
+- [Select](https://sakuga-vfx.vercel.app/select/select.js): Katana seam-slash dropdown (シュパッ!) with smear cascade (パタパタ) and smoke-ring snap (パチン!). `<sakuga-select>`. Pass `<option>` children; listen for `change`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/select/README.md)
+- [Pull-to-Refresh](https://sakuga-vfx.vercel.app/pull-refresh/pull-refresh.js): Elastic liquid pull card snapping back into surrounding liquid splash plumes (バシャッ!). `<sakuga-pull-refresh>`. Listen for `refresh`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/pull-refresh/README.md)
+- [Swipe Deck](https://sakuga-vfx.vercel.app/swipe-deck/swipe-deck.js): Draggable card deck with dry-brush smear fangs and wind ribbons (ヒュン!). `<sakuga-swipe-deck>`. Listen for `swipe` (`e.detail: dir, index, card`). [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/swipe-deck/README.md)
+- [Stepper](https://sakuga-vfx.vercel.app/stepper/stepper.js): Numeric counter launching digits on flat-lavender afterimage echoes (カチャッ!). `<sakuga-stepper value="4">`. Read `el.value`; listen for `change`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/stepper/README.md)
+- [Copy Pill](https://sakuga-vfx.vercel.app/copy/copy.js): Clipboard pill snapping into a 2-frame impact flash starburst (カシャッ!) and 3D cubes. `<sakuga-copy value="npm i sakuga-vfx">`. Listen for `copy`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/copy/README.md)
+- [Accordion](https://sakuga-vfx.vercel.app/accordion/accordion.js): Cape-whip folding accordion with twin curling wind ribbons (シュッ! / バサッ! / パチン!). `<sakuga-accordion heading="Tool trace · 3 steps">`. Listen for `toggle`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/accordion/README.md)
+- [Segmented Bar](https://sakuga-vfx.vercel.app/segmented/segmented.js): Flash-step segmented control with three Shunpo afterimages (シュンッ!) and brake dust (キュッ!). `<sakuga-segmented options="All,FX,Genga,UI">`. Listen for `change`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/segmented/README.md)
+- [AI Composer](https://sakuga-vfx.vercel.app/composer/composer.js): Prompt bar with key pulses (カタカタ) and rocket exhaust beam launch (ドーン!!). `<sakuga-composer placeholder="Ask anything...">`. Listen for `send`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/composer/README.md)
+- [OTP Combo](https://sakuga-vfx.vercel.app/otp/otp.js): 4-digit PIN/OTP input with escalating combo chain hits (カッ! / バチッ! / ドン!). `<sakuga-otp>`. Listen for `complete` (`e.detail.code`). [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/otp/README.md)
+- [Modal Dialog](https://sakuga-vfx.vercel.app/dialog/dialog.js): Sky-drop Yoshinari crater dialog (ヒュン! / ズドン!) with unified 3D blade zip-up dismiss (シュッ!). `<sakuga-dialog heading="Deploy release?">`. Call `el.open()`; listen for `open` and `close`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/dialog/README.md)
+- [Hold-to-Confirm](https://sakuga-vfx.vercel.app/hold-button/hold-button.js): Power-charge hold button with inward suction lines, 3D rocks (ギギギ...), stress cracks, and shatter burst (ズバァン!!). `<sakuga-hold-button label="Hold to deploy" done-label="Deployed">`. Listen for `confirm`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/hold-button/README.md)
+- [Combo Star Rating](https://sakuga-vfx.vercel.app/star-rating/star-rating.js): 5-star combo rating pill with wind-charge hover, Z-slash (シャキン!), and 5-star cross-nova gleam (キラァン!!). `<sakuga-star-rating>`. Read `el.value`; listen for `change`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/star-rating/README.md)
+- [Itano Notification Stack](https://sakuga-vfx.vercel.app/notify-stack/notify-stack.js): Toast stack with corkscrew contrail arrival (ヒュルル!) and triple-missile Clear All Yoshinari bursts (シュババ → ボンッ!!). `<sakuga-notify-stack>`. Call `el.incoming(text)` or `el.clearAll()`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/notify-stack/README.md)
+- [Ninja-Scroll Popover](https://sakuga-vfx.vercel.app/popover/popover.js): Action menu with outward seam puff (ポン), 60fps 3D cylindrical scroll unfurl (シュルル!), and S-curve roll-up O-ring cloud (シュッ!). `<sakuga-popover label="Actions">`. Listen for `action` and `toggle`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/popover/README.md)
+- [Mecha-Lock Sortable](https://sakuga-vfx.vercel.app/sortable/sortable.js): Direct pointer drag-and-drop sortable list (+ Arrow keys) with 3D lift (フワッ), hot-pink target brackets, hop-smear ribbons, and twin exhaust lock slam (ガチャン!!). `<sakuga-sortable>`. Listen for `reorder`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/sortable/README.md)
+- [Overdrive Dial](https://sakuga-vfx.vercel.app/dial/dial.js): Draggable tachometer dial with progressive needle shake & live sparks/lightning as RPM climbs (ビュン! → ブォン!!), big Overdrive burst (ドドド!!), and roaring redline shake at MAX. `<sakuga-dial value="0.4">`. Listen for `change`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/dial/README.md)
+
+### Classic collection (11 files / 12 controls)
+- [Button](https://sakuga-vfx.vercel.app/button/button.js): Impact-frame button with clouds, ドン!, and `el.done()` check. `<sakuga-button>`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/button/README.md)
+- [Toggle](https://sakuga-vfx.vercel.app/toggle/toggle.js): 43 painted-frame switch with smear and splash. `<sakuga-toggle label="Notifications">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/toggle/README.md)
+- [Slider](https://sakuga-vfx.vercel.app/slider/slider.js): Spring teardrop thumb with cumulus drag trail and release crescent. `<sakuga-slider value="30" label="Volume">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/slider/README.md)
+- [Checkbox](https://sakuga-vfx.vercel.app/checkbox/checkbox.js): Slashing crescents, crystals, tick draw, dotted ズザッ. `<sakuga-checkbox>Remember me</sakuga-checkbox>`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/checkbox/README.md)
+- [Radio](https://sakuga-vfx.vercel.app/radio/radio.js): Spring dot, wedges, puffs, hollow ポン. `<sakuga-radio label="Plan">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/radio/README.md)
+- [Input](https://sakuga-vfx.vercel.app/input/input.js): Caret dust puff on every keystroke. `<sakuga-input label="Name">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/input/README.md)
+- [Tabs](https://sakuga-vfx.vercel.app/tabs/tabs.js): Stretching sliding active tab with wedges and puff. `<sakuga-tabs label="Sections">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/tabs/README.md)
+- [Progress](https://sakuga-vfx.vercel.app/progress/progress.js): Storm cloud leading edge, pebbles, ゴゴゴゴ, completion burst & ドン!. `<sakuga-progress label="Loading">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/progress/README.md)
+- [Rating](https://sakuga-vfx.vercel.app/rating/rating.js): Cascading 5-star pop with wedges, hollow ポン, and 5-star burst. `<sakuga-rating label="Rating">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/rating/README.md)
+- [Toast](https://sakuga-vfx.vercel.app/toast/toast.js): Smear-in notification landing in dust with ズザッ. `<sakuga-toast>`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/toast/README.md)
+- [Tooltip](https://sakuga-vfx.vercel.app/tooltip/tooltip.js): Speech-bubble hint with puffs and hollow カチッ. `<sakuga-tooltip text="Helpful hint!">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/tooltip/README.md)
+
+Install any one with the shadcn CLI: `npx shadcn add finktheartist/sakuga-vfx/NAME`. The file lands in `public/sakuga-vfx/`.
+
+Colours are `--sk-*` CSS variables; a page's own `:root` values win. Effects switch off for `prefers-reduced-motion`.
+
+## The skill
+
+- [sakuga-vfx skill](https://sakuga-vfx.vercel.app/skills/sakuga-vfx/SKILL.md): the workflow and rules these were made by. Install with `npx skills add finktheartist/sakuga-vfx`.
+- [core.js](https://sakuga-vfx.vercel.app/skills/sakuga-vfx/core.js): the shared v2 core (Spring, all v1 & v2 effects, all 38 traced katakana words, palette, custom-element base class).
+- [starter.html](https://sakuga-vfx.vercel.app/skills/sakuga-vfx/starter.html): the smallest whole example, a like button.
+- [look.mjs](https://sakuga-vfx.vercel.app/skills/sakuga-vfx/look.mjs): stops the clock, steps a reaction to chosen moments and saves the frames side by side.
+
+## How the art was made
+
+- [making-of/README.md](https://sakuga-vfx.vercel.app/making-of/README.md): how the lettering and the toggle's frames were generated, traced, aligned and packed.
+- [making-of/prompts.md](https://sakuga-vfx.vercel.app/making-of/prompts.md): every image prompt and setting, in order.
+- [making-of/lettering.html](https://sakuga-vfx.vercel.app/making-of/lettering.html): each sound-effect word from generated sprite to finished lettering.

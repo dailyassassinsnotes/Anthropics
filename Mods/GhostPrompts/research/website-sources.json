@@ -111,9 +111,16 @@
     {
       "id": "sakuga-vfx-demo",
       "url": "https://sakuga-vfx.vercel.app/",
-      "enabled": false,
-      "mode": "manual-review-only",
-      "note": "Reference demo; no automated network access until trust policy review."
+      "enabled": true,
+      "mode": "metadata-only",
+      "note": "Genga FX upstream site, reviewed endpoint; repository revisions re-bundle through ghost-genga-sync."
+    },
+    {
+      "id": "genga-fx-gallery",
+      "url": "https://sakuga-vfx.vercel.app/gallery/",
+      "enabled": true,
+      "mode": "metadata-only",
+      "note": "Genga FX upstream gallery."
     }
   ]
 }

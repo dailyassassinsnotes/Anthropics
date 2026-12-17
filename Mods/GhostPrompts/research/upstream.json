@@ -589,7 +589,7 @@
       "repo": "finktheartist/sakuga-vfx",
       "branch": "HEAD",
       "sha": "7528b254aad27dbb60273ad37961457139da6680",
-      "principle": "Observe original cinematic interaction, temporal composition, procedural effects and component contracts; independently implement methods with evidence and preserve license notices for any authorized reuse.",
+      "principle": "Bundled as Genga FX in skills/ghost-genga-fx/assets (MIT, license kept); no runtime dependency on the repository or website. The ghost-genga-sync workflow re-bundles each new revision with scripts/sync-genga-fx.py and opens a pull request; a person merges it.",
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",

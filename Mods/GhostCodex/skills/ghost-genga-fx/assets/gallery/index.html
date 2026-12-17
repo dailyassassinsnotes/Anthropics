@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sakuga VFX</title>
+<style>
+  :root { --page: #ffffff; --text: #1d1a4a; --mute: #8580b0; --line: #dcdaf0; --chip: #f4f3fc; --acc: #ff5fa8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--page); }
+  body { margin: 0; color: var(--text); background: var(--page); font: 500 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background .2s, color .2s; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 88px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 14px; }
+  h1 { margin: 0; font: italic 800 30px/1.1 "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; }
+  .lede { max-width: 680px; margin: 8px 0 0; color: var(--mute); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 999px; background: none; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: border-color .12s, background .12s, color .12s; }
+  .pill:hover { border-color: var(--text); }
+  .pill.active { border-color: var(--text); background: var(--text); color: #ffffff; }
+  :focus-visible { outline: 2.5px solid #ff5fa8; outline-offset: 3px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 0 0; }
+  .sec-head h2 { margin: 0; font: italic 800 18px/1.1 "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .sec-head span { font-size: 13px; color: var(--mute); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 16px; grid-auto-flow: dense; }
+  .card { display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--line); border-radius: 18px; }
+  .card.wide { grid-column: span 2; }
+  .card[hidden], .sec-head[hidden], .grid[hidden] { display: none; }
+  .card h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; padding: 14px 16px 0; font-size: 15px; font-weight: 700; }
+  .card h3 .tag { color: var(--mute); font-weight: 500; font-size: 13.5px; }
+  .card h3 .new { padding: 2px 7px; border-radius: 999px; background: #fff0f7; border: 1px solid #ffb8da; color: var(--acc); font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .card .how { margin: 3px 0 0; padding: 0 16px; color: var(--mute); font-size: 13px; }
+  .stage { flex: 1; display: grid; place-items: center; min-height: 230px; padding: 26px 16px; }
+  .card.tall .stage { min-height: 295px; padding: 30px 16px; }
+  .card.top .stage { align-items: start; padding-top: 38px; }
+  .said { min-height: 1.45em; margin: 0; padding: 0 16px; color: var(--mute); font-size: 13px; text-align: center; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 14px; border-top: 1.5px solid var(--line); margin-top: 10px; }
+  .acts .pill { height: 30px; font-size: 12.5px; }
+  .sfx-bar { margin-top: 16px; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; background: #fff; }
+  .sfx-bar[hidden] { display: none; }
+  .sfx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .sfx-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 6px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .12s, transform .12s; }
+  .sfx-chip:hover { border-color: var(--text); transform: translateY(-2px); }
+  .sfx-chip canvas { max-width: 96px; height: 44px; object-fit: contain; pointer-events: none; }
+  .sfx-chip span { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mute); }
+  .note { margin: 44px 0 0; color: var(--mute); font-size: 13px; }
+  .note code { padding: 1px 5px; border-radius: 5px; background: var(--chip); font-size: 12.5px; }
+  .toastwrap { position: relative; display: grid; justify-items: center; gap: 22px; }
+  @media (max-width: 680px) { .card.wide { grid-column: auto; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sakuga VFX</h1>
+      <p class="lede">Thirty-one ordinary controls that react like anime: squash and overshoot on springs, and drawn effects (smoke, impact bursts, 3D debris cubes, Itano contrails, splashes, slashes) with 38 brushed manga sound-effect words. Every control is a single zero-dependency file.</p>
+      <p class="links">
+        <a class="pill" href="https://github.com/finktheartist/sakuga-vfx" target="_blank" rel="noopener">The repo on GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill" href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist on X <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill" href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener">@finktheartist on Instagram <span aria-hidden="true">&#8599;</span></a>
+      </p>
+      <div class="filters" role="tablist" aria-label="Filter controls">
+        <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All (31)</button>
+        <button class="pill" type="button" data-filter="v2" role="tab" aria-selected="false">New in v2 (19)</button>
+        <button class="pill" type="button" data-filter="v1" role="tab" aria-selected="false">Classic (12)</button>
+        <button class="pill" type="button" data-filter="sfx" role="tab" aria-selected="false">Katakana SFX (38)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sec-head" data-sec="v2">
+    <h2>New in v2</h2>
+    <span>19 new anime-reactive controls with 32 newly brushed katakana SFX</span>
+  </div>
+  <main class="grid" id="grid-v2" data-sec="v2"></main>
+
+  <div class="sec-head" data-sec="v1">
+    <h2>Classic collection</h2>
+    <span>The original 12 drop-in controls</span>
+  </div>
+  <section class="grid" id="grid-v1" data-sec="v1"></section>
+
+  <div class="sec-head" data-sec="sfx">
+    <h2>Brushed &amp; Potrace-Traced Katakana SFX</h2>
+    <span>38 vector manga sound-effect words — tap any word to pop it live</span>
+  </div>
+  <section class="sfx-bar" data-sec="sfx">
+    <div class="sfx-grid" id="sfxGrid"></div>
+  </section>
+
+  <p class="note">Effects are drawn on one canvas over the page and switch off for <code>prefers-reduced-motion</code>. Every colour is a <code>--sk-*</code> variable you can override.</p>
+</div>
+
+<!-- Shared core + all 30 standalone custom elements -->
+<script src="../button/button.js"></script>
+<script src="../toggle/toggle.js"></script>
+<script src="../slider/slider.js"></script>
+<script src="../checkbox/checkbox.js"></script>
+<script src="../radio/radio.js"></script>
+<script src="../input/input.js"></script>
+<script src="../tabs/tabs.js"></script>
+<script src="../progress/progress.js"></script>
+<script src="../rating/rating.js"></script>
+<script src="../toast/toast.js"></script>
+<script src="../tooltip/tooltip.js"></script>
+
+<script src="../dropzone/dropzone.js"></script>
+<script src="../command/command.js"></script>
+<script src="../agent-status/agent-status.js"></script>
+<script src="../select/select.js"></script>
+<script src="../pull-refresh/pull-refresh.js"></script>
+<script src="../swipe-deck/swipe-deck.js"></script>
+<script src="../stepper/stepper.js"></script>
+<script src="../copy/copy.js"></script>
+<script src="../accordion/accordion.js"></script>
+<script src="../segmented/segmented.js"></script>
+<script src="../composer/composer.js"></script>
+<script src="../otp/otp.js"></script>
+<script src="../dialog/dialog.js"></script>
+<script src="../hold-button/hold-button.js"></script>
+<script src="../star-rating/star-rating.js"></script>
+<script src="../notify-stack/notify-stack.js"></script>
+<script src="../popover/popover.js"></script>
+<script src="../sortable/sortable.js"></script>
+<script src="../dial/dial.js"></script>
+
+<script>
+const REPO = 'finktheartist/sakuga-vfx';
+
+const V2_ITEMS = [
+  { id: 'dropzone', name: 'Crater Dropzone', tag: 'sakuga-dropzone', tall: true, how: 'Drag the sample chip (or drop any real file) onto the box.', html: '<sakuga-dropzone></sakuga-dropzone>' },
+  { id: 'command', name: 'Command Palette', tag: 'sakuga-command', tall: true, how: 'Click Open ⌘K (or press ⌘K), pick a row, and execute.', html: '<sakuga-command></sakuga-command>' },
+  { id: 'agent-status', name: 'AI Agent Status', tag: 'sakuga-agent-status', how: 'Tap any state or hit Run turn ▶.', html: '<sakuga-agent-status></sakuga-agent-status>' },
+  { id: 'select', name: 'Katana Select', tag: 'sakuga-select', tall: true, top: true, how: 'Click to slice the seam open, then pick an option.', html: '<sakuga-select placeholder="Choose model"><option value="flash">Flash</option><option value="pro">Pro</option><option value="ultra">Ultra</option></sakuga-select>' },
+  { id: 'pull-refresh', name: 'Liquid Pull-to-Refresh', tag: 'sakuga-pull-refresh', tall: true, top: true, how: 'Drag the Feed card downward and release.', html: '<sakuga-pull-refresh></sakuga-pull-refresh>' },
+  { id: 'swipe-deck', name: 'Wind-Smear Swipe Deck', tag: 'sakuga-swipe-deck', how: 'Drag or flick cards left or right.', html: '<sakuga-swipe-deck></sakuga-swipe-deck>' },
+  { id: 'stepper', name: 'Kinetic Stepper', tag: 'sakuga-stepper', how: 'Tap − or + (or use Arrow keys) to roll digits.', html: '<sakuga-stepper value="4"></sakuga-stepper>' },
+  { id: 'copy', name: 'Impact Copy Pill', tag: 'sakuga-copy', how: 'Click to snap a 2-frame impact flash and copy.', html: '<sakuga-copy value="npm i sakuga-vfx"></sakuga-copy>' },
+  { id: 'accordion', name: 'Cape-Whip Accordion', tag: 'sakuga-accordion', tall: true, top: true, how: 'Click to crack open with curling wind ribbons.', html: '<sakuga-accordion heading="Tool trace · 3 steps"></sakuga-accordion>' },
+  { id: 'segmented', name: 'Flash-Step Segmented Bar', tag: 'sakuga-segmented', how: 'Click any tab to Shunpo dash and skid-brake.', html: '<sakuga-segmented options="All,FX,Genga,UI"></sakuga-segmented>' },
+  { id: 'composer', name: 'Beam-Launch Composer', tag: 'sakuga-composer', tall: true, how: 'Type for key pulses, then hit Enter or ↑ to rocket launch.', html: '<sakuga-composer placeholder="Ask anything..."></sakuga-composer>' },
+  { id: 'otp', name: 'Combo-Chain OTP', tag: 'sakuga-otp', how: 'Type 4 digits or hit Simulate combo for a 4-hit finisher.', html: '<sakuga-otp></sakuga-otp>' },
+  { id: 'dialog', name: 'Ground-Slam Dialog', tag: 'sakuga-dialog', tall: true, how: 'Click Open Dialog for a sky-drop crater slam & blade zip-up.', html: '<sakuga-dialog heading="Deploy release?"></sakuga-dialog>' },
+  { id: 'hold-button', name: 'Power-Charge Hold', tag: 'sakuga-hold-button', how: 'Press & hold (or simulate) until the button shatters.', html: '<sakuga-hold-button label="Hold to deploy" done-label="Deployed"></sakuga-hold-button>' },
+  { id: 'star-rating', name: 'Combo-Slash Star Rating', tag: 'sakuga-star-rating', how: 'Hover to wind-charge, then click 5 for Z-slash + cross-nova.', html: '<sakuga-star-rating></sakuga-star-rating>' },
+  { id: 'notify-stack', name: 'Itano Notification Stack', tag: 'sakuga-notify-stack', tall: true, how: 'Click + Incoming, dismiss a toast, or hit Clear all.', html: '<sakuga-notify-stack></sakuga-notify-stack>' },
+  { id: 'popover', name: 'Ninja-Scroll Popover', tag: 'sakuga-popover', tall: true, top: true, how: 'Click Actions ▾ to unfurl and roll back into a smoke ring.', html: '<sakuga-popover label="Actions"></sakuga-popover>' },
+  { id: 'sortable', name: 'Mecha-Lock Sortable List', tag: 'sakuga-sortable', tall: true, how: 'Grab & drag any row to sort (or use Arrow keys / Demo swap).', html: '<sakuga-sortable></sakuga-sortable>' },
+  { id: 'dial', name: 'Overdrive Tachometer Dial', tag: 'sakuga-dial', tall: true, how: 'Drag the dial up toward 2.0 MAX or hit Overdrive ▶.', html: '<sakuga-dial value="0.4"></sakuga-dial>' },
+];
+
+const V1_ITEMS = [
+  { id: 'button', name: 'Primary button', tag: 'sakuga-button', how: 'Click it.', html: '<sakuga-button data-demo="primary">Confirm</sakuga-button>' },
+  { id: 'button', name: 'Secondary button', tag: 'sakuga-button', how: 'Click it.', html: '<sakuga-button variant="secondary">Cancel</sakuga-button>' },
+  { id: 'toggle', name: 'Toggle', tag: 'sakuga-toggle', how: 'Flip it, then flip it back.', html: '<sakuga-toggle label="Notifications"></sakuga-toggle>' },
+  { id: 'slider', name: 'Slider', tag: 'sakuga-slider', how: 'Drag it fast, and let go while it is moving.', html: '<sakuga-slider value="30" label="Volume"></sakuga-slider>' },
+  { id: 'checkbox', name: 'Checkbox', tag: 'sakuga-checkbox', how: 'Tick it.', html: '<sakuga-checkbox>Remember me</sakuga-checkbox>' },
+  { id: 'radio', name: 'Radio', tag: 'sakuga-radio', how: 'Pick the other one.', html: '<sakuga-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></sakuga-radio>' },
+  { id: 'input', name: 'Text input', tag: 'sakuga-input', how: 'Click it and type.', html: '<sakuga-input label="Text" placeholder="Type something"></sakuga-input>' },
+  { id: 'tabs', name: 'Tabs', tag: 'sakuga-tabs', how: 'Pick another tab, or use the arrow keys.', html: '<sakuga-tabs label="Sections"><option>Home</option><option>Profile</option><option>Settings</option></sakuga-tabs>' },
+  { id: 'progress', name: 'Progress', tag: 'sakuga-progress', how: 'It plays a load by itself, in surges. Click it to start again.', html: '<sakuga-progress demo label="Loading"></sakuga-progress>', wide: true },
+  { id: 'rating', name: 'Rating', tag: 'sakuga-rating', how: 'Give it five.', html: '<sakuga-rating label="Rating"></sakuga-rating>' },
+  { id: 'toast', name: 'Toast', tag: 'sakuga-toast', how: 'Press Save.', html: '<div class="toastwrap"><sakuga-button variant="secondary" data-demo="save">Save</sakuga-button><sakuga-toast></sakuga-toast></div>' },
+  { id: 'tooltip', name: 'Tooltip', tag: 'sakuga-tooltip', how: 'Hover, focus or tap the button.', html: '<sakuga-tooltip text="Helpful hint!"></sakuga-tooltip>' },
+];
+
+const WIRE = {
+  button: ['Use <sakuga-button>Confirm</sakuga-button> where my main button is, and <sakuga-button variant="secondary">Cancel</sakuga-button> for a quieter one. The text inside is the label.',
+    'Listen for click on the element as usual. For a submit button inside a form, add type="submit". The disabled attribute works like a button\'s.',
+    'When the action has actually succeeded, call el.done() to land a check on the button. Do not call it for a failure.'],
+  toggle: ['Use <sakuga-toggle label="..."></sakuga-toggle> where my switch is. The label is what a screen reader hears, so name the setting.',
+    'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox (value "on", or the value attribute).',
+    'Setting el.checked from code jumps to the end without the animation; only a person flipping it plays it. The drawing is bigger than the switch, so the element keeps a margin around it for the splash.'],
+  slider: ['Use <sakuga-slider value="30" label="..."></sakuga-slider> where my slider is. min, max, step and unit (shown after the number, "%" by default) work as attributes.',
+    'Read el.value. It fires input while it moves and change when it is let go. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --sk-slider-width CSS variable to change that. It keeps 30 pixels above it for the value bubble.'],
+  checkbox: ['Use <sakuga-checkbox>Remember me</sakuga-checkbox>. The text inside is the label.', 'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox.'],
+  radio: ['List the choices as <option>s inside it: <sakuga-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></sakuga-radio>. The label is what a screen reader hears for the group.',
+    'Read el.value and listen for change. With a name attribute it is sent with its form.'],
+  input: ['Use <sakuga-input label="..." placeholder="..."></sakuga-input> where my text field is. type can be text, email, search, url, tel or password.',
+    'Read and set el.value. It fires input and change like a text input. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --sk-input-width CSS variable to change that.'],
+  tabs: ['List the tabs as <option>s inside it: <sakuga-tabs label="..."><option value="home">Home</option>...</sakuga-tabs>.',
+    'It only draws the tabs. Listen for change (e.detail has index, value and label) and show the matching panel yourself. el.selected is the index; setting it moves the tab without the landing effects.'],
+  progress: ['Put <sakuga-progress label="..."></sakuga-progress> where my progress bar is. The label is what a screen reader hears, so say what is loading.',
+    'Wire it to my real task: call el.set(n) with progress from 0 to 1 as often as it changes. The bar eases toward the number, so a jump is still ridden. el.set(n, true) goes straight there.',
+    'Listen for the "sakuga:done" event and move on from there. It fires once, when the bar itself reaches the end, a moment after my task finishes. el.reset() puts it back to 0.',
+    'With the demo attribute it plays a pretend load on a loop. Do not ship it with that attribute.',
+    'It is 280 pixels wide (set --sk-progress-width to change it) and keeps 70 pixels above the bar for the cloud and about 110 below for the ground and the percentage.'],
+  rating: ['Use <sakuga-rating label="..."></sakuga-rating>.', 'Read el.value (0 to 5) and listen for change. Clicking the lit star again clears it. With a name attribute it is sent with its form.'],
+  toast: ['Put <sakuga-toast></sakuga-toast> where my toasts should appear, and call el.show("Saved") when there is something to say. It is a status region, so the message is read out.',
+    'It stays for the duration attribute (2.6 seconds by default), or until el.hide(). It has a close button.',
+    'The element keeps its place on the page while the toast is hidden. Position it yourself, for example position: fixed; left: 24px; bottom: 24px.'],
+  tooltip: ['Use <sakuga-tooltip text="..." label="..."></sakuga-tooltip> next to the thing it explains. text is the hint; label is what a screen reader calls the button ("Help" by default).',
+    'It opens on hover, focus and tap, and Escape closes it. Whatever is inside the element replaces the "?" on the button.'],
+  dropzone: ['Use <sakuga-dropzone></sakuga-dropzone> where my file drop box sits.', 'Listen for change (e.detail.name has the dropped filename).'],
+  command: ['Use <sakuga-command></sakuga-command> for the ⌘K command palette.', 'Listen for execute (e.detail.item) to run the picked command.'],
+  'agent-status': ['Use <sakuga-agent-status></sakuga-agent-status> where my AI status pill sits.', 'Set el.state ("idle" | "thinking" | "tool" | "streaming" | "done") or call el.runTurn(), and listen for statechange.'],
+  select: ['List choices as <option>s inside <sakuga-select placeholder="Choose model">...</sakuga-select>.', 'Read el.value and listen for change (e.detail.value).'],
+  'pull-refresh': ['Use <sakuga-pull-refresh></sakuga-pull-refresh> above my feed.', 'Listen for refresh (e.detail.count) to trigger a reload.'],
+  'swipe-deck': ['Use <sakuga-swipe-deck></sakuga-swipe-deck> for a swipeable deck.', 'Listen for swipe (e.detail has dir, index and card).'],
+  stepper: ['Use <sakuga-stepper value="4" min="0" max="99"></sakuga-stepper>.', 'Read el.value and listen for change (e.detail has value and prev).'],
+  copy: ['Use <sakuga-copy value="npm i sakuga-vfx"></sakuga-copy> for one-click copy.', 'Listen for copy (e.detail.value).'],
+  accordion: ['Use <sakuga-accordion heading="Tool trace · 3 steps"></sakuga-accordion>.', 'Listen for toggle (e.detail.open) or toggle the open attribute.'],
+  segmented: ['Use <sakuga-segmented options="All,FX,Genga,UI"></sakuga-segmented>.', 'Listen for change (e.detail has index and value).'],
+  composer: ['Use <sakuga-composer placeholder="Ask anything..."></sakuga-composer>.', 'Listen for send (e.detail.text) when the user submits.'],
+  otp: ['Use <sakuga-otp></sakuga-otp> for a 4-digit PIN/OTP code.', 'Listen for complete (e.detail.code) once all four digits are entered.'],
+  dialog: ['Use <sakuga-dialog heading="Deploy release?"></sakuga-dialog>.', 'Call el.open() or click the trigger, and listen for open and close (e.detail.reason).'],
+  'hold-button': ['Use <sakuga-hold-button label="Hold to deploy" done-label="Deployed"></sakuga-hold-button>.', 'Listen for confirm, which fires only after a full hold charge.'],
+  'star-rating': ['Use <sakuga-star-rating></sakuga-star-rating> for combo-slash 5-star ratings.', 'Read el.value (0 to 5) and listen for change (e.detail.value).'],
+  'notify-stack': ['Use <sakuga-notify-stack></sakuga-notify-stack> for stacked toast alerts.', 'Call el.incoming("Build passed") to fly in a toast, or el.clearAll() to launch them all.'],
+  popover: ['Use <sakuga-popover label="Actions"></sakuga-popover> for an action menu.', 'Listen for action (e.detail.action) and toggle (e.detail.open).'],
+  sortable: ['Use <sakuga-sortable></sakuga-sortable> for direct drag-and-drop sorting (plus Arrow keys).', 'Listen for reorder (e.detail has items, from and to).'],
+  dial: ['Use <sakuga-dial value="0.4"></sakuga-dial> for an overdrive dial (0 to 2).', 'Read/set el.value, call el.simulateOverdrive(), and listen for change (e.detail.value).'],
+};
+
+const SKILL = { url: new URL('../skills/sakuga-vfx/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
+const fileUrl = (id) => new URL(`../${id}/${id}.js`, location.href).href;
+const makePrompt = (it) => [
+  `Add the Sakuga ${it.name.toLowerCase()} to my app. It is a single JavaScript file with no dependencies that defines a <${it.tag}> element.`,
+  `1. Get the file from ${fileUrl(it.id)} and save it in my project as ${it.id}.js. Do not rewrite it or split it up.`,
+  `2. Load it with a plain script tag (not type="module").`,
+  ...WIRE[it.id].map((l, i) => `${i + 3}. ${l}`),
+  `${WIRE[it.id].length + 3}. Its effects are drawn on one fixed canvas over the page, so they can fly outside the control. They switch off for prefers-reduced-motion. Its colours are --sk-* CSS variables.`,
+  `When you are done, show me where you put it and what listens to it. If something about it needs to look different, tell me instead of editing the effects.`,
+  ``,
+  `These components were made with my sakuga-vfx skill: ${SKILL.url}`,
+  `If you can install skills, install it with: ${SKILL.install}`,
+  `Read it before you start. For this job, follow its "Wire it in" and "Check it" sections. If I later ask you to change how it reacts, or to make another control in the same style, use the whole skill.`,
+].join('\n');
+
+function mountItems(list, container, isNew) {
+  for (const it of list) {
+    const card = document.createElement('section');
+    card.className = 'card' + (it.wide ? ' wide' : '') + (it.tall ? ' tall' : '') + (it.top ? ' top' : '');
+    card.innerHTML = `<h3>${it.name}${isNew ? '<span class="new">New</span>' : ''}<span class="tag">&lt;${it.tag}&gt;</span></h3>
+      <p class="how">${it.how}</p>
+      <div class="stage">${it.html}</div>
+      <p class="said" aria-live="polite"></p>
+      <div class="acts"><a class="pill" href="../${it.id}/">Docs and demo</a><button class="pill" type="button" data-copy="cmd">Copy install</button><button class="pill" type="button" data-copy="prompt">Copy a prompt for your agent</button></div>`;
+    const said = card.querySelector('.said');
+    card.querySelector('[data-copy=cmd]').addEventListener('click', (e) => copy(`npx shadcn add ${REPO}/${it.id}`, e.currentTarget, said));
+    card.querySelector('[data-copy=prompt]').addEventListener('click', (e) => copy(makePrompt(it), e.currentTarget, said));
+    container.append(card);
+
+    const el = card.querySelector(it.tag), say = (t) => { said.textContent = t; };
+    if (it.tag === 'sakuga-button' && el.dataset.demo === 'primary') el.addEventListener('click', () => { say('Clicked'); setTimeout(() => el.done(), 760); });
+    else if (it.tag === 'sakuga-button') el.addEventListener('click', () => say('Clicked'));
+    else if (it.tag === 'sakuga-toast') card.querySelector('[data-demo=save]').addEventListener('click', () => el.show('Saved successfully!'));
+    else if (it.tag === 'sakuga-progress') el.addEventListener('sakuga:done', () => say('sakuga:done'));
+    else if (it.tag === 'sakuga-tabs') el.addEventListener('change', (e) => say(`Tab: ${e.detail.label}`));
+    else if (it.tag === 'sakuga-dropzone') el.addEventListener('change', (e) => say(`Dropped: ${e.detail?.name || 'file'}`));
+    else if (it.tag === 'sakuga-command') el.addEventListener('execute', (e) => say(`Executed: ${e.detail?.item?.label || e.detail?.item || 'command'}`));
+    else if (it.tag === 'sakuga-agent-status') el.addEventListener('statechange', (e) => say(`State: ${e.detail?.state}`));
+    else if (it.tag === 'sakuga-select') el.addEventListener('change', (e) => say(`Selected: ${e.detail?.value}`));
+    else if (it.tag === 'sakuga-pull-refresh') el.addEventListener('refresh', (e) => say(`Refreshed (#${e.detail?.count})`));
+    else if (it.tag === 'sakuga-swipe-deck') el.addEventListener('swipe', (e) => say(`Swiped ${e.detail?.dir > 0 ? 'right' : 'left'}`));
+    else if (it.tag === 'sakuga-copy') el.addEventListener('copy', (e) => say(`Copied: ${e.detail?.value}`));
+    else if (it.tag === 'sakuga-accordion') el.addEventListener('toggle', (e) => say(e.detail?.open ? 'Opened' : 'Closed'));
+    else if (it.tag === 'sakuga-segmented') el.addEventListener('change', (e) => say(`Active: ${e.detail?.value}`));
+    else if (it.tag === 'sakuga-composer') el.addEventListener('send', (e) => say(`Sent: ${e.detail?.text}`));
+    else if (it.tag === 'sakuga-otp') el.addEventListener('complete', (e) => say(`Verified: ${e.detail?.code}`));
+    else if (it.tag === 'sakuga-dialog') el.addEventListener('close', (e) => say(`Closed (${e.detail?.reason || 'dismiss'})`));
+    else if (it.tag === 'sakuga-hold-button') el.addEventListener('confirm', () => say('Confirmed!'));
+    else if (it.tag === 'sakuga-star-rating') el.addEventListener('change', (e) => say(`Rated: ${e.detail?.value} / 5`));
+    else if (it.tag === 'sakuga-notify-stack') el.addEventListener('clear', () => say('Cleared stack'));
+    else if (it.tag === 'sakuga-popover') el.addEventListener('action', (e) => say(`Action: ${e.detail?.action}`));
+    else if (it.tag === 'sakuga-sortable') el.addEventListener('reorder', (e) => say(`Order: ${(e.detail?.items || []).map((s) => s.slice(0, 2)).join(' → ')}`));
+    else if (it.tag === 'sakuga-dial') el.addEventListener('change', (e) => say(`Dial: ${Number(e.detail?.value ?? el.value).toFixed(1)}`));
+    else el.addEventListener('change', () => say(`change: ${it.tag === 'sakuga-toggle' || it.tag === 'sakuga-checkbox' ? (el.checked ? 'on' : 'off') : el.value}`));
+  }
+}
+
+mountItems(V2_ITEMS, document.getElementById('grid-v2'), true);
+mountItems(V1_ITEMS, document.getElementById('grid-v1'), false);
+
+// Render interactive 38-word Katakana SFX specimen bar (tap any word to pop it live!)
+(() => {
+  const fx = window.SakugaFX;
+  if (!fx) return;
+  const ALL_WORDS = [
+    ['dogon',    'ドゴォン!!', 'solid'],
+    ['bashi',    'バシッ!',    'solid'],
+    ['supa',     'スパッ!',    'dotted'],
+    ['bachi',    'バチッ!',    'solid'],
+    ['shubaba',  'シュババ',   'solid'],
+    ['kira',     'キラッ!',    'hollow'],
+    ['shupa',    'シュパッ!',  'solid'],
+    ['patapata', 'パタパタ',   'hollow'],
+    ['pachin',   'パチン!',    'solid'],
+    ['basha',    'バシャッ!',  'solid'],
+    ['hyun',     'ヒュン!',    'solid'],
+    ['kacha',    'カチャッ!',  'solid'],
+    ['kasha',    'カシャッ!',  'solid'],
+    ['basa',     'バサッ!',    'solid'],
+    ['shun',     'シュンッ!',  'solid'],
+    ['kyu',      'キュッ!',    'solid'],
+    ['katakata', 'カタカタ',   'solid'],
+    ['doon',     'ドーン!!',   'solid'],
+    ['ka',       'カッ!',      'solid'],
+    ['zudon',    'ズドン!',    'solid'],
+    ['gigigi',   'ギギギ...',  'solid'],
+    ['zubaan',   'ズバァン!!', 'solid'],
+    ['shakin',   'シャキン!',  'solid'],
+    ['kiraan',   'キラァン!!', 'solid'],
+    ['hyururu',  'ヒュルル!',  'solid'],
+    ['bon',      'ボンッ!!',   'solid'],
+    ['shururu',  'シュルル!',  'solid'],
+    ['fuwa',     'フワッ',     'solid'],
+    ['gachan',   'ガチャン!!', 'solid'],
+    ['byun',     'ビュン!',    'solid'],
+    ['buon',     'ブォン!!',   'solid'],
+    ['dododo',   'ドドド!!',   'solid'],
+    ['don',      'ドン!',      'solid'],
+    ['gogo',     'ゴゴゴゴ',   'solid'],
+    ['kachi',    'カチッ',     'hollow'],
+    ['pon',      'ポン',       'hollow'],
+    ['shu',      'シュッ',     'solid'],
+    ['zuza',     'ズザッ',     'dotted'],
+  ];
+  const grid = document.getElementById('sfxGrid');
+  for (const [id, jp, style] of ALL_WORDS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sfx-chip';
+    const opts = style === 'hollow' ? fx.hollow() : style === 'dotted' ? fx.dotted() : {};
+    const c = fx.paint(id, opts);
+    if (c) btn.append(c);
+    const lbl = document.createElement('span');
+    lbl.textContent = `${id} · ${jp}`;
+    btn.append(lbl);
+    btn.addEventListener('click', () => {
+      const pt = fx.at(btn, 0.5, 0.2);
+      fx.sfx(id, pt.x, pt.y - 26, { size: 118, ...opts });
+      fx.ticks(pt.x + 42, pt.y - 24, { dir: -0.6, n: 3, r: 4, len: 12 });
+    });
+    grid.append(btn);
+  }
+})();
+
+// Filter tabs (All / New in v2 / Classic / Katakana SFX)
+const filterBtns = [...document.querySelectorAll('[data-filter]')];
+filterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.filter;
+    filterBtns.forEach((b) => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+    document.querySelectorAll('[data-sec]').forEach((s) => {
+      s.hidden = mode !== 'all' && s.dataset.sec !== mode;
+    });
+  });
+});
+
+async function copy(text, btn, said) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  said.textContent = ok ? (btn.dataset.copy === 'cmd' ? 'Install command copied' : 'Prompt copied') : 'Could not copy here';
+}
+</script>
+</body>
+</html>

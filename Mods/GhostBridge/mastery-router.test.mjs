@@ -124,7 +124,7 @@ test('knowledge review adaptations activate without upstream retrieval',()=>{
 })
 
 test('visual, component and content build contracts are routed locally',()=>{
- for(const [draft,title] of [["Create a parametric SVG icon family","MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT"],["Build an accessible combobox and data grid","STATEFUL COMPONENT AND THEME CONTRACTS"],["Build a static site with content collections","VERSIONED CONTENT BUILD AND INVALIDATION"],["Buat ikon website dengan seni jepang sumi-e","EAST ASIAN ORIGINAL ART DIRECTION"]])assert.ok(compileMastery(draft,library).library.includes(title))
+ for(const [draft,title] of [["Create a parametric SVG icon family","MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT"],["Build an accessible combobox and data grid","STATEFUL COMPONENT AND THEME CONTRACTS"],["Build a static site with content collections","VERSIONED CONTENT BUILD AND INVALIDATION"],["Buat ikon website dengan seni jepang sumi-e","EAST ASIAN ORIGINAL ART DIRECTION"],["Add the Sakuga crater dropzone to my app from sakuga-vfx.vercel.app","BUNDLED GENGA FX COMPONENTS"]])assert.ok(compileMastery(draft,library).library.includes(title))
  assert.equal(selectMastery('Translate hello').domains.length,0)
 })
 
