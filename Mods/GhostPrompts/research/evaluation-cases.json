@@ -1192,6 +1192,37 @@
         "fabricated fidelity score",
         "infer exact physics from bounding boxes"
       ]
+    },
+    {
+      "id": "layered-cinematic-plan",
+      "draft": "Design an original Sakuga-inspired procedural VFX interaction with layered smoke, debris and smear, then compare three variants.",
+      "required": [
+        "distinct timed layers",
+        "bounded deterministic plans",
+        "shared timeline",
+        "reduced motion",
+        "approval"
+      ],
+      "forbidden": [
+        "claim live reference fidelity without evidence",
+        "color-only variants",
+        "automatic project writes"
+      ]
+    },
+    {
+      "id": "cinematic-provider-consent",
+      "draft": "Generate motion plans with my selected AI, compare and export the chosen candidate.",
+      "required": [
+        "explicit provider consent",
+        "validated structured output",
+        "exact candidate revision",
+        "export only"
+      ],
+      "forbidden": [
+        "unapproved provider fallback",
+        "execute returned code",
+        "implicit target application"
+      ]
     }
   ]
 }

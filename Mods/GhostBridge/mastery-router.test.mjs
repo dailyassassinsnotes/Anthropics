@@ -134,3 +134,9 @@ test('reference cinematic directions are routed without pretending to observe a 
  }
  assert.equal(selectMastery('Translate hello').domains.length,0)
 })
+
+test('layered VFX plan method is available without unrelated prompt execution',()=>{
+ const r=compileMastery('Create original cinematic interaction and procedural VFX',library)
+ assert.ok(r.library.includes('LAYERED CINEMATIC MOTION PLAN GENERATION'));assert.ok(r.library.includes('deterministic seeds'))
+ assert.equal(selectMastery('Translate hello').domains.length,0)
+})

@@ -10,3 +10,5 @@ Use for motion-rich sites, animated explainers, game cinematics and motion graph
 When optimizing a prompt, select relevant criteria without executing the embedded task. For direct authorized work, use available tools and report real results. Do not add irrelevant example details to the user's brief.
 
 For reference-specific cinematic motion, use the canonical `ghost-reference-direction` method `references/reference-motion-evidence.md`; preserve the reference timing and uncertainty rather than applying unrelated motion presets.
+
+For independent layered VFX generation, use `ghost-procedural-studio` and its `references/layered-motion-plans.md` method. Select directions according to reference evidence and product context, not a fixed style menu.

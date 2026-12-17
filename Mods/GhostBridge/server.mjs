@@ -153,6 +153,7 @@ const server = createServer(async (req, res) => {
     }
     if(req.url==='/auth/start') return send(res,200,{url:siwc.start(payload.index??null)})
     if(req.url==='/auth/logout') return send(res,200,{account:await siwc.signOut()})
+    if(req.url==='/cinematic/generate'&&payload.consent!==true)throw new GhostError('Confirm provider transmission and possible charges.')
     const requestConfig={...config}
     if(payload.primary==='chatgpt'||((payload.fallback||payload.critique)&&payload.secondary==='chatgpt')) {
       // A token is supplied only after an explicit selection of the subscription route.
