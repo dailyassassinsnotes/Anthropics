@@ -47,24 +47,17 @@ def queue(root):
                 "adapted":bool(reviewed),"completeBundleReview":False})
     if matched != set(overlay):
         raise ValueError("Unmatched review records")
-    refroot = RESEARCH + "/reference-library/"
-    manifest = read(root, refroot + "manifest.json")
-    skill_index, design_index = manifest["sources"]
-    urls = collections.defaultdict(list)
-    for shard in skill_index["shards"]:
-        data = read(root, refroot+shard["file"])
-        if len(data) != shard["rows"]:
-            raise ValueError("Catalog shard count mismatch")
-        for line,label,url in data:
-            urls[url].append({"line":line,"label":label})
-    if len(urls) != skill_index["uniqueUrls"] or sum(map(len,urls.values())) != skill_index["rows"]:
-        raise ValueError("Skill catalog reconciliation failed")
+    # The per-link catalog snapshot is retired; both catalogs stay pinned in the upstream watch.
+    prov = read(root, RESEARCH + "/catalog-provenance.json")
+    watched = {(x["repo"], x["sha"]) for x in upstream if x.get("reviewMode") == "metadata-only"}
+    if prov["status"] != "retired-to-upstream-watch" or not all((x["repo"], x["revision"]) in watched for x in prov["sources"]):
+        raise ValueError("Retired catalog is not pinned in the upstream watch")
     evidence = read(root, RESEARCH + "/reference-review-evidence.json")["records"]
     reviewed_urls = {}
     fixtures = {x["id"] for x in read(root, RESEARCH + "/evaluation-cases.json")["cases"]}
     for rec in evidence:
         url = rec["source"]
-        if url not in urls or url in reviewed_urls or rec["state"] != "entrypoint-reviewed" or rec["completeBundleReview"] is not False:
+        if url in reviewed_urls or rec["state"] != "entrypoint-reviewed" or rec["completeBundleReview"] is not False:
             raise ValueError("Unmatched, duplicate or overclaimed entrypoint evidence")
         if not all(len(rec[k]) == 40 and all(c in "0123456789abcdef" for c in rec[k]) for k in ("revision","blob","licenseBlob")):
             raise ValueError("Invalid review revision or blob")
@@ -78,39 +71,24 @@ def queue(root):
         if a != b or "## " + rec["section"] not in a.splitlines():
             raise ValueError("Missing or mismatched local adaptation")
         reviewed_urls[url] = rec
-    for url, aliases in urls.items():
-        rec = reviewed_urls.get(url)
+    for url, rec in reviewed_urls.items():
         rows.append({"id":stable_id("skill-url",url),"kind":"skill-directory-url",
-            "source":url,"aliases":aliases,"state":rec["state"] if rec else "indexed-only",
-            "owner":rec["owner"] if rec else None,"adapted":bool(rec),
+            "source":url,"state":rec["state"],"owner":rec["owner"],"adapted":True,
             "completeBundleReview":False})
-    design = read(root, refroot+design_index["file"])
-    if len(design["repositoryFiles"]) != design_index["repositoryFiles"] or len(design["websiteLinks"]) != design_index["websiteLinks"]:
-        raise ValueError("Design index reconciliation failed")
-    for path,blob,size in design["repositoryFiles"]:
-        rows.append({"id":stable_id("design-file",design_index["repo"],design_index["revision"],path,blob),
-            "kind":"design-file-path","source":design_index["repo"],"path":path,"blob":blob,
-            "state":"rights-review-required","owner":None,"adapted":False})
-    for line,label,url in design["websiteLinks"]:
-        rows.append({"id":stable_id("design-listing",line,url),"kind":"design-listing-url",
-            "source":url,"label":label,"state":"rights-review-required","owner":None,"adapted":False})
     return unique_rows(rows)
 def pending_review(rows):
     # An implemented method or fully read entrypoint does not close its linked bundle review.
     return [row for row in rows if row.get("completeBundleReview") is not True]
 def retirement_status(root):
-    # Conservative preflight only: an empty queue alone cannot prove website
-    # discovery, rights, runtime parity or release qualification.
+    # The catalog folder is retired; unreviewed links stay pending and re-derivable from the watched pins.
+    prov = read(root, RESEARCH + "/catalog-provenance.json")
     rows = [r for r in queue(root) if r["kind"] != "pinned-file-group"]
-    pending = pending_review(rows)
-    return {"ready":False,"scope":"existing reference catalog snapshots only",
-        "catalogRecords":len(rows),"pendingBundleReviews":len(pending),
+    return {"retired":True,"status":prov["status"],"retiredDate":prov["retiredDate"],
+        "retiredQueue":prov["retiredQueue"],
+        "watchedSources":[{"repo":x["repo"],"revision":x["revision"]} for x in prov["sources"]],
         "entrypointReviews":sum(r["state"]=="entrypoint-reviewed" for r in rows),
-        "snapshot":stable_id(rows),
-        "blockers":["complete authorized discovery not established",
-                    "individual bundle review and validation incomplete",
-                    "provenance and CI migration not qualified",
-                    "maintainer-approved exclusions and post-retirement qualification not established"],
+        "pending":["individual bundle review of linked catalog entries",
+                   "live qualification after retirement"],
         "directoryRetained":(root / RESEARCH / "reference-library").is_dir()}
 
 def page(rows, limit=200, after=None, snapshot=None):

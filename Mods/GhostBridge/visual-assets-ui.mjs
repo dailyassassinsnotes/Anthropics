@@ -21,12 +21,12 @@ if(root){
   reset()
   try{
    const custom=by('asset-plan-mode').checked
-   const items=custom?state.generatePlans(by('asset-label').value,JSON.parse(by('asset-plans').value),{technique:by('asset-technique').value,color:by('asset-color').value,corner:by('asset-corner').value,opticalSize:by('asset-optical').value,stroke:Number(by('asset-weight').value)}):state.generate(by('asset-concept').value,{count:Number(by('asset-count').value),weight:Number(by('asset-weight').value)})
+   const items=custom?state.generatePlans(by('asset-label').value,JSON.parse(by('asset-plans').value),{technique:by('asset-technique').value,color:by('asset-color').value,corner:by('asset-corner').value,opticalSize:by('asset-optical').value,palette:by('asset-palette').value,stroke:Number(by('asset-weight').value)}):state.generate(by('asset-concept').value,{count:Number(by('asset-count').value),weight:Number(by('asset-weight').value)})
    for(const item of items){const b=document.createElement('button');b.type='button';b.className='asset-option';b.setAttribute('aria-pressed','false');b.append(preview(item,48),document.createTextNode(item.family));b.addEventListener('click',()=>choose(item,b));gallery.append(b)}
    status.textContent=items.length+' original procedural candidates. Select one to compare.'
   }catch(e){status.textContent='Generation rejected: '+String(e.message).slice(0,180)}
  })
- for(const id of ['asset-concept','asset-count','asset-weight','asset-plan-mode','asset-label','asset-plans','asset-technique','asset-color','asset-corner','asset-optical'])by(id).addEventListener('change',reset)
+ for(const id of ['asset-concept','asset-count','asset-weight','asset-plan-mode','asset-label','asset-plans','asset-technique','asset-color','asset-corner','asset-optical','asset-palette'])by(id).addEventListener('change',reset)
  approve.addEventListener('click',()=>{if(!selected)return;state.approve(selected.id);approve.disabled=true;copy.disabled=false;status.textContent='Approved for export only. No project files changed.'})
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(state.export());status.textContent='Approved SVG copied. No project files changed.'}catch{status.textContent='Clipboard unavailable. Review and copy the source manually.'}})
  for(const id of ['asset-weight','asset-label','asset-plans'])by(id).addEventListener('input',reset)

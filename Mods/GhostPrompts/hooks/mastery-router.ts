@@ -4,6 +4,7 @@ const routes: [string,string,string[]][] = [
   ["browser-readiness", "browser readiness|playwright|webapp testing|test local web|readiness contract|uji browser", ["BROWSER READINESS AND OWNED PROCESS LIFECYCLE","ISOLATED BROWSER EVIDENCE AND INTERACTION REVIEW"]],
   ["cli-evidence", "command.line report|cli evidence|exit status|shell pipeline|build and test evidence", ["FAILURE-PRESERVING CLI EVIDENCE","REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION"]],
   ["review-scope", "review all changes|review scope|untracked files|working.tree review|staged changes|merge.base", ["SCOPED REVIEW OF WORKING CHANGES","REAL RUNTIME DIAGNOSIS AND SAFE MIGRATION"]],
+  ["east-asian-art", "chinese art|japanese art|seni china|seni jepang|art china|art jepang|tiongkok|sumi-e|ukiyo-e|ink wash|kamon|wagara|gongbi", ["EAST ASIAN ORIGINAL ART DIRECTION","MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT"]],
   ["visual-style","visual style contract|icon style|duotone icon|parametric svg|optical icon|gaya ikon",["MULTIDIMENSIONAL ORIGINAL VISUAL CONTRACT","CONTEXTUAL ORIGINAL SVG AND APPROVAL"]],
   ["component-contract","web components|custom elements|combobox|data grid|date picker|component theme",["STATEFUL COMPONENT AND THEME CONTRACTS","NATIVE WEB FEATURE AND COMPATIBILITY QUALIFICATION"]],
   ["content-build","static site|eleventy|build awesome|data cascade|content collections|incremental build",["VERSIONED CONTENT BUILD AND INVALIDATION","WEBSITE BUILD BLUEPRINT"]],

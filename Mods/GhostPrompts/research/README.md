@@ -90,7 +90,7 @@ Unslop Anything is added as an observed revision with a pinned MIT license and s
 
 ## Individual reference library coverage
 
-See `reference-library/manifest.json`. Pinned public GitHub catalog link inventories and DESIGN.md paths are stored as individual metadata records, not flattened into canonical skills. All discovered records remain indexed-only until individual review. No claim of full website scraping or redistribution permission. Both catalogs enter the existing upstream watch in metadata-only mode; a changed pin requires coverage reconciliation, not automatic import of third-party instructions.
+Retired 2026-12-17 at maintainer request. The per-link folder `reference-library/` is removed; `catalog-provenance.json` keeps the pinned catalog revisions, counts, queue snapshot and the provenance of the 11 original reference cards, and `catalog-notices.md` keeps the catalog license notices. Both catalogs stay in `upstream.json` (metadata-only) and their websites stay in `website-sources.json`, so every revision change is still reported. The 1,576 linked entries that were never individually reviewed remain pending and can be re-derived from the pinned revisions.
 
 ## Cumulative source acquisition and historical art (2026-12-08)
 
@@ -99,3 +99,7 @@ Maintainer direction: no target count of native skills. Cover all authorized sou
 ## Cumulative capability audit and review queue
 
 Run `python3 scripts/ghost-coverage-audit.py` for the native inventory, declared ownership, lexical overlap candidates and separated source counts. Run `python3 scripts/ghost-coverage-audit.py --batch 200` for a deterministic bounded queue; resume with `--batch 200 --after CURSOR --snapshot SNAPSHOT`. Reconcile changed snapshots before resuming. This is an accounting and review mechanism, not an automated license clearance or semantic equivalence proof. The local review batch records five reviewed source entrypoints/excerpts and their canonical owners. Website metadata monitoring is separate from runtime and observes only allowlisted HEAD validators after successful robots checks, once daily on main. Unavailable, disallowed and missing validators are explicitly unverified. A changed validator requires review; unchanged validators are not proof of unchanged catalog contents. No website bodies or protected design files are imported.
+
+## East Asian original art direction (2026-12-17)
+
+New canonical method EAST ASIAN ORIGINAL ART DIRECTION in ghost-design-system, routed in both packages, with evaluation case `east-asian-original-direction`. The Bridge style contract adds a `palette` dimension (`studio`, `ink-seal`, `celadon`); accents keep at least 3:1 contrast on light paper. Original geometry only; no artwork, paid icon body or commercial preview is copied.

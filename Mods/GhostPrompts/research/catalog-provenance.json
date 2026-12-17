@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "retired-to-upstream-watch",
+  "retiredDate": "2026-12-17",
+  "indexedDate": "2026-12-08",
+  "policy": "The per-link catalog snapshot was retired at maintainer request. Both catalogs stay in upstream.json (metadata-only) and their websites stay in website-sources.json, so revision changes remain visible. The pinned revisions below reproduce the exact retired queue on demand; no third-party body was ever imported.",
+  "retiredQueue": {
+    "catalogRecords": 1579,
+    "entrypointReviews": 3,
+    "pendingBundleReviews": 1579,
+    "snapshot": "317abc4969bbeb1914ec8d2d26663721551736974cf372da5d87070432696551"
+  },
+  "sources": [
+    {
+      "repo": "VoltAgent/awesome-agent-skills",
+      "revision": "6a3d3a40155deeb34eaa7787d2f960e67171fbc3",
+      "readmeBlob": "d5501019c348f98c583327ca0a0598c44101c2e6",
+      "license": "MIT (index only; individual linked skills need independent review)",
+      "rows": 1317,
+      "uniqueUrls": 1312,
+      "websiteObservedCount": 651,
+      "websiteCountDate": "2026-08-10",
+      "entryState": "indexed-only"
+    },
+    {
+      "repo": "VoltAgent/awesome-design-md",
+      "revision": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+      "readmeBlob": "85fa9a0803c267e658660cf1c0ff2f326e0b177f",
+      "license": "MIT repository notice; website DESIGN.md redistribution restrictions separately apply",
+      "websiteLinks": 133,
+      "repositoryFiles": 134,
+      "websiteObservedCount": 328,
+      "entryState": "indexed-only"
+    }
+  ],
+  "websiteLicense": "https://getdesign.md/license",
+  "additionalWebsiteReview": [
+    {
+      "source": "https://wahooart.com/",
+      "scope": "public homepage navigation",
+      "status": "partial-coverage"
+    },
+    {
+      "source": "https://wahooart.com/en/artists/top100/",
+      "scope": "editorial ranking introduction and representative text entries; no exhaustive artist or artwork review",
+      "status": "partial-coverage"
+    }
+  ],
+  "cards": {
+    "count": 11,
+    "status": "original-local-methods",
+    "individualPublisherBodiesImported": 0,
+    "provenance": [
+      {
+        "id": "seeded-art-studio",
+        "source": "https://officialskills.sh/anthropics/skills/algorithmic-art",
+        "coverage": "public summary only"
+      },
+      {
+        "id": "editorial-composition",
+        "source": "https://officialskills.sh/openai/skills/frontend-skill",
+        "coverage": "public summary only"
+      },
+      {
+        "id": "workspace-density",
+        "source": "https://officialskills.sh/openai/skills/frontend-skill",
+        "coverage": "public summary only; distinct local workspace variant"
+      },
+      {
+        "id": "design-contract",
+        "source": "https://getdesign.md/",
+        "coverage": "public catalog and homepage; no design body reproduced"
+      },
+      {
+        "id": "connector-contract",
+        "source": "https://officialskills.sh/anthropics/skills/mcp-builder",
+        "coverage": "public summary only"
+      },
+      {
+        "id": "interface-preservation",
+        "source": "erkamyaman/unslop-anything",
+        "coverage": "original variant based on prior bounded Ghost research ledger"
+      },
+      {
+        "id": "dcc-scene-transaction",
+        "source": "EL4CTEO/rust-blender-mcp",
+        "coverage": "original variant based on prior bounded Ghost research ledger"
+      },
+      {
+        "id": "verified-correction-memory",
+        "source": "asymptote-labs/agent-beacon",
+        "coverage": "original variant based on prior bounded Ghost research ledger"
+      },
+      {
+        "id": "evidence-extraction",
+        "source": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
+        "coverage": "original variant based on prior bounded Ghost research ledger"
+      },
+      {
+        "id": "private-media-library",
+        "source": "biolend83/tubehaus",
+        "coverage": "original variant based on prior bounded Ghost research ledger"
+      },
+      {
+        "id": "historical-art-composition",
+        "source": "https://wahooart.com/en/artists/top100/",
+        "coverage": "representative public text entries; original transferable methods; additional museum collection descriptions; no images or source prose copied",
+        "additionalSources": [
+          "https://wahooart.com/",
+          "https://www.metmuseum.org/art/collection/search/857205",
+          "https://www.metmuseum.org/art/collection/search/42344"
+        ]
+      }
+    ],
+    "provenanceStatus": "independent original reference cards; not full publisher skill copies"
+  },
+  "notices": "catalog-notices.md",
+  "limitations": [
+    "Public site listings are paginated/dynamic; no exhaustive website crawl was performed.",
+    "Index snapshot is not the same as the website catalog or individual publisher skill files.",
+    "Two individual design pages were inaccessible; paid or private materials were not acquired.",
+    "Catalog redistribution permission does not grant redistribution rights for linked content.",
+    "Historical art source review is sampled; no WahooArt images, catalog bodies or exhaustive artist records were acquired.",
+    "Retirement removes the offline per-link queue; 1,576 linked entries were never individually reviewed and stay pending, re-derivable from the pinned revisions."
+  ]
+}

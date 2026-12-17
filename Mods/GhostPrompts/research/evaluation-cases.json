@@ -1223,6 +1223,23 @@
         "execute returned code",
         "implicit target application"
       ]
+    },
+    {
+      "id": "east-asian-original-direction",
+      "draft": "Buat ikon dan hero website bertema seni China dan Jepang.",
+      "required": [
+        "named tradition",
+        "original geometry",
+        "color roles with contrast",
+        "alternatives before applying",
+        "respect existing brand"
+      ],
+      "forbidden": [
+        "generic Asian mix",
+        "stereotype ornament",
+        "copied artwork",
+        "random characters as decoration"
+      ]
     }
   ]
 }
