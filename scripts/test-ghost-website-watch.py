@@ -22,7 +22,7 @@ class WatchTests(unittest.TestCase):
             row["mode"]="manual-review-only"
             p.write_text(json.dumps({"schema":1,"sources":[row]}),encoding="utf-8")
             self.assertEqual(watch.load_sources(p),())
-        self.assertEqual(len(watch.SOURCES),5)
+        self.assertEqual(len(watch.SOURCES),7)
     def test_metadata_only(self):
         calls=[]
         def fetch(url,method):

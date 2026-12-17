@@ -1,0 +1,75 @@
+name: Ghost Genga FX sync
+# Watches finktheartist/sakuga-vfx. When its default branch moves past the
+# bundled pin, re-bundles that revision as Genga FX and opens a pull request.
+# Nothing from upstream is executed, and nothing is merged without a person.
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ghost-genga-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'dailyassassinsnotes/Anthropics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare upstream head with the bundled pin
+        id: head
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote https://github.com/finktheartist/sakuga-vfx.git HEAD | cut -f1)
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          pin=$(python3 -c "import json;print([s['sha'] for s in json.load(open('Mods/GhostPrompts/research/upstream.json'))['sources'] if s['repo']=='finktheartist/sakuga-vfx'][0])")
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          if [ "$head" = "$pin" ]; then echo "changed=0" >> "$GITHUB_OUTPUT"; else echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Re-bundle the new revision (files are copied, never run)
+        if: steps.head.outputs.changed == '1'
+        env:
+          HEAD_SHA: ${{ steps.head.outputs.head }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/genga-src"
+          git init -q "$src"
+          git -C "$src" fetch -q --depth 1 https://github.com/finktheartist/sakuga-vfx.git "$HEAD_SHA"
+          git -C "$src" checkout -q FETCH_HEAD
+          python3 -I scripts/sync-genga-fx.py "$src" "$HEAD_SHA"
+          python3 scripts/test-ghost-genga-sync.py
+          node scripts/check-ghost-mastery.mjs
+          python3 scripts/ghost-skill-quality.py
+      - name: Open a pull request for review, never merge
+        if: steps.head.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ steps.head.outputs.head }}
+        run: |
+          set -euo pipefail
+          git add -A -- Mods/GhostPrompts/skills/ghost-genga-fx Mods/GhostCodex/skills/ghost-genga-fx Mods/GhostPrompts/research/upstream.json
+          if git diff --cached --quiet; then exit 0; fi
+          while IFS= read -r changed; do
+            case "$changed" in
+              Mods/GhostPrompts/skills/ghost-genga-fx/*|Mods/GhostCodex/skills/ghost-genga-fx/*|Mods/GhostPrompts/research/upstream.json) ;;
+              *) echo "Unexpected staged file: $changed"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only)
+          branch="ghost/genga-sync-${HEAD_SHA:0:12}"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$branch" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then echo "Revision already proposed"; exit 0; fi
+          git config user.name "ghost-upstream[bot]"
+          git config user.email "ghost-upstream[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git switch -c "$branch"
+          git commit -q -m "Ghost: re-bundle Genga FX at sakuga-vfx ${HEAD_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --title "Genga FX: upstream revision ${HEAD_SHA:0:12}" \
+            --body "Automated re-bundle of finktheartist/sakuga-vfx at $HEAD_SHA into skills/ghost-genga-fx (both packages). License verified MIT; files copied unchanged except the method file rename; nothing from upstream was executed. Static parity and sync tests passed. Review the component diff, raise the Ghost version, then merge so installed copies are offered the update."

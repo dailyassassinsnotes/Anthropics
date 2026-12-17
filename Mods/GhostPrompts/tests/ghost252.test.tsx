@@ -1,6 +1,8 @@
 import { expect, test } from 'claude-code/testing'
 
 import { GHOST_SYSTEM } from '../hooks/core'
+import { GHOST_LIBRARY_BUDGET, SYSTEM_PART_CHARS, systemParts } from '../hooks/system-parts'
+import { GHOST_MASTERY } from '../hooks/mastery'
 import { go } from './band'
 
 const USAGE = { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
@@ -58,11 +60,30 @@ test('2.5.2: each model request is shown in the Ghost pane as sent, secrets hidd
   const codes = (await view.findAll({ type: 'Code' })).map(c => String(c.props['source']))
   // The request, exactly as it went to the model, and the system prompt under it.
   expect(codes.includes(sent[0] ?? '')).toBe(true)
-  expect(codes.includes(GHOST_SYSTEM)).toBe(true)
+  // The system prompt is shown in parts of at most SYSTEM_PART_CHARS; Next part walks them all.
+  const parts = systemParts(GHOST_SYSTEM)
+  expect(parts.join('')).toBe(GHOST_SYSTEM)
+  expect(codes[3]).toBe(parts[0])
+  const seen = [codes[3]]
+  for (let i = 1; i < parts.length; i++) {
+    await view.press({ key: 'system-next' })
+    seen.push(String((await view.findAll({ type: 'Code' }))[3]?.props['source']))
+  }
+  expect(seen.join('')).toBe(GHOST_SYSTEM)
   expect(codes.some(c => c.includes(secret) && c !== draft && c !== box)).toBe(false)
   expect(sent.some(s => s.includes(secret))).toBe(false)
   // The preview stands under the result and the original draft, the system prompt last.
   expect(codes.indexOf(sent[0] ?? '')).toBe(2)
-  expect(codes.indexOf(GHOST_SYSTEM)).toBe(3)
+  expect(codes.indexOf(parts[0] ?? '')).toBe(3)
   await view.unmount()
+})
+
+test('the system prompt preview fits the pane at the full library budget', () => {
+  // A system prompt as large as the whole budget still splits into parts the pane can draw.
+  const big = Array.from({ length: GHOST_LIBRARY_BUDGET / 100 }, (_, i) => String(i).padEnd(99, 'x')).join('\n')
+  const parts = systemParts(big)
+  expect(parts.join('')).toBe(big)
+  expect(parts.every(p => p.length <= SYSTEM_PART_CHARS)).toBe(true)
+  expect(SYSTEM_PART_CHARS * 2 < 100_000).toBe(true)
+  expect(GHOST_MASTERY.length <= GHOST_LIBRARY_BUDGET).toBe(true)
 })

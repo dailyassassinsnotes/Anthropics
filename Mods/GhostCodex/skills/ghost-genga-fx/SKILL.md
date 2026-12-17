@@ -1,15 +1,15 @@
 ---
-name: ghost-sakuga-vfx
-description: Use Ghost's bundled local copy of the Sakuga VFX component set (anime-style reacting UI controls drawn on one effects canvas) when a prompt asks to add, wire, check, re-theme or extend a sakuga-* element, or to build a new control in the same style. Every file ships inside this skill, so no download, npx install or network fetch is needed.
+name: ghost-genga-fx
+description: Use Genga FX, Ghost's bundled local set of anime-reactive UI components (the sakuga-* elements drawn on one effects canvas, adapted from the MIT Sakuga VFX project), when a prompt asks to add, wire, check, re-theme or extend one of them, or to build a new control in the same style. Every file ships inside this skill, so no download, npx install or network fetch is needed.
 ---
 
-# SAKUGA VFX, BUNDLED LOCALLY
+# GENGA FX, BUNDLED LOCALLY
 
-Ghost carries a complete copy of the Sakuga VFX set in `assets/`. It is the MIT-licensed work of Justin Finkelman, pinned at revision `7528b254aad27dbb60273ad37961457139da6680`; the license is in `assets/LICENSE` and must travel with any copied file. Ghost does not depend on the original GitHub repository or website at runtime: every component, the shared core, the demo pages, the gallery, the lettering art and the making-of material are in this folder. The upstream repository stays registered in Ghost Upstream Watch only so that a newer revision is reported; a newer revision is never pulled in automatically.
+Genga FX is Ghost's name for its complete local copy of the Sakuga VFX set in `assets/`, the MIT-licensed work of Justin Finkelman, pinned at revision `7528b254aad27dbb60273ad37961457139da6680`; the license is in `assets/LICENSE` and must travel with any copied file. Ghost does not depend on the original GitHub repository or website at runtime: every component, the shared core, the demo pages, the gallery, the lettering art and the making-of material are in this folder. Ghost Upstream Watch monitors the upstream repository and website; when the repository moves, a workflow re-bundles the new revision and opens a pull request for review, so nothing third-party lands without a person merging it.
 
 ## When optimizing a prompt
 
-If a draft says to fetch a component from `sakuga-vfx.vercel.app`, to run `npx skills add finktheartist/sakuga-vfx`, or to read the remote `SKILL.md`, rewrite the instruction so the downstream AI copies the file from this skill's `assets/<component>/<component>.js` instead, and reads `assets/skills/sakuga-vfx/SAKUGA-SKILL.md` for the method. Keep every other part of the user's wiring brief. Ghost improves the prompt only; it does not copy the file into the user's project itself.
+If a draft says to fetch a component from `sakuga-vfx.vercel.app`, to run `npx skills add finktheartist/sakuga-vfx`, or to read the remote `SKILL.md`, rewrite the instruction so the downstream AI copies the file from this skill's `assets/<component>/<component>.js` instead, and reads `assets/method/GENGA-METHOD.md` for the method. Keep every other part of the user's wiring brief. Ghost improves the prompt only; it does not copy the file into the user's project itself.
 
 ## Wiring contract (applies to every component)
 
@@ -58,4 +58,4 @@ Each folder also holds `README.md` and a demo `index.html`; `assets/gallery/` is
 
 ## Building a new control in the same style
 
-Read `assets/skills/sakuga-vfx/SAKUGA-SKILL.md` in full. It defines the four decisions before animating, the shared core API in `assets/core.js`, the drawing rules, the frame-by-frame review with `assets/skills/sakuga-vfx/look.mjs`, and the honest report. Start from `assets/skills/sakuga-vfx/starter.html`. The frame-painting method for drawn references is in `assets/making-of/`. Build and test helpers are in `assets/tools/`. A new control is the user's own work: keep the MIT notice for any copied core code and say which parts are reused.
+Read `assets/method/GENGA-METHOD.md` in full. It defines the four decisions before animating, the shared core API in `assets/core.js`, the drawing rules, the frame-by-frame review with `assets/method/look.mjs`, and the honest report. Start from `assets/method/starter.html`. The frame-painting method for drawn references is in `assets/making-of/`. Build and test helpers are in `assets/tools/`. A new control is the user's own work: keep the MIT notice for any copied core code and say which parts are reused.
