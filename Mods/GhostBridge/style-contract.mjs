@@ -25,7 +25,7 @@ export function normalizeStyle(input={}){
 /* Color roles per layer. ink-seal: sumi ink, vermilion seal, indigo. celadon: ink, celadon glaze, restrained gold. Each accent keeps at least 3:1 contrast on light paper. */
 const palettes=Object.freeze({studio:['currentColor','#397b83','#b67a42'],'ink-seal':['currentColor','#b3352a','#3d5a73'],celadon:['currentColor','#4f7f6c','#8f6f2a']})
 function renderShape(o,s){
- keys(o,['type','cx','cy','r','x','y','width','height','points','layer'])
+ keys(o,['type','cx','cy','r','rx','ry','x','y','width','height','points','layer'])
  const layer=o.layer??0
  if(!Number.isInteger(layer)||layer<0||layer>2)throw Error('Invalid layer')
  if((s.color==='mono'&&layer!==0)||(s.color==='duo'&&layer>1))throw Error('Layer incompatible with color mode')
@@ -37,6 +37,22 @@ function renderShape(o,s){
   const x=coord(o.cx),y=coord(o.cy),r=num(o.r,.5,12)
   if(x-r<margin||x+r>high||y-r<margin||y+r>high)throw Error('Circle exceeds safe area')
   tag='circle';attrs='cx="'+x+'" cy="'+y+'" r="'+r+'"'
+ }else if(o.type==='ellipse'){
+  keys(o,['type','cx','cy','rx','ry','layer'])
+  const x=coord(o.cx),y=coord(o.cy),rx=num(o.rx,.5,12),ry=num(o.ry,.5,12)
+  coord(x-rx);coord(x+rx);coord(y-ry);coord(y+ry)
+  if(rx===ry){tag='circle';attrs='cx="'+x+'" cy="'+y+'" r="'+rx+'"'}
+  else{tag='ellipse';attrs='cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"'}
+ }else if(o.type==='cubic'){
+  keys(o,['type','points','layer'])
+  // The convex hull bounds the full curve including both control handles.
+  if(!Array.isArray(o.points)||o.points.length!==4)throw Error('Expected four curve points')
+  const points=o.points.map(p=>{
+   if(!Array.isArray(p)||p.length!==2)throw Error('Invalid curve point')
+   return coord(p[0])+','+coord(p[1])
+  })
+  if(new Set(points).size<3)throw Error('Degenerate curve')
+  tag='path';attrs='d="M'+points[0]+' C'+points.slice(1).join(' ')+'"'
  }else if(o.type==='rect'){
   keys(o,['type','x','y','width','height','layer'])
   const x=coord(o.x),y=coord(o.y),w=num(o.width,.5,24),h=num(o.height,.5,24)
@@ -50,8 +66,8 @@ function renderShape(o,s){
   tag=o.type;attrs='points="'+points.join(' ')+'"'
  }else throw Error('Unsupported primitive')
  const color=palettes[s.palette][layer]
- const fill=s.technique==='filled'&&tag!=='polyline'?color:'none'
- const stroke=s.technique==='filled'&&tag!=='polyline'?'none':color
+ const fill=s.technique==='filled'&&tag!=='polyline'&&tag!=='path'?color:'none'
+ const stroke=s.technique==='filled'&&tag!=='polyline'&&tag!=='path'?'none':color
  return {markup:'<'+tag+' '+attrs+' fill="'+fill+'" stroke="'+stroke+'"/>',geometry:tag+' '+attrs}
 }
 export function compilePlans(concept,plans,input={}){

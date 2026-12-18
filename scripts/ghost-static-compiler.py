@@ -196,7 +196,7 @@ def candidate_exists(key):
 def main():
     mode=os.environ.get("GHOST_COMPILER_MODE")
     if mode=="plan":
-        report=scan.collect()
+        report=scan.collect(tolerate_unavailable=True)
         # Keep metadata-only observations visible, but never publish a PR for
         # observation drift with no actual new capability.
         print(scan.canonical(report))

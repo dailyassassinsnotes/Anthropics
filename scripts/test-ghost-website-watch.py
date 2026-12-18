@@ -23,6 +23,16 @@ class WatchTests(unittest.TestCase):
             p.write_text(json.dumps({"schema":1,"sources":[row]}),encoding="utf-8")
             self.assertEqual(watch.load_sources(p),())
         self.assertEqual(len(watch.SOURCES),7)
+    def test_license_change_and_premium_access(self):
+        for tier in ("Free","Premium","Pro","Pro+"):
+            rights=dict(tier=tier,revision="r1",licenseHash="v1",individualReview=True,permissions={"adapt":True})
+            self.assertEqual(watch.item_policy(tier,"adapt",None,"r1","v1"),"restricted")
+            if tier!="Free":self.assertEqual(watch.item_policy(tier,"adapt",rights,"r1","v1"),"restricted")
+            rights["entitled"]=True
+            self.assertEqual(watch.item_policy(tier,"adapt",rights,"r1","v1"),"license-verified")
+            self.assertEqual(watch.item_policy(tier,"distribute",rights,"r1","v1"),"restricted")
+            self.assertEqual(watch.item_policy(tier,"adapt",rights,"r1","v2"),"manual-review-only")
+
     def test_metadata_only(self):
         calls=[]
         def fetch(url,method):

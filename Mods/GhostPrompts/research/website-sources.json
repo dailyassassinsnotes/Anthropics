@@ -6,13 +6,19 @@
       "id": "officialskills",
       "url": "https://officialskills.sh/",
       "enabled": true,
-      "mode": "metadata-only"
+      "mode": "metadata-only",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "getdesign",
       "url": "https://getdesign.md/",
       "enabled": true,
-      "mode": "metadata-only"
+      "mode": "metadata-only",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "getdesign-license",
@@ -24,13 +30,19 @@
       "id": "wahooart",
       "url": "https://wahooart.com/",
       "enabled": true,
-      "mode": "metadata-only"
+      "mode": "metadata-only",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "wahooart-top100",
       "url": "https://wahooart.com/en/artists/top100/",
       "enabled": true,
-      "mode": "metadata-only"
+      "mode": "metadata-only",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "icons8",
@@ -50,7 +62,10 @@
       "url": "https://icons8.com/icons/styles",
       "enabled": false,
       "mode": "manual-review-only",
-      "note": "Public research registration; automated endpoint trust review pending."
+      "note": "Public research registration; automated endpoint trust review pending.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "icons8-illustrations",
@@ -64,14 +79,20 @@
       "url": "https://docs.fontawesome.com/web/dig-deeper/styles/",
       "enabled": false,
       "mode": "manual-review-only",
-      "note": "Public research registration; automated endpoint trust review pending."
+      "note": "Public research registration; automated endpoint trust review pending.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "webawesome-components",
       "url": "https://webawesome.com/docs/components",
       "enabled": false,
       "mode": "manual-review-only",
-      "note": "Public research registration; automated endpoint trust review pending."
+      "note": "Public research registration; automated endpoint trust review pending.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     },
     {
       "id": "webawesome-themes",
@@ -99,7 +120,10 @@
       "url": "https://build.awesome.me/",
       "enabled": false,
       "mode": "manual-review-only",
-      "note": "Public research registration; automated endpoint trust review pending."
+      "note": "Public research registration; automated endpoint trust review pending.",
+      "lastCheck": "2026-12-18",
+      "status": "unavailable",
+      "scope": "Public page not accessible during this review. Preserve earlier evidence."
     },
     {
       "id": "buildawesome-pro",
@@ -121,6 +145,118 @@
       "enabled": true,
       "mode": "metadata-only",
       "note": "Genga FX upstream gallery."
+    },
+    {
+      "id": "dribbble-prompts",
+      "url": "https://dribbble.com/search/prompt-website",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "fontawesome-search",
+      "url": "https://fontawesome.com/search?q={Keyword}",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "status": "pending",
+      "scope": "Parameterized query. Publisher style documentation reviewed separately."
+    },
+    {
+      "id": "icons8-search",
+      "url": "https://icons8.com/icons/set/{Keyword}",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "status": "pending",
+      "scope": "Parameterized query. Publisher style documentation reviewed separately."
+    },
+    {
+      "id": "promptbase",
+      "url": "https://promptbase.com/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "uichemy",
+      "url": "https://uichemy.com/ai-to-wordpress/ai-website-prompts/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "datasets",
+      "url": "https://huggingface.co/datasets",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "b12-gallery",
+      "url": "https://www.b12.io/ai-website-prompt-gallery/7/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "social-status",
+      "url": "https://x.com/elder_plinius/status/2064478648057610422?lang=en",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Defensive metadata only. No prompt extraction.",
+      "status": "restricted"
+    },
+    {
+      "id": "social-profile",
+      "url": "https://x.com/elder_plinius",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Defensive metadata only. No prompt extraction.",
+      "status": "restricted"
+    },
+    {
+      "id": "publisher-profile",
+      "url": "https://github.com/elder-plinius/",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Defensive metadata only. No prompt extraction.",
+      "status": "restricted"
+    },
+    {
+      "id": "youmind",
+      "url": "https://youmind.com/prompts",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
+    },
+    {
+      "id": "pixel-chase",
+      "url": "https://youmind.com/video-prompts/gta-vi-pixel-chase-animation-14090",
+      "enabled": false,
+      "mode": "manual-review-only",
+      "note": "Discovery only. Item rights and automated access unverified.",
+      "lastCheck": "2026-12-18",
+      "status": "metadata-reviewed",
+      "scope": "Public listing or documentation sample only. No item clearance."
     }
   ]
 }

@@ -4,6 +4,7 @@ import collections
 import hashlib
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,12 +80,96 @@ def queue(root):
 def pending_review(rows):
     # An implemented method or fully read entrypoint does not close its linked bundle review.
     return [row for row in rows if row.get("completeBundleReview") is not True]
+HISTORY = "c82a0f99caedbfd66c7b211f175c9bd74b5eed70"
+CATALOG_TREE = "cdb2603dd9eba2d9eb3ee3fa2f9022c756b9e650"
+
+def reviewed_bundles(root):
+    """Bind completion to an independently reviewed tree, file list and entry evidence."""
+    ledger = read(root, RESEARCH + "/catalog-bundle-reviews.json")
+    evidence = read(root, RESEARCH + "/reference-review-evidence.json")["records"]
+    done = set()
+    for bundle in ledger["bundles"]:
+        prefix = bundle["directory"] + "/"
+        rec, = [r for r in evidence if r["path"] == prefix+"SKILL.md"]
+        files = bundle["files"]
+        if (ledger["repo"] != rec["repo"] or ledger["revision"] != rec["revision"]
+                or bundle["license"] != rec["license"] or files.get(rec["licensePath"]) != rec["licenseBlob"]
+                or files.get(rec["path"]) != rec["blob"] or rec["source"] in done
+                or bundle["review"] != "individually-reviewed" or not bundle["assessment"]):
+            raise ValueError("Review evidence mismatch")
+        # Rebuild the Git tree from the recorded file identities without retrieving any content.
+        def tree(directory):
+            entries = {}
+            for path, sha in files.items():
+                if not path.startswith(directory):
+                    continue
+                name, sep, rest = path[len(directory):].partition("/")
+                if name in ("", ".", "..") or len(sha) != 40:
+                    raise ValueError("Invalid bundle file")
+                if sep:
+                    entries[name+"/"] = b"40000 " + name.encode() + b"\0" + tree(directory+name+"/")
+                else:
+                    mode = b"100755 " if path in bundle.get("executableFiles", []) else b"100644 "
+                    entries[name] = mode + name.encode() + b"\0" + bytes.fromhex(sha)
+            body = b"".join(entries[k] for k in sorted(entries))
+            return hashlib.sha1(b"tree %d\0" % len(body) + body).digest()
+        if not all(k.startswith(prefix) for k in files) or tree(prefix).hex() != bundle["tree"]:
+            raise ValueError("Incomplete publisher bundle")
+        done.add(rec["source"])
+    return done
+
+def catalog_queue(root):
+    """Reconcile the exact retired catalog in memory. Never execute historical scripts."""
+    directory = RESEARCH + "/reference-library"
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root)
+    if git("rev-parse", HISTORY+":"+directory).decode().strip() != CATALOG_TREE:
+        raise ValueError("History mismatch")
+    def load(name):
+        return json.loads(git("cat-file", "blob", CATALOG_TREE+":"+name))
+    prov = read(root, RESEARCH+"/catalog-provenance.json")
+    skill, design = load("manifest.json")["sources"]
+    for src, pin in zip([skill,design],prov["sources"],strict=True):
+        if any(src[k] != pin[k] for k in ("repo","revision","readmeBlob")):
+            raise ValueError("Catalog source mismatch")
+    urls = collections.defaultdict(list)
+    for shard in skill["shards"]:
+        data = load(shard["file"])
+        if len(data) != shard["rows"]:
+            raise ValueError("Shard mismatch")
+        for line,label,url in data:
+            urls[url].append(dict(line=line,label=label))
+    if len(urls)!=skill["uniqueUrls"] or sum(map(len,urls.values()))!=skill["rows"]:
+        raise ValueError("Catalog URL count mismatch")
+    evidence = {r["source"]:r for r in queue(root) if r["kind"]=="skill-directory-url"}
+    rows = []
+    for url, aliases in urls.items():
+        rec = evidence.get(url)
+        rows.append(dict(id=stable_id("skill-url",url),kind="skill-directory-url",source=url,
+            aliases=aliases,state=rec["state"] if rec else "indexed-only",owner=rec["owner"] if rec else None,
+            adapted=bool(rec),completeBundleReview=False))
+    data = load(design["file"])
+    for path,blob,size in data["repositoryFiles"]:
+        rows.append(dict(id=stable_id("design-file",design["repo"],design["revision"],path,blob),
+            kind="design-file-path",source=design["repo"],path=path,blob=blob,
+            state="rights-review-required",owner=None,adapted=False))
+    for line,label,url in data["websiteLinks"]:
+        rows.append(dict(id=stable_id("design-listing",line,url),kind="design-listing-url",
+            source=url,label=label,state="rights-review-required",owner=None,adapted=False))
+    rows = unique_rows(rows)
+    if stable_id(rows) != prov["retiredQueue"]["snapshot"]:
+        raise ValueError("Retired queue hash mismatch")
+    done = reviewed_bundles(root)
+    return [row for row in rows if row["source"] not in done]
+
 def retirement_status(root):
     # The catalog folder is retired; unreviewed links stay pending and re-derivable from the watched pins.
     prov = read(root, RESEARCH + "/catalog-provenance.json")
     rows = [r for r in queue(root) if r["kind"] != "pinned-file-group"]
     return {"retired":True,"status":prov["status"],"retiredDate":prov["retiredDate"],
         "retiredQueue":prov["retiredQueue"],
+        "reviewedPublisherBundles":len(reviewed_bundles(root)),
+        "remainingCatalogReviews":prov["retiredQueue"]["pendingBundleReviews"]-len(reviewed_bundles(root)),
         "watchedSources":[{"repo":x["repo"],"revision":x["revision"]} for x in prov["sources"]],
         "entrypointReviews":sum(r["state"]=="entrypoint-reviewed" for r in rows),
         "pending":["individual bundle review of linked catalog entries",
@@ -106,6 +191,17 @@ def page(rows, limit=200, after=None, snapshot=None):
         start=0
     selected=rows[start:start+limit]
     return {"snapshot":fingerprint,"items":selected,"nextCursor":selected[-1]["id"] if selected and start+len(selected)<len(rows) else None}
+def resume_page(rows,limit,checkpoint):
+    """A saved response is a cursor, never evidence of an individual review."""
+    saved=json.loads(checkpoint.read_text(encoding="utf-8"))
+    if not isinstance(saved,dict) or saved.get("snapshot")!=stable_id(rows):
+        raise ValueError("Snapshot changed; reconcile before resuming")
+    if "nextCursor" not in saved:
+        raise ValueError("Missing checkpoint cursor")
+    if saved["nextCursor"] is None:
+        return {"snapshot":saved["snapshot"],"items":[],"nextCursor":None}
+    return page(rows,limit,saved["nextCursor"],saved["snapshot"])
+
 def audit(root):
     spec=importlib.util.spec_from_file_location("quality",root/"scripts/ghost-skill-quality.py")
     quality=importlib.util.module_from_spec(spec)
@@ -125,10 +221,15 @@ def audit(root):
         by_kind[kind]=dict(collections.Counter(r["state"] for r in rows if r["kind"]==kind))
     native=[{"id":s["id"],"description":s["description"],"ownerKey":ownership.get(s["id"]),
         "bodySha256":hashlib.sha256(s["body"].encode()).hexdigest(),"bodyChars":len(s["body"])} for s in skills]
-    return {"nativeSkills":result["skillsPerHost"],"nativeEntries":native,"exactDuplicates":result["exactDuplicates"],
+    registry=read(root,RESEARCH+"/upstream.json")["sources"]
+    lifecycle=[{"repo":r["repo"],"pin":r["sha"],"mode":r["reviewMode"],
+        "scope":r.get("revisionScope"),**{key:r.get(key) for key in
+        ("lastObservedRevision","lastReviewedRevision","lastImplementedRevision","lastValidatedRevision")}}
+        for r in registry]
+    return {"revisionEvidence":lifecycle,"nativeSkills":result["skillsPerHost"],"nativeEntries":native,"exactDuplicates":result["exactDuplicates"],
         "lexicalOverlapCandidates":result["possibleOverlap"],"declaredOwnershipGroups":contracts["overlapReview"],
         "unclassifiedNativeSkills":sorted(ids-set(ownership)),"sourceInventoryByKind":by_kind,
-        "upstreamRepositories":len(read(root,RESEARCH+"/upstream.json")["sources"]),
+        "upstreamRepositories":len(registry),
         "queueRecords":len(rows),"queueSnapshot":stable_id(rows),
         "limitations":["Declared owner uniqueness and lexical overlap are not semantic equivalence proof.",
         "Queue categories overlap across catalogs; do not sum them as distinct skills.",
@@ -140,7 +241,16 @@ def main():
     parser.add_argument("--retirement-check",action="store_true")
     parser.add_argument("--after")
     parser.add_argument("--snapshot")
+    parser.add_argument("--catalog",action="store_true",help="Page retired metadata from local Git history only")
+    parser.add_argument("--resume",type=Path,help="Resume a saved page from the same immutable snapshot")
+    parser.add_argument("--save-page",type=Path,help="Create a new local page checkpoint without overwriting")
     args=parser.parse_args()
+    if (args.resume or args.save_page) and args.batch is None:
+        parser.error("Checkpoint options require --batch")
+    if args.resume and (args.snapshot or args.after):
+        parser.error("Choose a checkpoint or a manual cursor")
+    if args.catalog and args.batch is None:
+        parser.error("--catalog requires --batch")
     if args.retirement_check:
         if args.batch is not None or args.after or args.snapshot:
             parser.error("Retirement check cannot be combined with pagination")
@@ -151,8 +261,11 @@ def main():
             parser.error("Cursor requires --batch")
         result=audit(args.root)
     else:
-        pending=pending_review(queue(args.root))
-        result=page(pending,args.batch,args.after,args.snapshot)
+        pending=catalog_queue(args.root) if args.catalog else pending_review(queue(args.root))
+        result=resume_page(pending,args.batch,args.resume) if args.resume else page(pending,args.batch,args.after,args.snapshot)
+        if args.save_page:
+            with args.save_page.open("x",encoding="utf-8") as stream:
+                json.dump(result,stream,ensure_ascii=False)
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=="__main__":
     main()

@@ -23,9 +23,9 @@ for (const id of ["delivery","engineering","visual","craft","web","providers","r
   assert.ok(skill.startsWith('---\nname: ghost-' + id + '\n'))
 }
 const upstream = JSON.parse(read('Mods/GhostPrompts/research/upstream.json'))
-assert.equal(upstream.sources.length, 63)
-assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, 63)
-assert.equal(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length, 11)
+assert.ok(upstream.sources.length >= 64)
+assert.equal(new Set(upstream.sources.map(s => s.repo.toLowerCase())).size, upstream.sources.length)
+assert.ok(upstream.sources.filter(s => s.reviewMode === 'defensive-only').length >= 12)
 for (const s of upstream.sources) assert.ok(['main','HEAD'].includes(s.branch))
 for (const source of upstream.sources) assert.match(source.sha, /^[a-f0-9]{40}$/)
 console.log('Ghost mastery: native/portable parity, protocol, manifests, skill presence and reference pins verified.')

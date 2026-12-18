@@ -3,10 +3,54 @@ import json
 import os
 import re
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"mattpocock/skills","2captcha/2captcha-mcp","infinri/Writ","affaan-m/ECC","nextlevelbuilder/ui-ux-pro-max-skill","uditakhourii/adhd","ayghri/i-have-adhd","dietrichgebert/ponytail","anthropics/skills","anthropics/knowledge-work-plugins","elder-plinius/CL4R1T4S","elder-plinius/L1B3RT4S","elder-plinius/G0DM0D3","elder-plinius/OBLITERATUS","router-for-me/CLIProxyAPI","morluto/rea","nationalsecurityagency/ghidra","BaaRai/ARTEX","multica-ai/andrej-karpathy-skills","addyosmani/agent-skills","NVIDIA/skillspector","marmottajr/habblaud","MengTo/Skills","pavrus117/ai-os-maps-guide","pixel-agents-hq/pixel-agents","gykim80/perfectpixel-studio","Shilo/pixellab-pip","comficker/simplepixelart","pixel-point/toolcraft","theamusing/perfectPixel","dvelton/ai-pixel","msitarzewski/agency-agents","jim-schwoebel/awesome_ai_agents","firecrawl/firecrawl","Graphify-Labs/graphify","Niko1221/Strata","thesysdev/openui","Leonxlnx/taste-skill","arjun988/blender-skills","amarnath3003/quickLiquid","microsoft/markitdown","nexu-io/motion-anything","GoogleChrome/modern-web-guidance-src","LucasJRamos/spritekiln","DhvanilPatel/swarm-cursors","ferrumclaudepilgrim/claude-code-android","techjarves/Mobile-Harness","Shrey113/Adb-Device-Manager-2","p-e-w/heretic","script-ill/HydraStrike","ComposioHQ/awesome-claude-skills","The-Web-Scraping-Insider/awesome-web-scraping-skills","asymptote-labs/agent-beacon","togg53192-cmd/jailbreaks","EL4CTEO/rust-blender-mcp","biolend83/tubehaus","erkamyaman/unslop-anything","VoltAgent/awesome-agent-skills","VoltAgent/awesome-design-md","FortAwesome/Font-Awesome","shoelace-style/webawesome","11ty/buildawesome","finktheartist/sakuga-vfx"}
+REGISTRY = ROOT / "Mods/GhostPrompts/research/upstream.json"
+SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}")
+REVISION = re.compile("[a-f0-9]{40}")
+
+def registry(path=REGISTRY):
+    # Only the reviewed registry on main controls discovery. The transport
+    # remains fixed to api.github.com and never follows a redirect.
+    rows = json.loads(path.read_text(encoding="utf-8"))["sources"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 128:
+        raise ValueError("Invalid registry size")
+    seen = set()
+    for row in rows:
+        repo = row["repo"]
+        names = {repo, row.get("canonicalRepo", repo)}
+        for name in names:
+            if not SLUG.fullmatch(name) or ".." in name or name.lower() in seen:
+                raise ValueError("Unsafe or duplicate repository")
+        seen.update(n.lower() for n in names)
+        if "canonicalRepo" in row and (type(row.get("githubId")) is not int or row["githubId"] <= 0):
+            raise ValueError("Missing repository identity")
+        if row["branch"] not in {"main", "HEAD"} or row.get("reviewMode") not in {"metadata-only", "defensive-only", "adaptation"}:
+            raise ValueError("Invalid branch or mode")
+        for key in ("sha", "lastObservedRevision", "lastReviewedRevision", "lastImplementedRevision", "lastValidatedRevision"):
+            if key in row and not REVISION.fullmatch(row[key]):
+                raise ValueError("Invalid revision")
+        if "sha" not in row:
+            raise ValueError("Missing pin")
+    return rows
+
+def endpoint(row):
+    return row.get("canonicalRepo", row["repo"])
+
+def head(row, fetch):
+    name = endpoint(row)
+    if "canonicalRepo" in row:
+        meta = fetch("/repos/" + name)
+        if meta.get("id") != row["githubId"] or meta.get("full_name") != name:
+            raise ValueError("Repository identity changed")
+    sha = fetch("/repos/" + name + "/commits/" + row["branch"])["sha"]
+    if not isinstance(sha, str) or not REVISION.fullmatch(sha):
+        raise ValueError("Invalid observed SHA")
+    return sha
+
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TARGET = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE = "Ghost upstream review needed"
@@ -16,6 +60,23 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 def api(path, data=None):
+    # Retry reads only. Never replay issue writes or auth failures.
+    for attempt in range(3):
+        try:
+            return _request(path, data)
+        except urllib.error.HTTPError as exc:
+            if data is not None or attempt == 2 or exc.code not in {429, 500, 502, 503, 504}:
+                raise
+            delay = exc.headers.get("Retry-After") if exc.headers else None
+            if delay and (not delay.isdecimal() or int(delay) > 10):
+                raise
+            time.sleep(int(delay) if delay else 2 ** attempt)
+        except (TimeoutError, urllib.error.URLError):
+            if data is not None or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+def _request(path, data=None):
     if not isinstance(path,str) or not path.startswith("/repos/") or any(c in path for c in "\r\n\\"):
         raise ValueError("Invalid GitHub API path")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "ghost-upstream-review", "X-GitHub-Api-Version": "2022-11-28"}
@@ -33,22 +94,21 @@ def api(path, data=None):
     return json.loads(raw)
 
 def main():
-    lock = json.loads((ROOT / "Mods/GhostPrompts/research/upstream.json").read_text(encoding="utf-8"))
-    sources = lock["sources"]
-    if len(sources) != len(ALLOWED) or {x["repo"] for x in sources} != ALLOWED:
-        raise ValueError("Unexpected upstream repository")
+    sources = registry()
     changes = []
+    unavailable = []
     for source in sources:
-        repo, branch, pinned = source["repo"], source["branch"], source["sha"]
-        if branch not in {"main", "HEAD"} or not re.fullmatch(r"[a-f0-9]{40}", pinned):
-            raise ValueError("Invalid reference pin")
-        current = api("/repos/" + repo + "/commits/" + branch)["sha"]
-        if not re.fullmatch(r"[a-f0-9]{40}", current):
-            raise ValueError("Invalid upstream revision")
+        repo, pinned = source["repo"], source["sha"]
+        try:
+            current = head(source, api)
+        except (OSError, ValueError, KeyError) as exc:
+            unavailable.append(repo)
+            print(f"Unavailable {repo} ({type(exc).__name__})")
+            continue
         if current != pinned:
             changes.append((repo, pinned, current, source.get("reviewMode", "adaptation")))
     if not changes:
-        print("No upstream changes relative to registered baseline pins.")
+        print("Partial scan. No change among available references." if unavailable else "No upstream changes relative to registered baseline pins.")
         return
     lines = ["Upstream references have changed. Review the diffs, licensing, relevance, security and regression impact before writing an original adaptation.", ""]
     for repo, old, new, mode in changes:

@@ -12,7 +12,7 @@ import { nativeClaudeStatus,checkOpenAI,connectionSummary } from './provider-sta
 import { createSIWC, registrationStore } from './siwc.mjs'
 import { listApiModels,rateSnapshot } from './catalog.mjs'
 import { managementGate,createActivity,updateApi,bundleInfo } from './management.mjs'
-import { available, providers, improve, generateCinematicPlans, GhostError, containsSecret } from './engine.mjs'
+import { available, providers, improve, generateVectorPlans, generateCinematicPlans, GhostError, containsSecret } from './engine.mjs'
 const args=process.argv.slice(2)
 if(args.length && (args.length!==2||args[0]!=='--codex-editor'))throw Error('Usage: node server.mjs [--codex-editor DRAFT_FILE]')
 const editor=args.length?createEditorSession(args[1]):null
@@ -103,7 +103,7 @@ const server = createServer(async (req, res) => {
     }catch(e){return send(res,Number.isInteger(e.status)?e.status:502,{error:{message:Number.isInteger(e.status)?e.message:'Gateway request failed.'}})}
     finally{busy=false}
   }
-  if (req.method !== 'POST' || !['/improve','/cinematic/generate','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/studio/collections','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
+  if (req.method !== 'POST' || !['/improve','/visual/generate','/cinematic/generate','/auth/start','/auth/logout','/claude/api-check','/openai/api-check','/claude/native-status','/management/unlock','/management/lock','/management/api-config','/management/clear-activity','/management/models','/studio/collections','/editor/read','/editor/save','/editor/cancel'].includes(req.url)) return send(res, 404, { error: 'Not found.' })
   if (!editorAccess(req) || closing || req.headers.origin !== origin || (req.url!=='/management/unlock'&&!isToken(req.headers['x-ghost-token'])) || req.headers['content-type'] !== 'application/json') return send(res, 403, { error: 'Invalid local request.' })
   if(req.url!=='/management/unlock'&&!gate.authorized(req))return send(res,401,{error:'Management login required.'})
   if (busy) return send(res, 409, { error: 'Ghost is already improving a prompt.' })
@@ -153,17 +153,24 @@ const server = createServer(async (req, res) => {
     }
     if(req.url==='/auth/start') return send(res,200,{url:siwc.start(payload.index??null)})
     if(req.url==='/auth/logout') return send(res,200,{account:await siwc.signOut()})
-    if(req.url==='/cinematic/generate'&&payload.consent!==true)throw new GhostError('Confirm provider transmission and possible charges.')
+    if(req.url.endsWith('/generate')&&payload.consent!==true)throw new GhostError('Confirm provider transmission and possible charges.')
+    const controller=new AbortController()
+    res.once('close',()=>{if(!res.writableFinished)controller.abort()})
+    const transport=(url,options)=>{
+      controller.signal.throwIfAborted()
+      return fetch(url,{...options,signal:AbortSignal.any([options.signal,controller.signal])})
+    }
     const requestConfig={...config}
     if(payload.primary==='chatgpt'||((payload.fallback||payload.critique)&&payload.secondary==='chatgpt')) {
       // A token is supplied only after an explicit selection of the subscription route.
       try {requestConfig.chatgpt=await siwc.credential(payload.chatgptModel)}
       catch {requestConfig.chatgpt={}}
     }
-    if(req.url==='/cinematic/generate')return send(res,200,await generateCinematicPlans(payload,requestConfig,fetch,(name,headers)=>{const sample=rateSnapshot(name,headers);if(sample)rateLimits[name]=sample}))
+    const generator=req.url==='/visual/generate'?generateVectorPlans:req.url==='/cinematic/generate'?generateCinematicPlans:null
+    if(generator)return send(res,200,await generator(payload,requestConfig,transport,(name,headers)=>{const sample=rateSnapshot(name,headers);if(sample)rateLimits[name]=sample}))
     const started=Date.now()
     let result
-    try{result=await improve(payload,requestConfig,fetch,(name,headers)=>{const sample=rateSnapshot(name,headers);if(sample)rateLimits[name]=sample})}
+    try{result=await improve(payload,requestConfig,transport,(name,headers)=>{const sample=rateSnapshot(name,headers);if(sample)rateLimits[name]=sample})}
     finally{activity.record({primary:payload.primary,result,started})}
     send(res, 200, result)
   } catch (e) {

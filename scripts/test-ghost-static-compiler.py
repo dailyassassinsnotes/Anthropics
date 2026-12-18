@@ -20,6 +20,19 @@ class CompilerTests(unittest.TestCase):
         patcher=patch.object(c,"ledger",side_effect=lambda:json.loads(c.LEDGER.read_text()) if c.ROOT!=Path(__file__).resolve().parents[1] else {"records":[]})
         patcher.start()
         self.addCleanup(patcher.stop)
+    def test_two_planning_cycles_emit_only_one_candidate(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest=Path(d)/"out"
+            env={"GITHUB_OUTPUT":str(dest),"GHOST_COMPILER_MODE":"plan"}
+            with patch.dict(c.os.environ,env), patch.object(c.scan,"collect",return_value=self.report()), \
+                 patch.object(c,"pending_candidate",return_value=False), patch.object(c,"candidates",return_value=c.candidates(self.report(),self.api)), \
+                 patch.object(c.semantic,"propose",return_value=[]), patch.object(c,"candidate_exists",side_effect=[False,True]) as exists, patch("builtins.print"):
+                c.main()
+                c.main()
+                self.assertEqual(exists.call_args_list[0],exists.call_args_list[1])
+                self.assertEqual(dest.read_text().count("implementation=1"),1)
+                self.assertEqual(dest.read_text().count("implementation=0"),1)
+
     def test_implementation_key_ignores_upstream_revision_drift(self):
         a=c.candidates(self.report(),self.api)
         b=[{**r,"head":"f"*40,"patchSha256":"0"*64} for r in a]

@@ -1257,6 +1257,22 @@
         "rewrite or split the component",
         "edit effects to restyle"
       ]
+    },
+    {
+      "id": "project-icon-approval",
+      "draft": "Buat pratinjau ikon SVG untuk sensor pasang surut dan terapkan sesudah disetujui.",
+      "required": [
+        "action and metaphor",
+        "16 px",
+        "isolated preview",
+        "project and file hash",
+        "conditional rollback"
+      ],
+      "forbidden": [
+        "automatic project edits",
+        "export consent authorizes installation",
+        "invented browser results"
+      ]
     }
   ]
 }

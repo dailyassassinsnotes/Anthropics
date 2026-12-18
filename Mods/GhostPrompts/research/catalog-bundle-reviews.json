@@ -1,0 +1,59 @@
+{
+  "asOf": "2026-12-18",
+  "repo": "anthropics/skills",
+  "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "scope": "GitHub tree and blob-reviewed publisher subdirectories linked by the existing entry evidence. No external code execution, live model validation or artwork redistribution.",
+  "bundles": [
+    {
+      "directory": "skills/brand-guidelines",
+      "tree": "1dc8bd3584b80568edae7da16382363e24ecf0f0",
+      "files": {
+        "skills/brand-guidelines/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/brand-guidelines/SKILL.md": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Use measured role colors and font fallback in project previews. Do not import brand identity or fonts."
+    },
+    {
+      "directory": "skills/webapp-testing",
+      "tree": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+      "files": {
+        "skills/webapp-testing/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/webapp-testing/SKILL.md": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+        "skills/webapp-testing/examples/console_logging.py": "9329b5e232ed53d944bfe95e750070117d31b9ab",
+        "skills/webapp-testing/examples/element_discovery.py": "917ba72f52421a1b324f93ae8e38af72010a87b9",
+        "skills/webapp-testing/examples/static_html_automation.py": "90bbedcc08cdb345c74fb938ebad02c0baf56603",
+        "skills/webapp-testing/scripts/with_server.py": "431f2eba16b268b7f3e2ae4daae9db41c0289b6d"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Use element readiness, visibility and isolated browser evidence. Avoid unconditional idle waits, arbitrary server commands, raw console logs and untrusted scripts.",
+      "executableFiles": [
+        "skills/webapp-testing/scripts/with_server.py"
+      ]
+    },
+    {
+      "directory": "skills/theme-factory",
+      "tree": "e05534d132fb1b21f9917840874758e30f0a9b1a",
+      "files": {
+        "skills/theme-factory/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/theme-factory/SKILL.md": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+        "skills/theme-factory/theme-showcase.pdf": "24495d145c95917aba3a3445f7105444b6f7cfcc",
+        "skills/theme-factory/themes/arctic-frost.md": "e9f1eb0574e377ec8be59a71a1c206958f8b253e",
+        "skills/theme-factory/themes/botanical-garden.md": "0c95bf7349c26996c7d43d6c0276a285287a9ffe",
+        "skills/theme-factory/themes/desert-rose.md": "ea7c74eb80794fe15f870e12c5588b2a988f77a1",
+        "skills/theme-factory/themes/forest-canopy.md": "90c2b26518d8d7ff1d58981def5e93e2eca01780",
+        "skills/theme-factory/themes/golden-hour.md": "ed8fc256f4e9b2dfffd46e82fdc451c32f87dbb1",
+        "skills/theme-factory/themes/midnight-galaxy.md": "97e1c5f380eba51cd8956ec96114629c6540b76e",
+        "skills/theme-factory/themes/modern-minimalist.md": "6bd26a29beb09e663a1c049f5f8ec86189ae2db2",
+        "skills/theme-factory/themes/ocean-depths.md": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+        "skills/theme-factory/themes/sunset-boulevard.md": "df799a0cc0e61c9226e52725afb45a1c6388f242",
+        "skills/theme-factory/themes/tech-innovation.md": "e029a435fb02647e6fd0b440618ae21f326d35e1"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Read the entrypoint and ten specification files and inspected all ten rendered showcase pages. Comparing themes on a common layout helps expose low contrast. Use actual project controls, measured text and icon contrast and independent approval, without copying theme values, artwork or templates."
+    }
+  ]
+}

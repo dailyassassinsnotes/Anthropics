@@ -1,3 +1,4 @@
+import {projectQA} from './project-preview.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync, readdirSync, readFileSync } from 'node:fs'
@@ -87,6 +88,33 @@ try{
   await page.waitForFunction(()=>document.querySelector('#draft').value==='Improved: Build a responsive website')
   assert.equal(await page.locator('#compare-original').inputValue(),'Build a responsive website')
   assert.equal(await page.locator('#compare-optimized').inputValue(),'Improved: Build a responsive website')
+  const studio=page.locator('#visual-asset-studio')
+  await studio.locator('summary').first().click()
+  await page.locator('#asset-generate').click()
+  assert.equal(await page.locator('#asset-gallery button').count(),6)
+  await page.locator('#asset-gallery button').first().click()
+  assert.deepEqual(await page.locator('#asset-context svg').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width)),[16,20,24,32,48,16,20,24,32,48])
+  await studio.locator('.asset-custom summary').click()
+  await page.locator('#asset-count').selectOption('2')
+  await page.locator('#asset-label').fill('Tidal orbit recorder')
+  await page.locator('#asset-consent').check()
+  await page.locator('#asset-suggest').click()
+  await page.locator('#asset-gallery ellipse').waitFor()
+  await page.locator('#asset-gallery button').first().press('Enter')
+  await page.locator('#asset-approve').click()
+  await page.locator('#asset-recipe').click()
+  await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.includes('Recipe copied'))
+  const recipe=JSON.parse(await page.evaluate(()=>navigator.clipboard.readText()))
+  assert.equal(recipe.index,0)
+  assert.equal(recipe.plans.length,2)
+  if(process.env.GHOST_QA_OUTPUT){
+    mkdirSync(process.env.GHOST_QA_OUTPUT,{recursive:true})
+    await studio.screenshot({path:path.join(process.env.GHOST_QA_OUTPUT,'visual-studio.png')})
+  }
+  await page.locator('#asset-label').fill('Revision B')
+  assert.equal(await page.locator('#asset-recipe').isDisabled(),true)
+  assert.equal(await page.locator('#asset-copy').isDisabled(),true)
+  await studio.locator('summary').first().click()
   await page.locator('#cinematic-plan-studio summary').click()
   await page.locator('#cinematic-concept').fill('Original layered gaming interaction')
   await page.locator('#cinematic-count').selectOption('2')
@@ -131,6 +159,11 @@ try{
   await button.click()
   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not overwritten'))
   assert.equal(await draft.inputValue(),'provider failure')
+  await draft.fill('cancel request')
+  await button.click()
+  await page.locator('#stop-rewrite').click()
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Stopped.'))
+  assert.equal(await draft.inputValue(),'cancel request')
   await draft.fill('slow draft')
   await button.click()
   await draft.fill('Edited during request')
@@ -231,6 +264,7 @@ try{
   await page.getByRole('link',{name:'Prompt Studio',exact:true}).click()
   const output=process.env.GHOST_QA_OUTPUT||path.join(home,'screenshots')
   mkdirSync(output,{recursive:true})
+  await projectQA(browser,output)
   for(const [width,height] of [[1920,1080],[1440,900],[1280,720],[768,1024],[390,844],[320,900]]){
     await page.setViewportSize({width,height})
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow at '+width)

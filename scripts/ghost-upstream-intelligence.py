@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,6 @@ watch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(watch)
 SHA = re.compile(r"[a-f0-9]{40}")
 SPDX = re.compile(r"[A-Za-z0-9.+-]{1,64}")
-MODES = {"adaptation", "defensive-only", "metadata-only"}
 STATUSES = {"ahead", "behind", "diverged", "identical", "unknown"}
 LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"}
 TARGETS = {
@@ -30,33 +30,32 @@ TARGETS = {
     "anthropics/knowledge-work-plugins": ["ghost-knowledge-work"],
 }
 def sources():
-    rows = json.loads(REGISTRY.read_text(encoding="utf-8"))["sources"]
-    if len(rows) != len(watch.ALLOWED) or {x["repo"] for x in rows} != watch.ALLOWED:
-        raise ValueError("Unexpected registry")
-    for row in rows:
-        if row["branch"] not in {"main", "HEAD"} or not SHA.fullmatch(row["sha"]) or row.get("reviewMode", "adaptation") not in MODES:
-            raise ValueError("Invalid source")
-    return {x["repo"]: x for x in rows}
+    return {x["repo"]: x for x in watch.registry(REGISTRY)}
 
-def classification(repo, mode, license_id, status, count):
+def classification(repo, mode, license_id, status, count, moved=False):
     if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI":
         return "metadata-only", []
-    if status != "ahead" or count >= 300 or license_id not in LICENSES:
+    if moved or status != "ahead" or count >= 300 or license_id not in LICENSES:
         return "manual-review", []
     return "candidate-review", TARGETS.get(repo, [])
 
-def collect(api=watch.api):
+def collect(api=watch.api, *, tolerate_unavailable=False):
     records = []
     for repo, row in sorted(sources().items()):
-        current = api(f"/repos/{repo}/commits/{row['branch']}")["sha"]
-        if not isinstance(current, str) or not SHA.fullmatch(current):
-            raise ValueError("Invalid observed SHA")
-        if current == row["sha"]:
+        name = watch.endpoint(row)
+        mode = row["reviewMode"]
+        try:
+            current = watch.head(row, api)
+            if current == row["sha"]:
+                continue
+            restricted = mode != "adaptation" or repo == "router-for-me/CLIProxyAPI" or name != repo
+            comparison = {} if restricted else api(f"/repos/{name}/compare/{row['sha']}...{current}?per_page=1")
+            meta = api(f"/repos/{name}")
+        except (OSError, KeyError, ValueError) as exc:
+            if not tolerate_unavailable:
+                raise
+            print(f"::warning::Unavailable {repo} ({type(exc).__name__}). Review manually.", file=sys.stderr)
             continue
-        mode = row.get("reviewMode", "adaptation")
-        # Restricted and index-only sources are revision metadata, never diff inputs.
-        comparison = {} if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI" else api(f"/repos/{repo}/compare/{row['sha']}...{current}?per_page=1")
-        meta = api(f"/repos/{repo}")
         license_id = (meta.get("license") or {}).get("spdx_id")
         if not isinstance(license_id, str) or not SPDX.fullmatch(license_id):
             license_id = "UNKNOWN"
@@ -66,7 +65,7 @@ def collect(api=watch.api):
         files = comparison.get("files")
         count = len(files) if isinstance(files, list) else 300
         ahead = comparison.get("ahead_by", 0)
-        disposition, targets = classification(repo, mode, license_id, status, count)
+        disposition, targets = classification(repo, mode, license_id, status, count, name != repo)
         records.append(dict(repo=repo, base=row["sha"], head=current, mode=mode, license=license_id,
                             status=status, ahead=ahead, reportedFiles=count, disposition=disposition, proposedSkills=targets))
     result = {"schema": 1, "records": records}
@@ -94,7 +93,7 @@ def validate(report):
         for key, maximum in (("ahead", 10000000), ("reportedFiles", 300)):
             if type(row[key]) is not int or not 0 <= row[key] <= maximum:
                 raise ValueError("Invalid bounded count")
-        expected, skills = classification(repo,row["mode"],row["license"],row["status"],row["reportedFiles"])
+        expected, skills = classification(repo,row["mode"],row["license"],row["status"],row["reportedFiles"],watch.endpoint(source)!=repo)
         if row["disposition"] != expected or row["proposedSkills"] != skills:
             raise ValueError("Candidate classification mismatch")
     if [r["repo"] for r in report["records"]] != sorted(seen):
@@ -117,7 +116,7 @@ def main():
         if report["records"]:
             REPORT.write_text(canonical(report), encoding="utf-8")
         return
-    report = collect()
+    report = collect(tolerate_unavailable=True)
     print(canonical(report), end="")
     if args.output:
         encoded = base64.b64encode(canonical(report).encode()).decode("ascii") if report["records"] else ""

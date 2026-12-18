@@ -140,3 +140,14 @@ test('layered VFX plan method is available without unrelated prompt execution',(
  assert.ok(r.library.includes('LAYERED CINEMATIC MOTION PLAN GENERATION'));assert.ok(r.library.includes('deterministic seeds'))
  assert.equal(selectMastery('Translate hello').domains.length,0)
 })
+test('EN and ID project icon briefs select the same contract across native handoffs',async()=>{
+ const {compileMastery:native}=await import('../GhostPrompts/hooks/mastery-router.ts')
+ const other=readFileSync(new URL('../GhostPrompts/skills/ghost/references/mastery.md',import.meta.url),'utf8')
+ for(const brief of ['Project SVG icon preview for a tidal recorder','Buat pratinjau ikon sensor pasang surut']){
+  const a=compileMastery(brief,library),b=native(brief,other)
+  assert.equal(a.mode,'selected')
+  assert.deepEqual(a,b)
+  for(const phrase of ['revision hash','16, 20, 24, 32 and 48','installed hash','Export consent'])assert.ok(b.library.includes(phrase))
+  assert.deepEqual(compileMastery(brief,other),native(brief,library))
+ }
+})
