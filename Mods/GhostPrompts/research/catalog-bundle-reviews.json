@@ -1,0 +1,37 @@
+{
+  "asOf": "2026-12-18",
+  "repo": "anthropics/skills",
+  "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "scope": "GitHub tree and blob-reviewed publisher subdirectories linked by the existing entry evidence. No external code execution, live model validation or artwork redistribution.",
+  "bundles": [
+    {
+      "directory": "skills/brand-guidelines",
+      "tree": "1dc8bd3584b80568edae7da16382363e24ecf0f0",
+      "files": {
+        "skills/brand-guidelines/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/brand-guidelines/SKILL.md": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Use measured role colors and font fallback in project previews. Do not import brand identity or fonts."
+    },
+    {
+      "directory": "skills/webapp-testing",
+      "tree": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+      "files": {
+        "skills/webapp-testing/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/webapp-testing/SKILL.md": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+        "skills/webapp-testing/examples/console_logging.py": "9329b5e232ed53d944bfe95e750070117d31b9ab",
+        "skills/webapp-testing/examples/element_discovery.py": "917ba72f52421a1b324f93ae8e38af72010a87b9",
+        "skills/webapp-testing/examples/static_html_automation.py": "90bbedcc08cdb345c74fb938ebad02c0baf56603",
+        "skills/webapp-testing/scripts/with_server.py": "431f2eba16b268b7f3e2ae4daae9db41c0289b6d"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Use element readiness, visibility and isolated browser evidence. Avoid unconditional idle waits, arbitrary server commands, raw console logs and untrusted scripts.",
+      "executableFiles": [
+        "skills/webapp-testing/scripts/with_server.py"
+      ]
+    }
+  ]
+}

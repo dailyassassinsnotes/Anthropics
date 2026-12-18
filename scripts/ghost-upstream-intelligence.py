@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,13 +31,7 @@ TARGETS = {
     "anthropics/knowledge-work-plugins": ["ghost-knowledge-work"],
 }
 def sources():
-    rows = json.loads(REGISTRY.read_text(encoding="utf-8"))["sources"]
-    if len(rows) != len(watch.ALLOWED) or {x["repo"] for x in rows} != watch.ALLOWED:
-        raise ValueError("Unexpected registry")
-    for row in rows:
-        if row["branch"] not in {"main", "HEAD"} or not SHA.fullmatch(row["sha"]) or row.get("reviewMode", "adaptation") not in MODES:
-            raise ValueError("Invalid source")
-    return {x["repo"]: x for x in rows}
+    return {x["repo"]: x for x in watch.registry(REGISTRY)}
 
 def classification(repo, mode, license_id, status, count):
     if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI":
@@ -45,18 +40,23 @@ def classification(repo, mode, license_id, status, count):
         return "manual-review", []
     return "candidate-review", TARGETS.get(repo, [])
 
-def collect(api=watch.api):
+def collect(api=watch.api, *, tolerate_unavailable=False):
     records = []
     for repo, row in sorted(sources().items()):
-        current = api(f"/repos/{repo}/commits/{row['branch']}")["sha"]
-        if not isinstance(current, str) or not SHA.fullmatch(current):
-            raise ValueError("Invalid observed SHA")
-        if current == row["sha"]:
-            continue
+        name = watch.endpoint(row)
         mode = row.get("reviewMode", "adaptation")
-        # Restricted and index-only sources are revision metadata, never diff inputs.
-        comparison = {} if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI" else api(f"/repos/{repo}/compare/{row['sha']}...{current}?per_page=1")
-        meta = api(f"/repos/{repo}")
+        try:
+            current = watch.head(row, api)
+            if current == row["sha"]:
+                continue
+            restricted = mode != "adaptation" or repo == "router-for-me/CLIProxyAPI" or name != repo
+            comparison = {} if restricted else api(f"/repos/{name}/compare/{row['sha']}...{current}?per_page=1")
+            meta = api(f"/repos/{name}")
+        except (OSError, KeyError, ValueError) as exc:
+            if not tolerate_unavailable:
+                raise
+            print(f"::warning::Unavailable {repo} ({type(exc).__name__}). Review manually.", file=sys.stderr)
+            continue
         license_id = (meta.get("license") or {}).get("spdx_id")
         if not isinstance(license_id, str) or not SPDX.fullmatch(license_id):
             license_id = "UNKNOWN"

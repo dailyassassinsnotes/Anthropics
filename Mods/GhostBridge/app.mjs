@@ -185,23 +185,48 @@ try{await management.enter();if(config?.editorMode){
 }if(config)status.textContent=Object.values(config.providers).some(Boolean)?'Ready. Choose a provider and press Ghost.':'Connect ChatGPT or configure an API key and model.'}catch(e){status.textContent=e.message}
 sync()
 draft.addEventListener('input', sync)
+let rewriteController
+$('stop-rewrite').addEventListener('click',()=>rewriteController?.abort())
+$('asset-suggest').addEventListener('click',async()=>{
+ if(running||statusBusy||editorEnding||authBusy||!config)return
+ const feedback=$('asset-feedback'),consent=$('asset-consent'),button=$('asset-suggest'),root=$('visual-asset-studio')
+ const primary=provider.value,chatgptModel=model.value
+ if(!consent.checked||!config.providers[primary]){feedback.textContent='Select a configured provider and confirm transmission first.';return}
+ const style=Object.fromEntries(['technique','color','corner','palette'].map(k=>[k,$('asset-'+k).value]))
+ style.opticalSize=$('asset-optical').value;style.stroke=Number($('asset-weight').value)
+ let edited=false
+ const changed=()=>{edited=true}
+ root.addEventListener('input',changed)
+ running=true;button.disabled=true;sync();feedback.textContent='Requesting shapes from '+primary+'…'
+ try{
+  const result=await post('/visual/generate',{concept:$('asset-label').value,count:Number($('asset-count').value),style,primary,chatgptModel,consent:true})
+  if(edited||provider.value!==primary||model.value!==chatgptModel){feedback.textContent='Inputs changed. Response discarded.';return}
+  $('asset-plans').value=JSON.stringify(result.plans)
+  $('asset-plan-mode').checked=true
+  $('asset-generate').click()
+  feedback.textContent='Geometry checked locally. Review recognition and contrast before export.'
+ }catch(e){feedback.textContent=e.message}
+ finally{root.removeEventListener('input',changed);consent.checked=false;running=false;button.disabled=false;await loadConfig().catch(()=>{});sync()}
+})
 ghost.addEventListener('click', async () => {
   if (running||editorEnding||statusBusy||authBusy||!config) return
   const original = draft.value
   if(attachments.length&&!$('attachment-consent').checked){status.textContent='Confirm attachment transmission first.';return}
   if (($('fallback').checked||$('critique').checked)&&(!secondary.value||secondary.value===provider.value)){status.textContent='Choose a different second provider first.';return}
   if (!original.trim()) { status.textContent = 'Type a prompt first, then press Ghost.'; return }
+  rewriteController=new AbortController();$('stop-rewrite').hidden=false
   running = true; $('refresh-status').disabled=true; $('native-check').disabled=true; $('openai-check').disabled=true; $('login').disabled=true; $('logout').disabled=true; $('claude-check').disabled=true; sync(); preview.hidden = true; status.textContent = 'Ghost is improving your prompt...'
   try {
-    const response = await fetch('/improve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked, profile: $('optimization-profile').value, attachments, attachmentConsent: $('attachment-consent').checked }) })
+    const response = await fetch('/improve', { signal:rewriteController.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ghost-Token': config.token,...editorHeaders }, body: JSON.stringify({ draft: original, primary: provider.value, secondary: secondary.value||null, chatgptModel:model.value, fallback: $('fallback').checked, critique: $('critique').checked, profile: $('optimization-profile').value, attachments, attachmentConsent: $('attachment-consent').checked }) })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error || 'Ghost could not improve the prompt.')
+    rewriteController.signal.throwIfAborted()
     clearAttachments();remember(original,result)
     if (draft.value === original) { undo = original; draft.value = result.prompt }
     else { candidate.value = result.prompt; preview.hidden = false }
     status.textContent = ['Rewrite ready for review. Nothing was submitted to another chat.', 'Provider: ' + result.provider + (result.reviewed ? '; reviewed by ' + result.reviewProvider : ''), result.status, result.notes].filter(Boolean).join(' ')
-  } catch (error) { status.textContent = (error.message || 'Request failed.') + ' Your draft was not overwritten.' }
-  finally { $('attachment-consent').checked=false;running = false; await loadConfig().catch(()=>{}); sync() }
+  } catch (error) { status.textContent = (error.name==='AbortError'?'Stopped. A request already received may still be billed.':error.message || 'Request failed.') + ' Your draft was not overwritten.' }
+  finally { rewriteController=null;$('stop-rewrite').hidden=true;$('attachment-consent').checked=false;running = false; await loadConfig().catch(()=>{}); sync() }
 })
 $('undo').addEventListener('click', () => { const old = draft.value; draft.value = undo; undo = old; sync(); status.textContent = 'Previous draft restored.' })
 $('apply').addEventListener('click', () => { undo = draft.value; draft.value = candidate.value; preview.hidden = true; sync(); status.textContent = 'Rewrite placed in draft. Review before using.' })

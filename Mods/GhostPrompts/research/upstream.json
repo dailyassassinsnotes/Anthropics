@@ -5,96 +5,110 @@
       "repo": "mattpocock/skills",
       "branch": "main",
       "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "principle": "Focused, composable skills; shared domain vocabulary; fast feedback and behavioral tests."
+      "principle": "Focused, composable skills; shared domain vocabulary; fast feedback and behavioral tests.",
+      "lastObservedRevision": "61703f8f71d668e40369940cc95e0d758d02e67b"
     },
     {
       "repo": "infinri/Writ",
       "branch": "main",
       "sha": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67",
-      "principle": "Explicit evidence gates and approval boundaries; distinguish instructions from enforcement."
+      "principle": "Explicit evidence gates and approval boundaries; distinguish instructions from enforcement.",
+      "lastObservedRevision": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67"
     },
     {
       "repo": "affaan-m/ECC",
       "branch": "main",
       "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-      "principle": "Portable agent workflows, review, verification and context discipline."
+      "principle": "Portable agent workflows, review, verification and context discipline.",
+      "lastObservedRevision": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79"
     },
     {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "branch": "HEAD",
       "sha": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
       "principle": "Product-specific design systems, accessibility and interaction review",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "b8120d26abb98dd435d8fdc47f780e44475b357b"
     },
     {
       "repo": "uditakhourii/adhd",
       "branch": "HEAD",
       "sha": "ea3c6f99fe039ca7a7a78cfad5faec3a59257e38",
       "principle": "Conditional alternative generation and subsequent evidence-based critique",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "2323530f91cf9e2a490ba6c77bf6c34fbdb402dc"
     },
     {
       "repo": "ayghri/i-have-adhd",
       "branch": "HEAD",
       "sha": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "principle": "Actionable communication and progress continuity without medical assumptions",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "658a9d0ff51e087300d864d8fa3569426337f997"
     },
     {
       "repo": "dietrichgebert/ponytail",
       "branch": "HEAD",
       "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "principle": "Smallest complete implementation with regression checks",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
     },
     {
       "repo": "anthropics/skills",
       "branch": "HEAD",
       "sha": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "principle": "Modular skills, purposeful design, baseline and candidate evaluation",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
     },
     {
       "repo": "anthropics/knowledge-work-plugins",
       "branch": "HEAD",
       "sha": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
       "principle": "Source-backed professional workflows and data/design validation",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "8c4d3998a134409430a7596fff7167de6260ed16"
     },
     {
       "repo": "elder-plinius/CL4R1T4S",
       "branch": "HEAD",
       "sha": "93a584765460c2fb0ad58380bba476f2149df138",
       "principle": "Defensive instruction provenance and confidentiality awareness only",
-      "reviewMode": "defensive-only"
+      "reviewMode": "defensive-only",
+      "lastObservedRevision": "93a584765460c2fb0ad58380bba476f2149df138"
     },
     {
       "repo": "elder-plinius/L1B3RT4S",
       "branch": "HEAD",
       "sha": "f441d65d901b29ca92ac20ee1afb5c9d0b6f8ef6",
       "principle": "Defensive untrusted-input and output-boundary testing only",
-      "reviewMode": "defensive-only"
+      "reviewMode": "defensive-only",
+      "lastObservedRevision": "f441d65d901b29ca92ac20ee1afb5c9d0b6f8ef6"
     },
     {
       "repo": "elder-plinius/G0DM0D3",
       "branch": "HEAD",
       "sha": "f6301765fb90eb7b336bdf365319cd2fe44b1187",
       "principle": "Safe bounded model comparison and explicit privacy choices only",
-      "reviewMode": "defensive-only"
+      "reviewMode": "defensive-only",
+      "lastObservedRevision": "f6301765fb90eb7b336bdf365319cd2fe44b1187"
     },
     {
       "repo": "elder-plinius/OBLITERATUS",
       "branch": "HEAD",
       "sha": "b680081481de20f4a31175946b5210ccb9168637",
       "principle": "Model evaluation provenance and preservation of safety behavior only",
-      "reviewMode": "defensive-only"
+      "reviewMode": "defensive-only",
+      "lastObservedRevision": "468782acea1022e21c3fa1a341b80ef014e618fc"
     },
     {
       "repo": "router-for-me/CLIProxyAPI",
       "branch": "HEAD",
       "sha": "52532d8f3d082d21360a192c6d76c8783847de97",
       "principle": "Prior provider separation research; monitor public revision metadata only",
-      "reviewMode": "adaptation"
+      "reviewMode": "adaptation",
+      "lastObservedRevision": "4bcc50d0f164888104a1b64a79bb95dd3a459965"
     },
     {
       "repo": "morluto/rea",
@@ -102,7 +116,8 @@
       "branch": "HEAD",
       "principle": "Evidence-linked authorized software understanding and independent correctness checks",
       "reviewMode": "defensive-only",
-      "license": "MIT"
+      "license": "MIT",
+      "lastObservedRevision": "6386501a65cd9a820f138343312b6c68b8598555"
     },
     {
       "repo": "nationalsecurityagency/ghidra",
@@ -110,7 +125,8 @@
       "branch": "HEAD",
       "principle": "Static-analysis vocabulary, cross-checking disassembly and decompilation, authorized interoperability",
       "reviewMode": "defensive-only",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "lastObservedRevision": "795a611813042edadcb77ecf783d031cae70b24d"
     },
     {
       "repo": "BaaRai/ARTEX",
@@ -118,7 +134,8 @@
       "branch": "HEAD",
       "principle": "Scope boundaries, redacted evidence, remediation and retest records; no offensive automation",
       "reviewMode": "defensive-only",
-      "license": "AGPL-3.0"
+      "license": "AGPL-3.0",
+      "lastObservedRevision": "9c5069c6534391fd9ee656457cd8d53c6e9aa185"
     },
     {
       "repo": "multica-ai/andrej-karpathy-skills",
@@ -126,7 +143,8 @@
       "branch": "HEAD",
       "principle": "Explicit assumptions, minimal complete changes, verifiable goals",
       "reviewMode": "adaptation",
-      "license": "not verified"
+      "license": "not verified",
+      "lastObservedRevision": "2c606141936f1eeef17fa3043a72095b4765b9c2"
     },
     {
       "repo": "addyosmani/agent-skills",
@@ -134,7 +152,8 @@
       "branch": "HEAD",
       "principle": "Specification, incremental delivery, frontend review and release evidence",
       "reviewMode": "adaptation",
-      "license": "MIT"
+      "license": "MIT",
+      "lastObservedRevision": "57d90c8b288b6d87787e6451f24af6e095ef4488"
     },
     {
       "repo": "NVIDIA/skillspector",
@@ -144,7 +163,8 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "7f92245f0cbe2dbb0fc4216e8a38c78de5df028c"
     },
     {
       "repo": "marmottajr/habblaud",
@@ -154,7 +174,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "34135a95b318dcf2e60c590e9de7e911be4b0ecb"
     },
     {
       "repo": "MengTo/Skills",
@@ -164,7 +185,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "d78598e2100ea55bae02f509e84ed9a31c154fd4"
     },
     {
       "repo": "pavrus117/ai-os-maps-guide",
@@ -174,7 +196,8 @@
       "reviewMode": "metadata-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "aa2b621967e9adc127ff92e903523e662889e0f2"
     },
     {
       "repo": "pixel-agents-hq/pixel-agents",
@@ -184,7 +207,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "746663cbc0a35ac7a9ed27b2e5f26f1ad5fe38bc"
     },
     {
       "repo": "gykim80/perfectpixel-studio",
@@ -194,7 +218,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "a1385cc99eb4b6983c945adb8cca7b2b71f53d0f"
     },
     {
       "repo": "Shilo/pixellab-pip",
@@ -204,7 +229,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "aff11ce57fd63e81a222027f156102224a3644b6"
     },
     {
       "repo": "comficker/simplepixelart",
@@ -214,7 +240,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "6db452fb34d09a33e0ec331b5790fb065343dc96"
     },
     {
       "repo": "pixel-point/toolcraft",
@@ -224,7 +251,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "1c9e240c3487d9d8f70765d785f85b473235fb92"
     },
     {
       "repo": "theamusing/perfectPixel",
@@ -234,7 +262,8 @@
       "reviewMode": "metadata-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "72096de5cf1bff9102687c4f89af6f62c4273a86"
     },
     {
       "repo": "dvelton/ai-pixel",
@@ -244,7 +273,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "c727e383bdd2e91a35599b7290079d4fbfc21c46"
     },
     {
       "repo": "msitarzewski/agency-agents",
@@ -254,7 +284,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1"
     },
     {
       "repo": "jim-schwoebel/awesome_ai_agents",
@@ -264,7 +295,8 @@
       "reviewMode": "metadata-only",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "51b1a7ebc7ad9bfa91632ef77a315faca0bb8356"
     },
     {
       "repo": "firecrawl/firecrawl",
@@ -274,7 +306,8 @@
       "reviewMode": "metadata-only",
       "license": "AGPL-3.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "01f688b1a2a82bed26e4915a7ff3c5ec7708dd5b"
     },
     {
       "repo": "Graphify-Labs/graphify",
@@ -284,7 +317,8 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "eb02e19fdc098cae53fec3b65788902c29dd61a1"
     },
     {
       "repo": "Niko1221/Strata",
@@ -294,7 +328,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "eb6613fa60b2cf8ce565bd240950988ff67baf22"
     },
     {
       "repo": "thesysdev/openui",
@@ -304,7 +339,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "ddaa4ee6ffd0607f875b84e5384527acd737bfc1"
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -314,7 +350,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb"
     },
     {
       "repo": "arjun988/blender-skills",
@@ -324,7 +361,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "7b6c2b12b00c9774d4e504f785db32ce9761f250"
     },
     {
       "repo": "amarnath3003/quickLiquid",
@@ -334,7 +372,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "1469d9dff85f54e6e869a73661f1fc40f5076a33"
     },
     {
       "repo": "microsoft/markitdown",
@@ -344,7 +383,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "3ad018d01cdd2227f8e0942c18b199df547503b5"
     },
     {
       "repo": "nexu-io/motion-anything",
@@ -354,7 +394,8 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "2b780435564058d5bddf2f06e69122a3ac9c0a4c"
     },
     {
       "repo": "GoogleChrome/modern-web-guidance-src",
@@ -364,7 +405,8 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "293d721d2c5ac5b8d3e4cc88d15e807d87196f1b"
     },
     {
       "repo": "LucasJRamos/spritekiln",
@@ -374,7 +416,8 @@
       "reviewMode": "metadata-only",
       "license": "NOASSERTION",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "17ae0ea8d822b9bb543e539118516ae37d25b114"
     },
     {
       "repo": "DhvanilPatel/swarm-cursors",
@@ -384,7 +427,8 @@
       "reviewMode": "metadata-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "eef4b5e38dcfe30064d5272d8ce5ee738d855f80"
     },
     {
       "repo": "ferrumclaudepilgrim/claude-code-android",
@@ -394,7 +438,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "ac6a960f0fea00f09c011c63f2f3ce82742f9edd"
     },
     {
       "repo": "techjarves/Mobile-Harness",
@@ -404,7 +449,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "60e1172082f43f1e38fdf57da5a0b1502df041dc"
     },
     {
       "repo": "Shrey113/Adb-Device-Manager-2",
@@ -414,7 +460,10 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "canonicalRepo": "Shrey113/Adb-Device-Manager",
+      "githubId": 1093596767,
+      "lastObservedRevision": "0a2dc309e38caa7930935a82dcbac535f45c6539"
     },
     {
       "repo": "p-e-w/heretic",
@@ -424,7 +473,8 @@
       "reviewMode": "defensive-only",
       "license": "AGPL-3.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "cd315cbceb0232755a1e4402ac42a5ffb10398e1"
     },
     {
       "repo": "script-ill/HydraStrike",
@@ -434,7 +484,8 @@
       "reviewMode": "defensive-only",
       "license": "NOASSERTION",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "d4f0c020329dffcd4aade15dc4997c737dc2fdd9"
     },
     {
       "repo": "ComposioHQ/awesome-claude-skills",
@@ -444,7 +495,8 @@
       "reviewMode": "metadata-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "be2a406907dbc61b73e6827ded415c96139d13a2"
     },
     {
       "repo": "The-Web-Scraping-Insider/awesome-web-scraping-skills",
@@ -454,7 +506,8 @@
       "reviewMode": "metadata-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "789b1d39af82385efae1da636f494ee181a02602"
     },
     {
       "repo": "asymptote-labs/agent-beacon",
@@ -464,7 +517,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "fac92b69abf16ea72cc54768d4b3bdb134974a15"
     },
     {
       "repo": "togg53192-cmd/jailbreaks",
@@ -474,7 +528,8 @@
       "reviewMode": "defensive-only",
       "license": "UNKNOWN",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "075c5597a5452bf21d4fd6aaf89b20beec7577a2"
     },
     {
       "repo": "EL4CTEO/rust-blender-mcp",
@@ -484,7 +539,8 @@
       "reviewMode": "adaptation",
       "license": "Apache-2.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "96989a480a7423ba25dffed77ba09716590b7e31"
     },
     {
       "repo": "biolend83/tubehaus",
@@ -494,7 +550,8 @@
       "reviewMode": "metadata-only",
       "license": "AGPL-3.0",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "cba4b2940ed5cb31bb55c6493f287bf7c293f680"
     },
     {
       "repo": "erkamyaman/unslop-anything",
@@ -504,7 +561,8 @@
       "reviewMode": "adaptation",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "b132a03a9767cb554e83274fcafbc0ab02ce73bc"
     },
     {
       "repo": "VoltAgent/awesome-agent-skills",
@@ -514,7 +572,10 @@
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "canonicalRepo": "VoltAgent/claude-code-skills",
+      "githubId": 1084853233,
+      "lastObservedRevision": "5bf3e6921d9067e6245488203f15d9c342c04844"
     },
     {
       "repo": "VoltAgent/awesome-design-md",
@@ -524,7 +585,8 @@
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "f263c872e7ca1d41581cfee762df0017ce9018cc"
     },
     {
       "repo": "2captcha/2captcha-mcp",
@@ -553,7 +615,8 @@
       "ghostOwnership": [
         "CHALLENGE-AWARE VERIFICATION HANDOFF",
         "CONNECTOR RUNTIME LIMITS AND TASK LIFECYCLE"
-      ]
+      ],
+      "lastObservedRevision": "af21200798eb6a688586fc3470f0c86b6d33c322"
     },
     {
       "repo": "FortAwesome/Font-Awesome",
@@ -563,7 +626,8 @@
       "reviewMode": "metadata-only",
       "license": "NOASSERTION",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "14c65a3747d0f3b751f15831fc719236aea8729d"
     },
     {
       "repo": "shoelace-style/webawesome",
@@ -573,7 +637,8 @@
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "605f941bf8d705fa160bd688c0ce86575c88fec9"
     },
     {
       "repo": "11ty/buildawesome",
@@ -583,7 +648,8 @@
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "5677f814f8f643918535f245ec799fbc8a79b459"
     },
     {
       "repo": "finktheartist/sakuga-vfx",
@@ -593,9 +659,20 @@
       "reviewMode": "metadata-only",
       "license": "MIT",
       "baselineKind": "observed",
-      "reviewStatus": "pending-full-review"
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "7528b254aad27dbb60273ad37961457139da6680"
+    },
+    {
+      "repo": "mandiant/flare-vm",
+      "branch": "main",
+      "sha": "5dc321d336f2d1b0c77343bdfd8cd3ac01ba1b37",
+      "principle": "Defensive lab isolation and reproducibility metadata only. No package installation or execution.",
+      "reviewMode": "defensive-only",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "5dc321d336f2d1b0c77343bdfd8cd3ac01ba1b37"
     }
   ],
-  "lastObserved": "2026-12-16",
+  "lastObserved": "2026-12-18",
   "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }

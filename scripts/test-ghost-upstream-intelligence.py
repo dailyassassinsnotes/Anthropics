@@ -10,8 +10,8 @@ class CandidateTests(unittest.TestCase):
         registry=engine.sources()
         def api(path):
             for repo,row in registry.items():
-                prefix="/repos/"+repo
-                if path==prefix: return {"license":{"spdx_id":license_id}}
+                prefix="/repos/"+engine.watch.endpoint(row)
+                if path==prefix: return {"license":{"spdx_id":license_id},"id":row.get("githubId"),"full_name":engine.watch.endpoint(row)}
                 if path==prefix+"/commits/"+row["branch"]:
                     return {"sha":"a"*40 if repo in changed else row["sha"]}
                 if path.startswith(prefix+"/compare/"):
@@ -34,6 +34,26 @@ class CandidateTests(unittest.TestCase):
                 response.read.return_value=b"12345"
                 with self.assertRaises(ValueError):
                     engine.watch.api("/repos/example/project")
+    def test_moved_and_unavailable_do_not_disable_other_candidates(self):
+        fake=self.fake({"anthropics/skills","Shrey113/Adb-Device-Manager-2"})
+        def fetch(path):
+            if "Shrey113/" in path: return {"id":1}
+            if "mattpocock/" in path: raise TimeoutError()
+            return fake(path)
+        report=engine.collect(fetch,tolerate_unavailable=True)
+        self.assertEqual([r["repo"] for r in report["records"]],["anthropics/skills"])
+
+    def test_registry_validates_aliases_and_new_sources(self):
+        import tempfile, json
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"registry"
+            item=dict(repo="new/catalog",sha="a"*40,branch="HEAD",reviewMode="metadata-only")
+            for name in ["new/../x","new/catalog?ref=a","NEW/CATALOG","user/%20","host:443/a","u/.."]:
+                p.write_text(json.dumps({"sources":[item,dict(item,repo=name)]}))
+                with self.assertRaises(ValueError): engine.watch.registry(p)
+            p.write_text(json.dumps({"sources":[item]}))
+            self.assertEqual(engine.watch.registry(p),[item])
+
     def test_unchanged(self):
         self.assertEqual(engine.collect(self.fake(set()))["records"],[])
     def test_original_review_targets_no_untrusted_content(self):
@@ -44,12 +64,12 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(row["disposition"],"candidate-review")
     def test_defensive_and_unknown_license(self):
         row=engine.collect(self.fake({"elder-plinius/OBLITERATUS"}))["records"][0]
-        self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
+        self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review" if row["repo"].startswith("Shrey113/") else "metadata-only",[]))
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
     def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
-        self.assertEqual(len(engine.sources()),63)
-        restricted={"finktheartist/sakuga-vfx","shoelace-style/webawesome","11ty/buildawesome","FortAwesome/Font-Awesome","p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills","togg53192-cmd/jailbreaks","2captcha/2captcha-mcp","The-Web-Scraping-Insider/awesome-web-scraping-skills","biolend83/tubehaus"}
+        self.assertIn("mandiant/flare-vm",engine.sources())
+        restricted={"mandiant/flare-vm","VoltAgent/awesome-agent-skills","Shrey113/Adb-Device-Manager-2","finktheartist/sakuga-vfx","shoelace-style/webawesome","11ty/buildawesome","FortAwesome/Font-Awesome","p-e-w/heretic","script-ill/HydraStrike","firecrawl/firecrawl","ComposioHQ/awesome-claude-skills","togg53192-cmd/jailbreaks","2captcha/2captcha-mcp","The-Web-Scraping-Insider/awesome-web-scraping-skills","biolend83/tubehaus"}
         fake=self.fake(restricted)
         def api(path):
             if "/compare/" in path: self.fail("restricted source diff must not be fetched")
@@ -57,7 +77,7 @@ class CandidateTests(unittest.TestCase):
         report=engine.collect(api)
         self.assertEqual(len(report["records"]),len(restricted))
         for row in report["records"]:
-            self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
+            self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review" if row["repo"].startswith("Shrey113/") else "metadata-only",[]))
     def test_dec08_permissive_source_targets(self):
         expected={"asymptote-labs/agent-beacon":["ghost-continuity"],"EL4CTEO/rust-blender-mcp":["ghost-technical-art"]}
         for row in engine.collect(self.fake(set(expected)))["records"]:

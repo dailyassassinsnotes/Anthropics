@@ -6,6 +6,28 @@ spec=importlib.util.spec_from_file_location("coverage",ROOT/"scripts/ghost-cover
 coverage=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(coverage)
 class CoverageTests(unittest.TestCase):
+    def test_replay_when_history_available(self):
+        import subprocess
+        if subprocess.run(["git","cat-file","-e",coverage.HISTORY],cwd=ROOT,capture_output=True).returncode:
+            self.skipTest("Shallow clone without retired snapshot")
+        rows=coverage.catalog_queue(ROOT)
+        self.assertEqual(len(rows),1577)
+        self.assertEqual(len(set(r["id"] for r in rows)),len(rows))
+        self.assertFalse({r["source"] for r in rows} & coverage.reviewed_bundles(ROOT))
+        self.assertEqual(sum(len(r.get("aliases",[]))-1 for r in rows if "aliases" in r),5)
+        self.assertFalse((ROOT/coverage.RESEARCH/"reference-library").exists())
+
+    def test_reject_partial_tree(self):
+        from unittest.mock import patch
+        read=coverage.read
+        def partial(root,path):
+            obj=read(root,path)
+            if path.endswith("catalog-bundle-reviews.json"):
+                obj["bundles"][1]["files"].pop("skills/webapp-testing/examples/console_logging.py")
+            return obj
+        with patch.object(coverage,"read",partial), self.assertRaises(ValueError):
+            coverage.reviewed_bundles(ROOT)
+
     def test_batch_resume(self):
         rows=[{"id":str(i).zfill(4)} for i in range(451)]
         first=coverage.page(rows,200)
