@@ -26,6 +26,12 @@ export function renderRecipe(recipe){
     !/^[a-f0-9-]{36}$/.test(recipe.revision))throw Error('Invalid project recipe')
   const items=recipe.plans?compilePlans(recipe.concept,recipe.plans,recipe.style):generate(recipe.concept,recipe.options)
   if(!items[recipe.index])throw Error('Invalid selection')
+  // Standalone img documents cannot inherit the parent button's currentColor.
+  // Only a fixed, root-scoped stylesheet can be added. Never interpolate CSS.
+  if(recipe.standalone===true){
+    const theme='<style>svg:root{color:#18242a}@media(prefers-color-scheme:dark){svg:root{color:#f8fafc}}</style>'
+    return items.map(item=>({...item,svg:item.svg.replace('</svg>',theme+'</svg>')}))
+  }
   return items
 }
 

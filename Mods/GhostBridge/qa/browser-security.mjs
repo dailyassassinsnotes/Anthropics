@@ -94,7 +94,7 @@ try{
   assert.equal(await page.locator('#asset-gallery button').count(),6)
   await page.locator('#asset-gallery button').first().click()
   assert.deepEqual(await page.locator('#asset-context svg').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width)),[16,20,24,32,48,16,20,24,32,48])
-  await studio.locator('summary').nth(1).click()
+  await studio.locator('.asset-custom summary').click()
   await page.locator('#asset-count').selectOption('2')
   await page.locator('#asset-label').fill('Tidal orbit recorder')
   await page.locator('#asset-consent').check()

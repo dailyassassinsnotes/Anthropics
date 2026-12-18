@@ -44,7 +44,7 @@ if(root){
   try{
    const custom=by('asset-plan-mode').checked
    const weight=Number(by('asset-weight').value)
-   batch={schema:1,revision:crypto.randomUUID(),concept:by(custom?'asset-label':'asset-concept').value}
+   batch={schema:1,standalone:by('asset-standalone').checked,revision:crypto.randomUUID(),concept:by(custom?'asset-label':'asset-concept').value}
    if(custom){
     batch.plans=JSON.parse(by('asset-plans').value)
     batch.style={technique:by('asset-technique').value,color:by('asset-color').value,corner:by('asset-corner').value,opticalSize:by('asset-optical').value,palette:by('asset-palette').value,stroke:weight}
@@ -54,7 +54,7 @@ if(root){
    status.textContent=items.length+' original procedural candidates. Select one to compare.'
   }catch(e){status.textContent='Generation rejected: '+String(e.message).slice(0,180)}
  })
- for(const id of ['asset-concept','asset-count','asset-weight','asset-plan-mode','asset-label','asset-plans','asset-technique','asset-color','asset-corner','asset-optical','asset-palette'])by(id).addEventListener('change',reset)
+ for(const id of ['asset-standalone','asset-concept','asset-count','asset-weight','asset-plan-mode','asset-label','asset-plans','asset-technique','asset-color','asset-corner','asset-optical','asset-palette'])by(id).addEventListener('change',reset)
  approve.addEventListener('click',()=>{if(!selected)return;state.approve(selected.id);approve.disabled=true;recipe.disabled=copy.disabled=false;status.textContent='Approved for export only. No project files changed.'})
  recipe.addEventListener('click',async()=>{
   try{

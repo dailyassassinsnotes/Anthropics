@@ -25,7 +25,7 @@ export async function preview(browser,{root,html,target,recipe,resources=[],outp
   const directory=fs.mkdtempSync(path.join(out,'ghost-preview-'))
   const records=[]
   const context=await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block',acceptDownloads:false,reducedMotion:'reduce'})
-  let blocked=0
+  let blocked=0,policyViolations=0
   try{
     await context.route('**/*',route=>{
       const req=route.request(),asset=assets.get(req.url())
@@ -36,6 +36,9 @@ export async function preview(browser,{root,html,target,recipe,resources=[],outp
       return route.fulfill({...asset,headers:{'Content-Security-Policy':policy,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
     })
     const page=await context.newPage()
+    page.on('console',message=>{
+      if(message.type()==='error'&&/content security policy/i.test(message.text()))policyViolations++
+    })
     page.setDefaultTimeout(5000)
     for(const [index,item] of items.entries()){
       assets.set(assetUrl,{body:item.svg,contentType:'image/svg+xml'})
@@ -52,7 +55,29 @@ export async function preview(browser,{root,html,target,recipe,resources=[],outp
           await document.fonts.ready
           const node=img.closest('button,a,input,[tabindex]')||img.parentElement
           const style=getComputedStyle(node),rect=img.getBoundingClientRect()
-          return {font:style.fontFamily,fontSize:style.fontSize,color:style.color,background:style.backgroundColor,
+          // Estimate the strongest visible pixel against an opaque, flat control.
+          // Gradients and translucent backgrounds require screenshot review.
+          const bg=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(style.backgroundColor)
+          let peakContrast=null
+          if(bg&&style.backgroundImage==='none'&&rect.width>0&&rect.height>0){
+            const canvas=document.createElement('canvas')
+            canvas.width=Math.max(1,Math.min(256,Math.round(rect.width)))
+            canvas.height=Math.max(1,Math.min(256,Math.round(rect.height)))
+            const ctx=canvas.getContext('2d')
+            ctx.fillStyle=style.backgroundColor
+            ctx.fillRect(0,0,canvas.width,canvas.height)
+            ctx.drawImage(img,0,0,canvas.width,canvas.height)
+            const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data
+            const linear=n=>n<=10.31475?n/3294.6:((n/255+.055)/1.055)**2.4
+            const light=(r,g,b)=>.2126*linear(r)+.7152*linear(g)+.0722*linear(b)+.05
+            const base=light(...bg.slice(1).map(Number))
+            peakContrast=1
+            for(let i=0;i<pixels.length;i+=4){
+              const ratio=light(pixels[i],pixels[i+1],pixels[i+2])/base
+              peakContrast=Math.max(peakContrast,ratio,1/ratio)
+            }
+          }
+          return {peakContrast,reviewContrast:peakContrast===null||peakContrast<3,font:style.fontFamily,fontSize:style.fontSize,color:style.color,background:style.backgroundColor,
             component:node.localName,width:rect.width,height:rect.height,overflow:document.documentElement.scrollWidth>innerWidth}
         })
         const prefix=[index,width,theme].join('-')
@@ -66,10 +91,10 @@ export async function preview(browser,{root,html,target,recipe,resources=[],outp
           focused=await action.evaluate(el=>el===document.activeElement)
           await capture('focus')
         }
-        records.push({index,selected:index===recipe.index,width,theme,focused,...snapshot})
+        records.push({index,selected:index===recipe.index,viewportWidth:width,theme,focused,...snapshot})
       }
     }
-    const report={scope:'Static project snapshot. Scripts disabled. First matching decoded img. No live app interaction.',approval,after,blocked,records}
+    const report={scope:'Static project snapshot. Scripts disabled. First matching decoded img. No live app interaction.',approval,after,blocked,policyViolations,records}
     fs.writeFileSync(path.join(directory,'inspection.json'),JSON.stringify(report,null,2),{flag:'wx',mode:0o600})
     return {directory,...report}
   }finally{await context.close()}
