@@ -191,6 +191,17 @@ def page(rows, limit=200, after=None, snapshot=None):
         start=0
     selected=rows[start:start+limit]
     return {"snapshot":fingerprint,"items":selected,"nextCursor":selected[-1]["id"] if selected and start+len(selected)<len(rows) else None}
+def resume_page(rows,limit,checkpoint):
+    """A saved response is a cursor, never evidence of an individual review."""
+    saved=json.loads(checkpoint.read_text(encoding="utf-8"))
+    if not isinstance(saved,dict) or saved.get("snapshot")!=stable_id(rows):
+        raise ValueError("Snapshot changed; reconcile before resuming")
+    if "nextCursor" not in saved:
+        raise ValueError("Missing checkpoint cursor")
+    if saved["nextCursor"] is None:
+        return {"snapshot":saved["snapshot"],"items":[],"nextCursor":None}
+    return page(rows,limit,saved["nextCursor"],saved["snapshot"])
+
 def audit(root):
     spec=importlib.util.spec_from_file_location("quality",root/"scripts/ghost-skill-quality.py")
     quality=importlib.util.module_from_spec(spec)
@@ -210,10 +221,15 @@ def audit(root):
         by_kind[kind]=dict(collections.Counter(r["state"] for r in rows if r["kind"]==kind))
     native=[{"id":s["id"],"description":s["description"],"ownerKey":ownership.get(s["id"]),
         "bodySha256":hashlib.sha256(s["body"].encode()).hexdigest(),"bodyChars":len(s["body"])} for s in skills]
-    return {"nativeSkills":result["skillsPerHost"],"nativeEntries":native,"exactDuplicates":result["exactDuplicates"],
+    registry=read(root,RESEARCH+"/upstream.json")["sources"]
+    lifecycle=[{"repo":r["repo"],"pin":r["sha"],"mode":r["reviewMode"],
+        "scope":r.get("revisionScope"),**{key:r.get(key) for key in
+        ("lastObservedRevision","lastReviewedRevision","lastImplementedRevision","lastValidatedRevision")}}
+        for r in registry]
+    return {"revisionEvidence":lifecycle,"nativeSkills":result["skillsPerHost"],"nativeEntries":native,"exactDuplicates":result["exactDuplicates"],
         "lexicalOverlapCandidates":result["possibleOverlap"],"declaredOwnershipGroups":contracts["overlapReview"],
         "unclassifiedNativeSkills":sorted(ids-set(ownership)),"sourceInventoryByKind":by_kind,
-        "upstreamRepositories":len(read(root,RESEARCH+"/upstream.json")["sources"]),
+        "upstreamRepositories":len(registry),
         "queueRecords":len(rows),"queueSnapshot":stable_id(rows),
         "limitations":["Declared owner uniqueness and lexical overlap are not semantic equivalence proof.",
         "Queue categories overlap across catalogs; do not sum them as distinct skills.",
@@ -226,7 +242,13 @@ def main():
     parser.add_argument("--after")
     parser.add_argument("--snapshot")
     parser.add_argument("--catalog",action="store_true",help="Page retired metadata from local Git history only")
+    parser.add_argument("--resume",type=Path,help="Resume a saved page from the same immutable snapshot")
+    parser.add_argument("--save-page",type=Path,help="Create a new local page checkpoint without overwriting")
     args=parser.parse_args()
+    if (args.resume or args.save_page) and args.batch is None:
+        parser.error("Checkpoint options require --batch")
+    if args.resume and (args.snapshot or args.after):
+        parser.error("Choose a checkpoint or a manual cursor")
     if args.catalog and args.batch is None:
         parser.error("--catalog requires --batch")
     if args.retirement_check:
@@ -240,7 +262,10 @@ def main():
         result=audit(args.root)
     else:
         pending=catalog_queue(args.root) if args.catalog else pending_review(queue(args.root))
-        result=page(pending,args.batch,args.after,args.snapshot)
+        result=resume_page(pending,args.batch,args.resume) if args.resume else page(pending,args.batch,args.after,args.snapshot)
+        if args.save_page:
+            with args.save_page.open("x",encoding="utf-8") as stream:
+                json.dump(result,stream,ensure_ascii=False)
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=="__main__":
     main()

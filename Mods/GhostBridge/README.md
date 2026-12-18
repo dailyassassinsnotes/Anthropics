@@ -53,3 +53,31 @@ Activity pages now support 5/25/50/100 rows, newest/oldest/slowest ordering, pag
 Disabled by default. Set GHOST_GATEWAY_ENABLED=1, a dedicated GHOST_GATEWAY_TOKEN of at least 32 characters, and GHOST_GATEWAY_CONFIG JSON with pools [{id,provider,keyEnv}] and aliases [{id,pool,model}]. Each keyEnv must be a dedicated GHOST_POOL_KEY_* environment variable containing an authorized official API credential. Example: {"pools":[{"id":"team-a","provider":"openai","keyEnv":"GHOST_POOL_KEY_A"}],"aliases":[{"id":"writer","pool":"team-a","model":"YOUR_APPROVED_MODEL"}]}. Use the local token (Bearer or x-api-key) for GET /v1/models, POST /v1/chat/completions or POST /v1/messages. No browser Origin or cookies; loopback only. Explicit aliases never rotate credentials, retry a denied request, or bypass rate limits. No subscription credentials, streaming, tools, images, arbitrary URLs or unsupported parameter translation. Non-streaming text subset only; usage reflects reported provider counts. Policies are startup-only and displayed redacted in Network Configuration. These endpoints are separate from Ghost rewrite and are not full CLIProxyAPI compatibility.
 
 Prompt collections require GHOST_MANAGEMENT_KEY and explicit save confirmation. They persist as unencrypted JSON in ~/.ghost-collections, up to 50 entries and 2 MB. Text attachments support five UTF-8 files and 48 KB; require transmission consent, are held only in memory, and are not supported in native Codex editor mode. Do not store sensitive content; secret detection is heuristic, not comprehensive.
+
+## Original SVG and project review
+
+In Prompt Studio, expand Visual Asset Studio. Choose a built-in concept or enter an action and metaphor under Design a custom concept. The local button renders built-ins or your JSON offline. Suggest geometry sends the concept, count and normalized style only after explicit consent to the configured provider. It makes one generation attempt. Inspect the editable arrays, silhouette, color roles and both toolbar strips. Six alternatives are the default. A successful structural check says nothing about whether a person recognizes the intended action.
+
+Selection and export approval are separate. Copy project recipe exports bounded JSON, with a fresh revision for each generation. Store it outside the site. The normal SVG clipboard action keeps the inline currentColor output. When an SVG is loaded as a standalone image, it cannot inherit a button's text color. Enable the standalone recipe option for a fixed root color rule on sites using CSS color-scheme. Review both schemes in context. The browser toolbar is always simulated.
+
+### Offline single-file workflow
+
+Run from the repository root with a trusted local checkout, Node 22+ and an existing SVG. Supply project-relative file names with forward slashes. Prepare a private output directory outside the project. The preview command requires a locally installed Playwright with Chromium. It reads only the named HTML, SVG, CSS, fonts and supported images. Supply each additional resource explicitly. The preview uses an isolated origin, blocked external requests, no scripts, no service workers and no session cookies. Use a static HTML snapshot with an img that resolves to the target. Scripts, app hydration, inline SVG replacement and CSS background icons are outside this workflow.
+
+```sh
+node Mods/GhostBridge/project-preview.mjs SITE home.html icons/lookup.svg RECIPE.json OUTPUT theme.css fonts/ui.woff2
+node Mods/GhostBridge/project-asset.mjs inspect SITE icons/lookup.svg RECIPE.json
+```
+
+Review the generated screenshots and inspection.json with the project owner. Check the actual title, focus, first visible matching image, adjacent labels and overflow. Viewport widths are 390 and 1440 px. Peak contrast estimates the strongest raster pixel against a flat opaque background. It cannot establish accessibility compliance. Treat null estimates or missing styles as requiring manual review.
+
+Compare the proposed SVG, exact project path, before and after digests, candidate revision and approval digest. Only use the following command after explicit approval of that specific change. The digest binds a revision, it does not authenticate a person. A new recipe, selection, project or file invalidates it. Close concurrent writers first.
+
+```sh
+node Mods/GhostBridge/project-asset.mjs apply SITE icons/lookup.svg RECIPE.json APPROVED_DIGEST OUTPUT/backup.json
+node Mods/GhostBridge/project-asset.mjs undo SITE icons/lookup.svg OUTPUT/backup.json APPROVED_DIGEST
+```
+
+Apply writes an exclusive backup outside the project, rechecks the existing file and replaces only that path by same-directory rename. It checks bytes after writing. Verify the running product separately. Undo refuses to overwrite subsequent edits. The programmatic apply function accepts a synchronous validation callback and conditionally restores the original on failure. No project file endpoint is exposed through the HTTP server. Keep backups private. Avoid untrusted writable directories and concurrent filesystem changes.
+
+Stop on the main Ghost action aborts the browser request and signals cancellation to the provider transport. Work already accepted by a provider can still incur charges.

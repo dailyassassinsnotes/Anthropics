@@ -16,6 +16,20 @@ APPROVED_ENDPOINTS = frozenset((
     "https://wahooart.com/", "https://wahooart.com/en/artists/top100/",
     "https://sakuga-vfx.vercel.app/", "https://sakuga-vfx.vercel.app/gallery/"
 ))
+def item_policy(tier, operation, rights, revision, license_hash):
+    """Classify reviewed rights for one item. No permission to fetch or import."""
+    if tier not in ("Free","Premium","Pro","Pro+") or operation not in ("fetch","store","adapt","distribute"):
+        raise ValueError("Unknown tier or operation")
+    if not isinstance(rights,dict) or rights.get("tier")!=tier or rights.get("individualReview") is not True:
+        return "restricted"
+    if not revision or not license_hash or rights.get("revision")!=revision or rights.get("licenseHash")!=license_hash:
+        return "manual-review-only"
+    if tier!="Free" and rights.get("entitled") is not True:
+        return "restricted"
+    if not isinstance(rights.get("permissions"),dict) or rights["permissions"].get(operation) is not True:
+        return "restricted"
+    return "license-verified"
+
 def load_sources(path=REGISTRY):
     config=json.loads(path.read_text(encoding="utf-8"))
     if config.get("schema") != 1 or not isinstance(config.get("sources"),list) or len(config["sources"])>100:
@@ -28,6 +42,8 @@ def load_sources(path=REGISTRY):
         url=row.get("url")
         if not isinstance(identifier,str) or not identifier or identifier in ids or not isinstance(url,str) or url in urls or type(row.get("enabled")) is not bool:
             raise ValueError("Invalid or duplicate website source")
+        if not row["enabled"] and row.get("mode")!="manual-review-only":
+            raise ValueError("Disabled endpoints must remain manual")
         ids.add(identifier)
         urls.add(url)
         if row["enabled"]:
@@ -92,9 +108,32 @@ def compare(current,previous):
     return result
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--review-items",type=Path,help="Check a local rights evidence batch without making network requests")
     parser.add_argument("--baseline",type=Path)
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args()
+    if args.review_items:
+        if args.baseline or args.review_items.stat().st_size>1048576:
+            parser.error("Use an isolated rights batch up to 1 MiB")
+        records=json.loads(args.review_items.read_text(encoding="utf-8"))
+        if not isinstance(records,list) or not 1<=len(records)<=200:
+            parser.error("Supply 1–200 item decisions")
+        decisions=[]
+        seen=set()
+        for item in records:
+            identifier=item["id"]
+            operation=item["operation"]
+            if not isinstance(identifier,str) or not 1<=len(identifier)<=160 or (identifier,operation) in seen:
+                raise ValueError("Invalid or duplicate item decision")
+            seen.add((identifier,operation))
+            rights=item.get("rights")
+            if isinstance(rights,dict) and rights.get("id")!=identifier:
+                rights=None
+            state=item_policy(item["tier"],operation,rights,item.get("revision"),item.get("licenseHash"))
+            decisions.append(dict(id=identifier,operation=operation,state=state))
+        with args.output.open("x",encoding="utf-8") as stream:
+            json.dump({"scope":"Local evidence consistency only. No acquisition.","decisions":decisions},stream,indent=2)
+        return
     previous=[]
     if args.baseline and args.baseline.is_file():
         previous=json.loads(args.baseline.read_text(encoding="utf-8"))["records"]

@@ -28,7 +28,7 @@ def registry(path=REGISTRY):
         seen.update(n.lower() for n in names)
         if "canonicalRepo" in row and (type(row.get("githubId")) is not int or row["githubId"] <= 0):
             raise ValueError("Missing repository identity")
-        if row["branch"] not in {"main", "HEAD"} or row.get("reviewMode", "adaptation") not in {"metadata-only", "defensive-only", "adaptation"}:
+        if row["branch"] not in {"main", "HEAD"} or row.get("reviewMode") not in {"metadata-only", "defensive-only", "adaptation"}:
             raise ValueError("Invalid branch or mode")
         for key in ("sha", "lastObservedRevision", "lastReviewedRevision", "lastImplementedRevision", "lastValidatedRevision"):
             if key in row and not REVISION.fullmatch(row[key]):
@@ -96,13 +96,19 @@ def _request(path, data=None):
 def main():
     sources = registry()
     changes = []
+    unavailable = []
     for source in sources:
         repo, pinned = source["repo"], source["sha"]
-        current = head(source, api)
+        try:
+            current = head(source, api)
+        except (OSError, ValueError, KeyError) as exc:
+            unavailable.append(repo)
+            print(f"Unavailable {repo} ({type(exc).__name__})")
+            continue
         if current != pinned:
             changes.append((repo, pinned, current, source.get("reviewMode", "adaptation")))
     if not changes:
-        print("No upstream changes relative to registered baseline pins.")
+        print("Partial scan. No change among available references." if unavailable else "No upstream changes relative to registered baseline pins.")
         return
     lines = ["Upstream references have changed. Review the diffs, licensing, relevance, security and regression impact before writing an original adaptation.", ""]
     for repo, old, new, mode in changes:

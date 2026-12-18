@@ -11,7 +11,7 @@ class CoverageTests(unittest.TestCase):
         if subprocess.run(["git","cat-file","-e",coverage.HISTORY],cwd=ROOT,capture_output=True).returncode:
             self.skipTest("Shallow clone without retired snapshot")
         rows=coverage.catalog_queue(ROOT)
-        self.assertEqual(len(rows),1577)
+        self.assertEqual(len(rows),coverage.retirement_status(ROOT)["remainingCatalogReviews"])
         self.assertEqual(len(set(r["id"] for r in rows)),len(rows))
         self.assertFalse({r["source"] for r in rows} & coverage.reviewed_bundles(ROOT))
         self.assertEqual(sum(len(r.get("aliases",[]))-1 for r in rows if "aliases" in r),5)
@@ -27,6 +27,18 @@ class CoverageTests(unittest.TestCase):
             return obj
         with patch.object(coverage,"read",partial), self.assertRaises(ValueError):
             coverage.reviewed_bundles(ROOT)
+
+    def test_checkpoint_after_interruption_and_after_exhaustion(self):
+        import tempfile,json
+        rows=[{"id":str(n)} for n in range(3)]
+        with tempfile.TemporaryDirectory() as d:
+            saved=Path(d)/"page.json"
+            saved.write_text(json.dumps(coverage.page(rows,2)))
+            last=coverage.resume_page(rows,2,saved)
+            self.assertEqual(last["items"],rows[2:])
+            with self.assertRaises(ValueError):coverage.resume_page(rows[:-1],2,saved)
+            saved.write_text(json.dumps(last))
+            self.assertEqual(coverage.resume_page(rows,2,saved)["items"],[])
 
     def test_batch_resume(self):
         rows=[{"id":str(i).zfill(4)} for i in range(451)]

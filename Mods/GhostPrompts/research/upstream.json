@@ -6,21 +6,24 @@
       "branch": "main",
       "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "principle": "Focused, composable skills; shared domain vocabulary; fast feedback and behavioral tests.",
-      "lastObservedRevision": "61703f8f71d668e40369940cc95e0d758d02e67b"
+      "lastObservedRevision": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "reviewMode": "adaptation"
     },
     {
       "repo": "infinri/Writ",
       "branch": "main",
       "sha": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67",
       "principle": "Explicit evidence gates and approval boundaries; distinguish instructions from enforcement.",
-      "lastObservedRevision": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67"
+      "lastObservedRevision": "82824dfc6e6ee6dc35b24965f8c5b66c7968fa67",
+      "reviewMode": "adaptation"
     },
     {
       "repo": "affaan-m/ECC",
       "branch": "main",
       "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "principle": "Portable agent workflows, review, verification and context discipline.",
-      "lastObservedRevision": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79"
+      "lastObservedRevision": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
+      "reviewMode": "adaptation"
     },
     {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -60,7 +63,11 @@
       "sha": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "principle": "Modular skills, purposeful design, baseline and candidate evaluation",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      "lastObservedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "lastReviewedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "lastImplementedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "lastValidatedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "revisionScope": "Only brand-guidelines, theme-factory and webapp-testing publisher subtrees. Independent design role and static preview adaptations validated on synthetic fixtures in Ghost commit 253d3e825d48b7982312fbbcafe27c18396a22b2. No full repository review."
     },
     {
       "repo": "anthropics/knowledge-work-plugins",

@@ -54,6 +54,14 @@ class CandidateTests(unittest.TestCase):
             p.write_text(json.dumps({"sources":[item]}))
             self.assertEqual(engine.watch.registry(p),[item])
 
+    def test_transient_reads_are_bounded_and_writes_are_never_replayed(self):
+        from unittest.mock import patch
+        with patch.object(engine.watch.time,"sleep"), patch.object(engine.watch,"_request",side_effect=TimeoutError()) as request:
+            with self.assertRaises(TimeoutError):engine.watch.api("/repos/example/catalog")
+            self.assertEqual(request.call_count,3)
+            with self.assertRaises(TimeoutError):engine.watch.api("/repos/example/catalog/issues",{})
+            self.assertEqual(request.call_count,4)
+
     def test_unchanged(self):
         self.assertEqual(engine.collect(self.fake(set()))["records"],[])
     def test_original_review_targets_no_untrusted_content(self):
@@ -64,7 +72,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(row["disposition"],"candidate-review")
     def test_defensive_and_unknown_license(self):
         row=engine.collect(self.fake({"elder-plinius/OBLITERATUS"}))["records"][0]
-        self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review" if row["repo"].startswith("Shrey113/") else "metadata-only",[]))
+        self.assertEqual((row["disposition"],row["proposedSkills"]),("metadata-only",[]))
         row=engine.collect(self.fake({"anthropics/skills"},"NOASSERTION"))["records"][0]
         self.assertEqual((row["disposition"],row["proposedSkills"]),("manual-review",[]))
     def test_expanded_registry_and_restricted_sources_never_fetch_diffs(self):
