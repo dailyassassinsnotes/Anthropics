@@ -1,3 +1,4 @@
+import {projectQA} from './project-preview.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync, readdirSync, readFileSync } from 'node:fs'
@@ -263,6 +264,7 @@ try{
   await page.getByRole('link',{name:'Prompt Studio',exact:true}).click()
   const output=process.env.GHOST_QA_OUTPUT||path.join(home,'screenshots')
   mkdirSync(output,{recursive:true})
+  await projectQA(browser,output)
   for(const [width,height] of [[1920,1080],[1440,900],[1280,720],[768,1024],[390,844],[320,900]]){
     await page.setViewportSize({width,height})
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow at '+width)
