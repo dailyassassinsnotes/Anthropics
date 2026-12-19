@@ -18,26 +18,21 @@ SHA = re.compile(r"[a-f0-9]{40}")
 SPDX = re.compile(r"[A-Za-z0-9.+-]{1,64}")
 STATUSES = {"ahead", "behind", "diverged", "identical", "unknown"}
 LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"}
-TARGETS = {
-    "erkamyaman/unslop-anything": ["ghost-design-system","ghost-runtime-review","ghost-web"],
-    "asymptote-labs/agent-beacon": ["ghost-continuity"],
-    "EL4CTEO/rust-blender-mcp": ["ghost-technical-art"],
-    "mattpocock/skills": ["ghost-domain-contract", "ghost-continuity"],
-    "nextlevelbuilder/ui-ux-pro-max-skill": ["ghost-design-system"],
-    "anthropics/skills": ["ghost-connector-contract"],
-    "ayghri/i-have-adhd": ["ghost-continuity"],
-    "addyosmani/agent-skills": ["ghost-runtime-review"],
-    "anthropics/knowledge-work-plugins": ["ghost-knowledge-work"],
-}
+
 def sources():
     return {x["repo"]: x for x in watch.registry(REGISTRY)}
 
-def classification(repo, mode, license_id, status, count, moved=False):
+def classification(source, license_id, status, count):
+    repo, mode = source["repo"], source["reviewMode"]
+    moved = watch.endpoint(source) != repo
     if mode in {"defensive-only", "metadata-only"} or repo == "router-for-me/CLIProxyAPI":
         return "metadata-only", []
+    # Even a change between two allowed licenses requires a fresh rights review.
+    if "license" in source and source["license"] != license_id:
+        return "manual-review", []
     if moved or status != "ahead" or count >= 300 or license_id not in LICENSES:
         return "manual-review", []
-    return "candidate-review", TARGETS.get(repo, [])
+    return "candidate-review", source.get("reviewTargets", []).copy()
 
 def collect(api=watch.api, *, tolerate_unavailable=False):
     records = []
@@ -65,7 +60,7 @@ def collect(api=watch.api, *, tolerate_unavailable=False):
         files = comparison.get("files")
         count = len(files) if isinstance(files, list) else 300
         ahead = comparison.get("ahead_by", 0)
-        disposition, targets = classification(repo, mode, license_id, status, count, name != repo)
+        disposition, targets = classification(row, license_id, status, count)
         records.append(dict(repo=repo, base=row["sha"], head=current, mode=mode, license=license_id,
                             status=status, ahead=ahead, reportedFiles=count, disposition=disposition, proposedSkills=targets))
     result = {"schema": 1, "records": records}
@@ -93,7 +88,7 @@ def validate(report):
         for key, maximum in (("ahead", 10000000), ("reportedFiles", 300)):
             if type(row[key]) is not int or not 0 <= row[key] <= maximum:
                 raise ValueError("Invalid bounded count")
-        expected, skills = classification(repo,row["mode"],row["license"],row["status"],row["reportedFiles"],watch.endpoint(source)!=repo)
+        expected, skills = classification(source, row["license"], row["status"], row["reportedFiles"])
         if row["disposition"] != expected or row["proposedSkills"] != skills:
             raise ValueError("Candidate classification mismatch")
     if [r["repo"] for r in report["records"]] != sorted(seen):

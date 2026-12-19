@@ -54,3 +54,23 @@ main{max-width:none;padding:30px 50px 60px;position:relative}.toolbar{height:60p
 #visual-asset-studio .actions{display:flex;flex-wrap:wrap}
 .asset-code{margin:14px 0}
 #asset-approve:enabled{background:var(--button);color:var(--buttonText)}
+
+/* Local 3D preview */
+#puppet-studio{margin-block:1rem;padding:1rem;border:1px solid var(--line);border-radius:10px;min-width:0}
+#puppet-studio summary{cursor:pointer;font-weight:600}
+#puppet-studio canvas{max-width:100%;height:auto;justify-self:center}
+#puppet-studio [hidden]{display:none}
+#puppet-studio :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#puppet-fit{margin:1rem 0;padding:.8rem;background:var(--panel)}
+#puppet-pane{cursor:crosshair}
+#puppet-sheet{max-width:100%}
+#puppet-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:.6rem;margin:1rem 0}
+#puppet-list button{display:flex;flex-direction:column;align-items:center;background:var(--panel);color:var(--text);height:auto;border:1px solid var(--line);padding:.6rem;border-radius:10px}
+#puppet-list button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#puppet-list canvas{width:112px}
+.puppet-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));align-items:center;gap:1rem}
+#puppet-view{border-radius:20px;background:var(--panel);width:100%}
+#puppet-controls label{display:grid;grid-template-columns:5.5rem minmax(50px,1fr) 3.2rem;align-items:center;margin:.5rem 0;gap:.35rem}
+#puppet-controls input{width:100%;padding:0;accent-color:var(--accent)}
+#puppet-controls output{font-variant-numeric:tabular-nums;text-align:end}
+#puppet-studio .actions{flex-wrap:wrap}

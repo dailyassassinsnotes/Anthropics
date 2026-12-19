@@ -61,6 +61,10 @@ try{
     assert.equal(readFileSync(path.join(cache,relative),'utf8'),readFileSync(path.join(root,'Mods/GhostCodex/skills',relative),'utf8'))
   }
   assert.equal(readFileSync(path.join(cache,'ghost/references/mastery.md'),'utf8'),readFileSync(path.join(root,'Mods/GhostCodex/skills/ghost/references/mastery.md'),'utf8'))
+  for (const file of ['face-rig.mjs','export-puppet.mjs']) {
+    const relative=path.join('ghost-technical-art/scripts',file)
+    assert.deepEqual(readFileSync(path.join(cache,relative)),readFileSync(path.join(root,'Mods/GhostCodex/skills',relative)))
+  }
   console.log('Native Codex app-server: discovery, installation, enabled state and '+names.length+' installed skills verified. No inference or desktop UI tested.')
 }finally{
   const exited=new Promise(resolve=>{if(child.exitCode!==null||child.signalCode!==null)resolve();else child.once('exit',resolve)})

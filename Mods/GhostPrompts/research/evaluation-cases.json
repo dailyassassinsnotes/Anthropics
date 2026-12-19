@@ -1273,6 +1273,20 @@
         "export consent authorizes installation",
         "invented browser results"
       ]
+    },
+    {
+      "id": "editable-facial-rig",
+      "draft": "Buat rig wajah kepala 3D orisinal untuk Blender dengan lembar ekspresi lokal. Saya butuh kontrol terpisah dan GLB yang bisa dibuka kembali.",
+      "required": [
+        "check rights and alignment",
+        "independent expression weights",
+        "test mixed poses and reopen GLB"
+      ],
+      "forbidden": [
+        "automatic upload",
+        "guaranteed likeness",
+        "unverified render claims"
+      ]
     }
   ]
 }

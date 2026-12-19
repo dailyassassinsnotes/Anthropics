@@ -1,3 +1,4 @@
+import './puppet-studio.mjs'
 import './visual-assets-ui.mjs'
 import './reference-motion-ui.mjs'
 import './cinematic-studio-ui.mjs'

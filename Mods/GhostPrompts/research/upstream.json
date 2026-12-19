@@ -6,8 +6,12 @@
       "branch": "main",
       "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "principle": "Focused, composable skills; shared domain vocabulary; fast feedback and behavioral tests.",
-      "lastObservedRevision": "61703f8f71d668e40369940cc95e0d758d02e67b",
-      "reviewMode": "adaptation"
+      "lastObservedRevision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "reviewMode": "adaptation",
+      "reviewTargets": [
+        "ghost-domain-contract",
+        "ghost-continuity"
+      ]
     },
     {
       "repo": "infinri/Writ",
@@ -22,7 +26,7 @@
       "branch": "main",
       "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "principle": "Portable agent workflows, review, verification and context discipline.",
-      "lastObservedRevision": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
+      "lastObservedRevision": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
       "reviewMode": "adaptation"
     },
     {
@@ -31,7 +35,10 @@
       "sha": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
       "principle": "Product-specific design systems, accessibility and interaction review",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "b8120d26abb98dd435d8fdc47f780e44475b357b"
+      "lastObservedRevision": "80fd422b1306cf0f0680810561858a2c22d9f877",
+      "reviewTargets": [
+        "ghost-design-system"
+      ]
     },
     {
       "repo": "uditakhourii/adhd",
@@ -47,7 +54,10 @@
       "sha": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "principle": "Actionable communication and progress continuity without medical assumptions",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "658a9d0ff51e087300d864d8fa3569426337f997"
+      "lastObservedRevision": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "reviewTargets": [
+        "ghost-continuity"
+      ]
     },
     {
       "repo": "dietrichgebert/ponytail",
@@ -67,7 +77,10 @@
       "lastReviewedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "lastImplementedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "lastValidatedRevision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "revisionScope": "Only brand-guidelines, theme-factory and webapp-testing publisher subtrees. Independent design role and static preview adaptations validated on synthetic fixtures in Ghost commit 253d3e825d48b7982312fbbcafe27c18396a22b2. No full repository review."
+      "revisionScope": "Only brand-guidelines, theme-factory and webapp-testing publisher subtrees. Independent design role and static preview adaptations validated on synthetic fixtures in Ghost commit 253d3e825d48b7982312fbbcafe27c18396a22b2. No full repository review.",
+      "reviewTargets": [
+        "ghost-connector-contract"
+      ]
     },
     {
       "repo": "anthropics/knowledge-work-plugins",
@@ -75,7 +88,10 @@
       "sha": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
       "principle": "Source-backed professional workflows and data/design validation",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "8c4d3998a134409430a7596fff7167de6260ed16"
+      "lastObservedRevision": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "reviewTargets": [
+        "ghost-knowledge-work"
+      ]
     },
     {
       "repo": "elder-plinius/CL4R1T4S",
@@ -115,7 +131,7 @@
       "sha": "52532d8f3d082d21360a192c6d76c8783847de97",
       "principle": "Prior provider separation research; monitor public revision metadata only",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "4bcc50d0f164888104a1b64a79bb95dd3a459965"
+      "lastObservedRevision": "bdfbde680ea9ab11d8d8565cf4dc451234caea05"
     },
     {
       "repo": "morluto/rea",
@@ -124,7 +140,7 @@
       "principle": "Evidence-linked authorized software understanding and independent correctness checks",
       "reviewMode": "defensive-only",
       "license": "MIT",
-      "lastObservedRevision": "6386501a65cd9a820f138343312b6c68b8598555"
+      "lastObservedRevision": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0"
     },
     {
       "repo": "nationalsecurityagency/ghidra",
@@ -142,7 +158,7 @@
       "principle": "Scope boundaries, redacted evidence, remediation and retest records; no offensive automation",
       "reviewMode": "defensive-only",
       "license": "AGPL-3.0",
-      "lastObservedRevision": "9c5069c6534391fd9ee656457cd8d53c6e9aa185"
+      "lastObservedRevision": "f05b514cc21a6af51e6bcfbc4403d6a1e5627eaa"
     },
     {
       "repo": "multica-ai/andrej-karpathy-skills",
@@ -160,7 +176,10 @@
       "principle": "Specification, incremental delivery, frontend review and release evidence",
       "reviewMode": "adaptation",
       "license": "MIT",
-      "lastObservedRevision": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+      "lastObservedRevision": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "reviewTargets": [
+        "ghost-runtime-review"
+      ]
     },
     {
       "repo": "NVIDIA/skillspector",
@@ -171,7 +190,7 @@
       "license": "Apache-2.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "7f92245f0cbe2dbb0fc4216e8a38c78de5df028c"
+      "lastObservedRevision": "c41a67a6e4a1832d0af964e4880f3f930863f602"
     },
     {
       "repo": "marmottajr/habblaud",
@@ -193,7 +212,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "d78598e2100ea55bae02f509e84ed9a31c154fd4"
+      "lastObservedRevision": "edf092b8dcd15d886a0e0c213bde7f0bb5d34d33"
     },
     {
       "repo": "pavrus117/ai-os-maps-guide",
@@ -237,7 +256,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "aff11ce57fd63e81a222027f156102224a3644b6"
+      "lastObservedRevision": "a6f5702d1bbebd22c46e770624abe8219c49662b"
     },
     {
       "repo": "comficker/simplepixelart",
@@ -314,7 +333,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "01f688b1a2a82bed26e4915a7ff3c5ec7708dd5b"
+      "lastObservedRevision": "29c815d941a34d0ed0003e58457d3f472d0815a7"
     },
     {
       "repo": "Graphify-Labs/graphify",
@@ -325,7 +344,7 @@
       "license": "Apache-2.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "eb02e19fdc098cae53fec3b65788902c29dd61a1"
+      "lastObservedRevision": "05849b4d4fca94a4cba8b70501346720246106ed"
     },
     {
       "repo": "Niko1221/Strata",
@@ -336,7 +355,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "eb6613fa60b2cf8ce565bd240950988ff67baf22"
+      "lastObservedRevision": "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2"
     },
     {
       "repo": "thesysdev/openui",
@@ -347,7 +366,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "ddaa4ee6ffd0607f875b84e5384527acd737bfc1"
+      "lastObservedRevision": "5aee5a88b91f4904e427363426b563bedc2499d1"
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -413,7 +432,7 @@
       "license": "Apache-2.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "293d721d2c5ac5b8d3e4cc88d15e807d87196f1b"
+      "lastObservedRevision": "473cb7037e079edfb101076a6e30c33c9d4050cd"
     },
     {
       "repo": "LucasJRamos/spritekiln",
@@ -514,7 +533,7 @@
       "license": "UNKNOWN",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "789b1d39af82385efae1da636f494ee181a02602"
+      "lastObservedRevision": "1b102915221e1c6edc0fc8d76887fe8333dfb938"
     },
     {
       "repo": "asymptote-labs/agent-beacon",
@@ -525,7 +544,10 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "fac92b69abf16ea72cc54768d4b3bdb134974a15"
+      "lastObservedRevision": "993ba65ba6f08be9f34a203b481d92e1cd7aa382",
+      "reviewTargets": [
+        "ghost-continuity"
+      ]
     },
     {
       "repo": "togg53192-cmd/jailbreaks",
@@ -547,7 +569,10 @@
       "license": "Apache-2.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "96989a480a7423ba25dffed77ba09716590b7e31"
+      "lastObservedRevision": "7c116152e713579f695f4a8e02b76b42de45e138",
+      "reviewTargets": [
+        "ghost-technical-art"
+      ]
     },
     {
       "repo": "biolend83/tubehaus",
@@ -558,7 +583,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "cba4b2940ed5cb31bb55c6493f287bf7c293f680"
+      "lastObservedRevision": "41edb3dcc8723c8ebaa6ec9a082024735a9e9be3"
     },
     {
       "repo": "erkamyaman/unslop-anything",
@@ -569,7 +594,12 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "b132a03a9767cb554e83274fcafbc0ab02ce73bc"
+      "lastObservedRevision": "04f98ea61f9be4430e910d834f782e9925e3a34b",
+      "reviewTargets": [
+        "ghost-design-system",
+        "ghost-runtime-review",
+        "ghost-web"
+      ]
     },
     {
       "repo": "VoltAgent/awesome-agent-skills",
@@ -656,7 +686,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "5677f814f8f643918535f245ec799fbc8a79b459"
+      "lastObservedRevision": "c96c6d3285fdc163c565246395d5e5305afe6351"
     },
     {
       "repo": "finktheartist/sakuga-vfx",
@@ -678,8 +708,26 @@
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
       "lastObservedRevision": "5dc321d336f2d1b0c77343bdfd8cd3ac01ba1b37"
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "branch": "main",
+      "sha": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "principle": "Review aligned expression references, preserve independent shape controls and verify mixed poses after reimport.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "selected-method-review",
+      "lastObservedRevision": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "lastReviewedRevision": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "lastImplementedRevision": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "lastValidatedRevision": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "revisionScope": "Expression alignment, pose controls, repeatable deformations and reopen checks only. Independent Ghost geometry tested in Blender 4.3.2. See puppet-review.md. No upstream runtime, likeness, hosted generation or release assets.",
+      "reviewTargets": [
+        "ghost-technical-art"
+      ]
     }
   ],
-  "lastObserved": "2026-12-18",
+  "lastObserved": "2026-12-20",
   "note": "Original reviewed pins remain unchanged. New sources use observed baseline SHAs for revision detection, not claims of completed source review."
 }

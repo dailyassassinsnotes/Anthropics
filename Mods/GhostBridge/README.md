@@ -81,3 +81,15 @@ node Mods/GhostBridge/project-asset.mjs undo SITE icons/lookup.svg OUTPUT/backup
 Apply writes an exclusive backup outside the project, rechecks the existing file and replaces only that path by same-directory rename. It checks bytes after writing. Verify the running product separately. Undo refuses to overwrite subsequent edits. The programmatic apply function accepts a synchronous validation callback and conditionally restores the original on failure. No project file endpoint is exposed through the HTTP server. Keep backups private. Avoid untrusted writable directories and concurrent filesystem changes.
 
 Stop on the main Ghost action aborts the browser request and signals cancellation to the provider transport. Work already accepted by a provider can still incur charges.
+
+## 3D Puppet Studio
+
+Open Prompt Studio → 3D Puppet Studio. Choose a silhouette, pose it with five expression sliders and rotate the preview. Approve the current export, then download the GLB. Changing a shape, design or fit invalidates approval. View rotation is inspection only. The exported glTF 2.0 file contains an indexed mesh with vertex colours and morph targets in metres. No automatic playback, account or upload is involved.
+
+Optional fitting accepts a permitted, aligned 3:1 PNG or JPEG. Select the pane order and mark both pupils, both mouth corners, upper and lower lip centres and chin for each view. Correct a point with Undo. Use arrows with Shift for coarse movement and Enter to mark. Review the four bounded ratios before using them. Reference images are decoded locally and discarded on fit, replacement or clear. The result is an approximate toy character. It cannot recover an individual's likeness, textures, dentition or unseen depth.
+
+For offline generation see the installed ghost-technical-art skill. For a repeatable round trip run the command below from the repository root, with Node available to Blender and a new output path. This background test generates its own fixtures and resets the Blender scene. Never run it inside a working scene.
+
+```sh
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P scripts/qa-ghost-puppet.py -- /tmp/ghost-puppet-new
+```
