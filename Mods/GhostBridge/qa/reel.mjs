@@ -33,6 +33,7 @@ export async function reelQA(page) {
   assert.equal(await el('time').inputValue(),'30')
   await el('time').fill('88')
   assert.match(await el('stage').textContent(),/Rising mist/)
+  assert.match(await el('note').textContent(),/^FIELD NOTES · 180 frames · 30 fps/)
   await capture('desktop')
   await el('approve').click()
   const download=async id=>{
@@ -70,6 +71,7 @@ export async function reelQA(page) {
   assert.ok(await el('export').isDisabled())
   await cards.nth(1).click()
   assert.match(await el('stage').textContent(),/Metric 6/)
+  assert.match(await el('note').textContent(),/^FIELD NOTES · 60 frames · 30 fps/)
   assert.doesNotMatch(await el('json').inputValue(),/not-for-output|ID6/)
   await page.setViewportSize({width:390,height:844})
   await capture('mobile')

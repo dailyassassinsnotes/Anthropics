@@ -93,7 +93,7 @@ export function compileScene(input) {
     return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="'+
       xml(title)+'"><rect width="1200" height="675" fill="'+background+'"/>'+visible.join('')+'</svg>'
   }
-  return Object.freeze({frames,fps,poster,frame,cues:Object.freeze(cues.map(Object.freeze))})
+  return Object.freeze({title,frames,fps,poster,frame,cues:Object.freeze(cues.map(Object.freeze))})
 }
 
 function primitive(layer,r) {
