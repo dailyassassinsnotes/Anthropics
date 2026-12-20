@@ -30,6 +30,16 @@ def registry(path=REGISTRY):
             raise ValueError("Missing repository identity")
         if row["branch"] not in {"main", "HEAD"} or row.get("reviewMode") not in {"metadata-only", "defensive-only", "adaptation"}:
             raise ValueError("Invalid branch or mode")
+        targets = row.get("reviewTargets", [])
+        if not isinstance(targets, list) or len(targets) > 12 or (targets and row["reviewMode"] != "adaptation"):
+            raise ValueError("Invalid review scope")
+        for target in targets:
+            if (not isinstance(target, str) or not re.fullmatch(r"ghost-[a-z0-9-]{3,60}", target)
+                    or targets.count(target) != 1):
+                raise ValueError("Invalid or duplicate skill target")
+            paths = [ROOT/"Mods"/host/"skills"/target/"SKILL.md" for host in ("GhostPrompts", "GhostCodex")]
+            if not all(path.is_file() for path in paths) or paths[0].read_bytes() != paths[1].read_bytes():
+                raise ValueError("Review target must exist and match on both hosts")
         for key in ("sha", "lastObservedRevision", "lastReviewedRevision", "lastImplementedRevision", "lastValidatedRevision"):
             if key in row and not REVISION.fullmatch(row[key]):
                 raise ValueError("Invalid revision")

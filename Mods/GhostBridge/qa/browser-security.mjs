@@ -1,3 +1,5 @@
+import {reelQA} from './reel.mjs'
+import {puppetQA} from './puppet.mjs'
 import {projectQA} from './project-preview.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -88,6 +90,8 @@ try{
   await page.waitForFunction(()=>document.querySelector('#draft').value==='Improved: Build a responsive website')
   assert.equal(await page.locator('#compare-original').inputValue(),'Build a responsive website')
   assert.equal(await page.locator('#compare-optimized').inputValue(),'Improved: Build a responsive website')
+  await reelQA(page)
+  await puppetQA(page)
   const studio=page.locator('#visual-asset-studio')
   await studio.locator('summary').first().click()
   await page.locator('#asset-generate').click()

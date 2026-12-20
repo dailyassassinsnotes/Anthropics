@@ -1,0 +1,8 @@
+{
+  "version": "studio.1",
+  "rows": [
+    {"code":"A", "title":"Valley light", "count":128},
+    {"code":"B", "title":"Rising mist", "count":246},
+    {"code":"C", "title":"Nightfall", "count":384}
+  ]
+}

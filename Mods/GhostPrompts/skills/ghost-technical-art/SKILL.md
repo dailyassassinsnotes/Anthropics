@@ -1,6 +1,6 @@
 ---
 name: ghost-technical-art
-description: "Route 3D asset work from reference to verified engine export."
+description: "Plan and verify 3D assets, rig wajah, expression sheets, facial rigs and editable stylized heads for Blender and glTF."
 ---
 
 # THREE DIMENSIONAL TECHNICAL ART PIPELINE
@@ -14,3 +14,9 @@ For prompt improvement, select only applicable requirements and verification che
 ## Applied workflow refinement
 
 When an authorized DCC connector is available, discover its actual tool schemas and scene state before editing. Prefer typed modeling and inspection operations over unrestricted scripts. Group dependent changes into a reversible stage, record affected object identifiers and compare pre and post state; if atomic transactions are unsupported, use an explicit recoverable checkpoint. Inspect silhouette, topology, normals, UVs and material assignments from relevant views rather than treating a tool success response as visual proof. For long renders specify output path, progress, cancellation and actual file validation, then inspect frames and compare with the brief. Measure connector latency on the same scene before claiming speed gains; do not assume a connector is installed.
+
+## Editable facial rig
+
+For editable stylized heads, confirm subject rights, intended engine, scale, view and expression range. Keep images local by default. Match crop, pupil baseline and pose across neutral, smiling and open-mouth panels. Check lip corners, opening and chin travel in eye-relative coordinates. Seek review before fitting and reject mismatched references. Preserve neutral topology and independent expression weights. Check single controls and combinations for inverted faces, intersections and lid or lip clipping. Review frontal, three-quarter and profile renders and reopen the exported file to verify editable shape keys. Label approximate geometry and simulated lighting. Separate export approval from project edits and obtain fresh approval on revision. Do not infer likeness, authorize paid generation or upload reference material.
+
+For explicitly authorized asset work, use Ghost Bridge → Prompt Studio → 3D Puppet Studio for local landmark fitting, comparison and pose approval. For approved offline defaults run Node 22+ from the installed skill folder, for example `node scripts/export-puppet.mjs new.glb Sprout 0.7 0.2 0 0 0`. Choose Sprout, Luna, Pip, Mochi, Tide or Pebble. The five values in [0,1] mean Smile, JawOpen, Blink, Furrow and Sad. A new file is required. Import glTF 2.0 in Blender, inspect Object Data → Shape Keys, save a separate copy and reopen it. This creates a stylized, multi-part puppet with a modeled mouth surface. It does not reconstruct an anatomical mouth, animate automatically or edit an existing project. On validation failure stop and correct the input. Do not substitute a remote service.

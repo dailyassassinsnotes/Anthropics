@@ -1,0 +1,199 @@
+// Original fixed-frame vector compositor. Scene data is never evaluated or loaded as markup.
+const invalid=message=>{throw new TypeError(message)}
+function checkFields(o,keys) {
+  if (!o || Object.getPrototypeOf(o)!==Object.prototype || Object.keys(o).some(k=>!keys.includes(k)))
+    invalid('Unexpected scene field.')
+}
+function number(value,min,max) {
+  if (!Number.isFinite(value) || value<min || value>max) invalid('Parameter outside bounds.')
+  return value
+}
+function integer(value,min,max) {
+  if (!Number.isInteger(value)) invalid('Integer required.')
+  return number(value,min,max)
+}
+function array(items,max) {
+  if (!Array.isArray(items) || !items.length || items.length>max) invalid('Invalid item count.')
+  return Array.from(items)
+}
+function label(value) {
+  if (typeof value!=='string' || !value.trim() || value.length>48 || /[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(value))
+    invalid('Expected a short plain caption.')
+  return value
+}
+const fmt=x=>String(Math.round(x*1000)/1000)
+const xml=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;')
+const easing = {
+  linear:t=>t, hold:t=>t<1?0:1, soft:t=>t*t*(3-2*t), land:t=>1-(1-t)**4
+}
+const ranges={x:[-1800,2400],y:[-1200,1500],scale:[.01,6],turn:[-720,720],alpha:[0,1],reveal:[0,1]}
+const defaults={x:0,y:0,scale:1,turn:0,alpha:1,reveal:1}
+const kinds=['matte','caption','counter','rule','sun','ridges','ripples','fan','columns','orbit','fold']
+
+function track(keys,span,limits) {
+  let previous=-1
+  return array(keys,48).map(key=>{
+    if (!Array.isArray(key) || key.length!==3 || typeof key[2]!=='string' || !Object.hasOwn(easing,key[2]))
+      invalid('Expected [frame, value, easing].')
+    previous=integer(key[0],previous+1,span-1)
+    return [previous,number(key[1],...limits),key[2]]
+  })
+}
+function sample(keys,f) {
+  let [a,v]=keys[0]
+  if (f<=a) return v
+  for (let i=1;i<keys.length;i++) {
+    const [b,w,curve]=keys[i]
+    if (f<=b) return v+(w-v)*easing[curve]((f-a)/(b-a))
+    a=b
+    v=w
+  }
+  return v
+}
+
+export function compileScene(input) {
+  checkFields(input,['schema','title','fps','frames','poster','background','layers','tones'])
+  if (input.schema!==1 || ![24,25,30,60].includes(input.fps)) invalid('Check schema and frame rate.')
+  const fps=input.fps, frames=integer(input.frames,2,Math.min(fps*30,900))
+  const poster=integer(input.poster,0,frames-1), title=label(input.title)
+  const paint=s=>{
+    if (typeof s!=='string' || !/^#[0-9a-f]{6}$/i.test(s)) invalid('Expected hex colour.')
+    return s
+  }
+  const background=paint(input.background)
+  if (!Array.isArray(input.tones) || input.tones.length>24) invalid('Expected up to 24 tones.')
+  const cues=Array.from(input.tones,t=>{
+    checkFields(t,['frame','hz','duration'])
+    const frame=integer(t.frame,0,frames-1)
+    return {frame,hz:integer(t.hz,80,1200),duration:integer(t.duration,1,Math.min(frames-frame,fps))}
+  })
+  const layers=array(input.layers,96).map((l,i)=>{
+    try {
+      checkFields(l,['kind','in','out','color','size','text','value','tracks'])
+      if (!kinds.includes(l.kind)) invalid('Unknown shape.')
+      const start=integer(l.in,0,frames-1),end=integer(l.out,start+1,frames)
+      const layer={kind:l.kind,start,end,color:paint(l.color),size:number(l.size,1,1500),tracks:{}}
+      if (l.kind==='caption') layer.text=label(l.text)
+      else if ('text' in l) invalid('Text requires caption.')
+      if (l.kind==='counter') layer.value=integer(l.value,-999999999,999999999)
+      else if ('value' in l) invalid('Value requires counter.')
+      checkFields(l.tracks,Object.keys(ranges))
+      for (const [k,keys] of Object.entries(l.tracks)) layer.tracks[k]=track(keys,end-start,ranges[k])
+      return layer
+    } catch (e) { invalid('Layer '+(i+1)+': '+e.message) }
+  })
+  function frame(index,reduced=false) {
+    const f=reduced?poster:integer(index,0,frames-1)
+    const visible=layers.filter(l=>l.start<=f && f<l.end).map(l=>{
+      const v={...defaults}
+      for(const [k,keys] of Object.entries(l.tracks)) v[k]=sample(keys,f-l.start)
+      return '<g fill="'+l.color+'" color="'+l.color+'" opacity="'+fmt(v.alpha)+'" transform="translate('+
+        fmt(v.x)+' '+fmt(v.y)+') rotate('+fmt(v.turn)+') scale('+fmt(v.scale)+')">'+primitive(l,v.reveal)+'</g>'
+    })
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="'+
+      xml(title)+'"><rect width="1200" height="675" fill="'+background+'"/>'+visible.join('')+'</svg>'
+  }
+  return Object.freeze({title,frames,fps,poster,frame,cues:Object.freeze(cues.map(Object.freeze))})
+}
+
+function primitive(layer,r) {
+  const {kind,size:s}=layer
+  const many=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('')
+  switch (kind) {
+    case 'matte': return '<rect width="1200" height="675"/>'
+    case 'caption':
+    case 'counter': {
+      const value=kind==='caption'?layer.text:String(Math.round(layer.value*r))
+      const size=Math.min(s,585/Math.max(1,Array.from(value).length*.74))
+      return '<text font-family="DejaVu Sans, sans-serif" font-size="'+fmt(size)+'" font-weight="'+
+        (kind==='caption'?'400':'700')+'">'+xml(value)+'</text>'
+    }
+    case 'rule': return '<rect width="'+fmt(s*r)+'" height="3"/>'
+    case 'sun': return '<circle r="'+fmt(s*r)+'"/>'
+    case 'ridges':
+      return '<path d="M-200 290 Q60 155 172 206 T484 116 Q543 82 630 112 C767 164 856 -84 1030 15 S1240 60 1460 -8 V950 H-200Z"/>'
+    case 'ripples': return many(14,i=>'<ellipse fill="none" stroke="currentColor" stroke-width="2" rx="'+
+      fmt((s-3)*r*(i+1)/14+3)+'" ry="'+fmt(s*.34*(i+1)/14)+'" transform="rotate('+fmt(i*4)+')"/>')
+    case 'fan': return many(21,i=>'<path d="M0 0 L'+fmt(s*r)+' -6 L'+fmt(s*r)+' 5 Z" transform="rotate('+fmt(i*7.8-90)+')"/>')
+    case 'columns': return many(15,i=>'<rect x="'+i*28+'" y="'+fmt(-s*r*(.3+.7*Math.sin(i*.28)**2))+
+      '" width="16" height="'+fmt(s*r*(.3+.7*Math.sin(i*.28)**2))+'"/>')
+    case 'orbit': return many(27,i=>{
+      const a=(i/27)*Math.PI*2
+      return '<circle cx="'+fmt(s*r*Math.cos(a))+'" cy="'+fmt(s*r*Math.sin(a))+'" r="'+fmt(3+i*.48)+'"/>'
+    })
+    case 'fold': return many(8,i=>'<path opacity="'+fmt(.24+i*.085)+'" d="M0 0 L'+fmt(s*r)+' -120 L'+
+      fmt(.74*s*r)+' 36 Z" transform="rotate('+i*45+')"/>')
+  }
+}
+
+export const compositions=[
+  ['Mist','ridges','#f2efdf','#162f31','#bc4229','#779489','Layered depth','Wide titles'],
+  ['Echo','ripples','#142c3b','#f6efd9','#ff986b','#71cfc6','Fine contours','Large screens'],
+  ['Arc','fan','#ebe1cb','#362334','#b73528','#936348','Radial contrast','Short captions'],
+  ['Pulse','columns','#172a28','#ffefcf','#d4e867','#6caca1','Stepped rhythm','Editorial counts'],
+  ['Orbit','orbit','#201f37','#faf0dc','#ffad72','#91abef','Circular motion','Sparse figures'],
+  ['Fold','fold','#ecebdf','#132c4c','#c6402b','#52728c','Cut paper','Bold titles']
+]
+
+// A generator, separate from the renderer. User-visible metric values never use visual interpolation.
+export function storyboard(items,variant=0,heading='FIELD NOTES',fps=30) {
+  const [name,shape,bg,ink,accent,wash]=compositions[integer(variant,0,5)]
+  label(heading)
+  if (!Array.isArray(items)||!items.length||items.length>6) invalid('Choose 1–6 metrics.')
+  if (![24,25,30,60].includes(fps)) invalid('Unknown frame rate.')
+  const span=fps*2,frames=span*items.length,layers=[],tones=[]
+  const fixed=v=>[[0,v,'linear']]
+  const animate=(a,b,t,curve='land')=>[[0,a,'linear'],[t,b,curve]]
+  const layer=(kind,color,size,x,y,tracks={},extra={})=>layers.push({
+    kind,color,size,in:0,out:frames,tracks:{x:fixed(x),y:fixed(y),...tracks},...extra})
+  layer('sun',accent,shape==='ridges'?123:63,888,250,{y:animate(388,240,frames-1,'soft')})
+  if (shape==='ridges') {
+    for(let j=0;j<3;j++) layer('ridges',j===2?ink:wash,1,0,297+j*80,{
+      alpha:fixed([.4,.68,1][j]),x:animate(-100+j*24,72-j*49,frames-1,'soft')})
+  } else {
+    layer(shape,wash,[0,245,230,274,205,192][variant],shape==='columns'?685:892,shape==='columns'?500:320,{
+      reveal:animate(.35,1,fps),turn:animate(shape==='columns'?0:-18,shape==='columns'?0:27,frames-1,'soft')})
+  }
+  layer('caption',ink,23,76,87,{}, {text:heading})
+  layer('rule',ink,490,76,118,{reveal:animate(.06,1,Math.round(fps*.6))})
+  layer('caption',ink,18,1065,87,{}, {text:name.toUpperCase()})
+  for (let i=0;i<items.length;i++) {
+    const item=items[i],start=i*span,end=start+span
+    const fade=[[0,i===0?1:0,'linear'],[6,1,'soft'],[span-7,1,'linear'],[span-1,i+1===items.length?1:0,'soft']]
+    const slot={in:start,out:end}
+    layer('caption',ink,43,76,222,{alpha:fade,y:animate(247,222,Math.round(fps*.55))},{...slot,text:label(item.label)})
+    layer('counter',ink,150,66,391,{alpha:fade,x:animate(39,66,Math.round(fps*.65))},
+      {...slot,value:integer(item.value,-999999999,999999999)})
+    layer('rule',accent,175,77,437,{alpha:fade,reveal:animate(.08,1,fps)},slot)
+    layer('caption',ink,20,278,445,{alpha:fade},{...slot,text:'0'+(i+1)+'  /  0'+items.length})
+    tones.push({frame:start,hz:[330,440,494,660,554,392][i],duration:Math.floor(fps*.48)})
+  }
+  return {schema:1,title:heading,fps,frames,poster:fps,background:bg,layers,tones}
+}
+
+// Join complete editable shots on one clock. Each background covers the previous shot.
+export function sequence(shots) {
+  const parts=array(shots,6)
+  const layers=[],tones=[]
+  let frames=0
+  for (const shot of parts) {
+    const clip=compileScene(shot)
+    if (clip.fps!==parts[0].fps) invalid('Use one frame rate across shots.')
+    const end=frames+clip.frames
+    layers.push({kind:'matte',in:frames,out:end,size:1,color:shot.background,tracks:{}})
+    for (const layer of shot.layers) layers.push({...structuredClone(layer),in:layer.in+frames,out:layer.out+frames})
+    for (const cue of clip.cues) tones.push({...cue,frame:cue.frame+frames})
+    frames=end
+  }
+  const result={schema:1,title:parts[0].title,fps:parts[0].fps,frames,poster:parts[0].poster,
+    background:parts[0].background,layers,tones}
+  compileScene(result)
+  return result
+}
+
+export function contactSheet(scene) {
+  const count=Math.min(scene.frames,6)
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 3600 1350">'+
+    Array.from({length:count},(_,i)=>'<g transform="translate('+(1200*(i%3))+' '+675*Math.floor(i/3)+')">'+
+      scene.frame(Math.round((scene.frames-1)*i/(count-1)))+'</g>').join('')+'</svg>'
+}

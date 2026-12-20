@@ -6,12 +6,12 @@ engine=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(engine)
 
 class CandidateTests(unittest.TestCase):
-    def fake(self, changed, license_id="MIT", files=None, status="ahead"):
+    def fake(self, changed, license_id=None, files=None, status="ahead"):
         registry=engine.sources()
         def api(path):
             for repo,row in registry.items():
                 prefix="/repos/"+engine.watch.endpoint(row)
-                if path==prefix: return {"license":{"spdx_id":license_id},"id":row.get("githubId"),"full_name":engine.watch.endpoint(row)}
+                if path==prefix: return {"license":{"spdx_id":license_id or row.get("license","MIT")},"id":row.get("githubId"),"full_name":engine.watch.endpoint(row)}
                 if path==prefix+"/commits/"+row["branch"]:
                     return {"sha":"a"*40 if repo in changed else row["sha"]}
                 if path.startswith(prefix+"/compare/"):
@@ -99,6 +99,44 @@ class CandidateTests(unittest.TestCase):
         row=engine.collect(self.fake(changed,"NOASSERTION"))["records"][0]
         self.assertEqual(row["disposition"],"manual-review")
         self.assertEqual(row["proposedSkills"],[])
+    def test_registry_routes_new_source_and_holds_license_drift(self):
+        changed = {"CharlieDreemur/Anyone3D"}
+        row = engine.collect(self.fake(changed))["records"][0]
+        self.assertEqual(row["proposedSkills"], ["ghost-technical-art"])
+        drift = engine.collect(self.fake(changed, "Apache-2.0"))
+        row = drift["records"][0]
+        self.assertEqual((row["disposition"], row["proposedSkills"]), ("manual-review", []))
+        row["disposition"] = "candidate-review"
+        with self.assertRaises(ValueError):
+            engine.validate(drift)
+
+    def test_registry_requires_shared_targets_and_adaptation_rights(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/"registry.json"
+            for mode, targets in [("metadata-only", ["ghost-web"]), ("defensive-only", ["ghost-web"]),
+                                  ("adaptation", ["ghost-nosuchskill"]), ("adaptation", ["../ghost-web"]),
+                                  ("adaptation", ["ghost-web", "ghost-web"]), ("adaptation", "ghost-web")]:
+                path.write_text(json.dumps({"sources":[dict(repo="new/catalog", sha="a"*40,
+                    branch="HEAD", reviewMode=mode, reviewTargets=targets)]}))
+                with self.assertRaises(ValueError):
+                    engine.watch.registry(path)
+
+    def test_motion_metadata_and_metric_review(self):
+        changed = {"Bndrwe/andrewframes", "duozokker/bridge-anything"}
+        fake = self.fake(changed)
+        def read(path):
+            if "andrewframes/compare/" in path:
+                self.fail("metadata-only sources must never trigger code comparison")
+            return fake(path)
+        first = engine.collect(read)
+        self.assertEqual(first, engine.collect(read))
+        motion, metrics = first["records"]
+        self.assertEqual((motion["disposition"],motion["proposedSkills"]), ("metadata-only", []))
+        self.assertEqual(metrics["proposedSkills"], ["ghost-connector-contract"])
+        changed_license = engine.collect(self.fake(changed, "Apache-2.0"))["records"][1]
+        self.assertEqual((changed_license["disposition"],changed_license["proposedSkills"]), ("manual-review", []))
+
     def test_divergence_and_cap(self):
         for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
             row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]

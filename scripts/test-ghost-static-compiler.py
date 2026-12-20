@@ -10,7 +10,7 @@ spec.loader.exec_module(c)
 class CompilerTests(unittest.TestCase):
     def report(self):
         repo="mattpocock/skills"
-        return {"schema":1,"records":[dict(repo=repo,base=c.scan.sources()[repo]["sha"],head="a"*40,mode="adaptation",license="MIT",status="ahead",ahead=1,reportedFiles=1,disposition="candidate-review",proposedSkills=c.scan.TARGETS[repo])]}
+        return {"schema":1,"records":[dict(repo=repo,base=c.scan.sources()[repo]["sha"],head="a"*40,mode="adaptation",license="MIT",status="ahead",ahead=1,reportedFiles=1,disposition="candidate-review",proposedSkills=c.scan.sources()[repo]["reviewTargets"])]}
     def api(self,path):
         if "/license?" in path: return {"license":{"spdx_id":"MIT"}}
         return {"status":"ahead","files":[{"filename":"skills/engineering/code-review/SKILL.md","status":"modified","patch":"@@ -1 +1 @@\n+review from a fixed point, including untracked files; EXTERNAL_TEXT_NOT_COPIED"}]}
