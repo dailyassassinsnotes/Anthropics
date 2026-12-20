@@ -74,3 +74,26 @@ main{max-width:none;padding:30px 50px 60px;position:relative}.toolbar{height:60p
 #puppet-controls input{width:100%;padding:0;accent-color:var(--accent)}
 #puppet-controls output{font-variant-numeric:tabular-nums;text-align:end}
 #puppet-studio .actions{flex-wrap:wrap}
+
+/* Local, frame-addressable motion scenes */
+#reel-studio{border-block:1px solid var(--line);padding:1rem 0;margin-block:1rem;min-width:0}
+#reel-studio summary{cursor:pointer;font-weight:600}
+#reel-studio [hidden]{display:none}
+#reel-studio :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#reel-studio textarea{width:100%;font:13px/1.5 monospace;margin:.6rem 0}
+#reel-source,#reel-edit{padding:.8rem;margin-block:.8rem;background:var(--panel)}
+#reel-file{max-width:100%}
+#reel-studio .actions,.reel-options{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem;margin-top:.8rem}
+.reel-options label{display:grid;gap:.25rem;min-width:0}
+.reel-options label:first-child{flex:1 1 200px}
+#reel-studio input,#reel-studio select{min-width:0;width:100%}
+#reel-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:1rem}
+#reel-gallery button{display:grid;gap:.4rem;text-align:left;white-space:normal;height:auto;color:var(--text);background:var(--panel);padding:8px;border:1px solid var(--line);font-weight:600}
+#reel-gallery small{color:var(--muted);font-size:12px;font-weight:400}
+#reel-gallery button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#reel-studio svg{display:block;width:100%;height:auto;min-width:0}
+#reel-stage{max-width:880px;margin:auto}
+.reel-controls{display:flex;align-items:center;gap:.8rem;margin-block:.65rem}
+#reel-time{accent-color:var(--accent);flex:1;padding:0}
+#reel-timecode{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:740px){#reel-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reel-controls{flex-wrap:wrap}#reel-time{flex-basis:100px}}

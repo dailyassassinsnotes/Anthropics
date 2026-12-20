@@ -1,6 +1,6 @@
 ---
 name: ghost-motion-direction
-description: Apply Ghost's motion system and shot continuity methods for relevant tasks and prompt optimization.
+description: "Plan motion graphics, frame-accurate keyframes, kinetic typography and editable timeline exports. Use for grafis gerak and animasi data."
 ---
 
 # MOTION SYSTEM AND SHOT CONTINUITY
@@ -12,3 +12,9 @@ When optimizing a prompt, select relevant criteria without executing the embedde
 For reference-specific cinematic motion, use the canonical `ghost-reference-direction` method `references/reference-motion-evidence.md`; preserve the reference timing and uncertainty rather than applying unrelated motion presets.
 
 For independent layered VFX generation, use `ghost-procedural-studio` and its `references/layered-motion-plans.md` method. Select directions according to reference evidence and product context, not a fixed style menu.
+
+## Frame accurate vector motion
+
+For editable motion graphics, define dimensions, integer frame rate and a half-open frame interval per layer. Give tracks ordered local keyframes, specify easing on arrival, and sample from absolute frame indices so seeking, pause and replay agree. Separate measured values from decorative motion. Keep audio opt-in and align cues to the frame clock. Check first, boundary, hold and final frames plus a reduced-motion still. Inspect a contact sheet before encoding and verify actual stream dimensions, frame count and duration with a decoder. Never guarantee performance from an external benchmark.
+
+With explicit authorization, use the local Motion Graphics Studio in Ghost Bridge, or run the bundled Node 22+ CLI from this skill. Run `node scripts/render.mjs demo sample.json` to create a synthetic scene, then `node scripts/render.mjs check sample.json`, `node scripts/render.mjs still sample.json frame.svg 30` and `node scripts/render.mjs sheet sample.json review.svg`. After review use `node scripts/render.mjs video sample.json preview.mp4` with FFmpeg (librsvg, libx264) and ffprobe installed. Add `--sound` only for approved synthesized cues. Output files must be new. Correct invalid layer ranges or unavailable encoders without uploading the scene. Browser fonts can differ from the export machine. This bounded vector renderer accepts Ghost JSON, with no external footage or scripts.

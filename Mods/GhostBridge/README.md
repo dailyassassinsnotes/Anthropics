@@ -93,3 +93,37 @@ For offline generation see the installed ghost-technical-art skill. For a repeat
 ```sh
 blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P scripts/qa-ghost-puppet.py -- /tmp/ghost-puppet-new
 ```
+
+## Motion Graphics Studio and read-only metrics
+
+Open Prompt Studio → Motion Graphics Studio. Choose a sample composition or expand Local metrics and permissions. Select an authorized snapshot, check the mapping and approve the fields for local use. Each page contains up to six rows with a two-second shot per row. Keep one composition or rotate through the styles. Use Play, pause or seek. Reduced motion starts at the designated still and disables playback. Inspect edited JSON before approving the current downloads. Editing inputs, replacing the snapshot, paging or changing compositions invalidates export approval. Nothing is written into a target project.
+
+The browser exports an editable scene and a six-frame SVG sheet. To preview a saved scene, select a card, replace its scene JSON and check the revision. Node 22+ can also render locally from the repository root. Use new output filenames.
+
+```sh
+renderer=Mods/GhostCodex/skills/ghost-motion-direction/scripts/render.mjs
+node "$renderer" demo scene.json
+node "$renderer" check scene.json
+node "$renderer" still scene.json poster.svg
+node "$renderer" sheet scene.json sheet.svg
+node "$renderer" video scene.json study.mp4
+```
+
+For the Claude package substitute GhostPrompts for GhostCodex. Use the downloaded JSON instead of generating a demo when applicable. MP4 export needs FFmpeg with librsvg, libx264 and ffprobe. Append `--sound` only for synthesized cues. The vector scene uses a 1200 × 675 viewBox, streamed time in whole frames and a 1280 × 720 encoded output. Allow space for temporary SVG frames. The exporter caps intermediate SVG at 64 MiB and does not replace files. Fonts may vary by system.
+
+Scene schema 1 supports 24, 25, 30 or 60 fps, at most 30 seconds or 900 frames, 96 layers and 24 audio cues. Tracks use [local frame, value, arrival easing]. Available curves are linear, soft, land and hold. Layers are active from in through out−1. Use x, y, turn, scale, alpha or reveal. Only built-in vector primitives can be drawn. Numeric interpolation is decorative and is disabled for generated measurements. Captions may need manual fit and contrast review. There is no footage ingestion, external font loading or user script execution.
+
+### Local adapter
+
+The bundled synthetic example has one version and three mapped fields. Replace these with a small de-identified, approved export. Always create a separate mapping that lists **only** the intended destinations. The sample permits all four modes for testing. A mapping is a declaration by the file owner, not an authentication system. Use trusted file permissions and approved clients. Never offer an unreviewed export to an AI client.
+
+```sh
+cd Mods/GhostCodex/skills/ghost-connector-contract/scripts
+node read-metrics.mjs cli demo-map.json demo-rows.json '{"limit":2}'
+```
+
+- Snapshot format is an object containing version and rows. Supply a string ID, a short display label and a bounded integer via fields in the mapping. One UTF-8 file of up to 1 MiB and 2,000 rows is supported. Keys use literal column names. No data discovery, credentials, remote calls or writes.
+- Use a returned nextCursor as the cursor on the next call. Queries only accept cursor and limit (1–50). A revision is bound to the approved projection, mapping and destination. Reopen after edits. Each process reads a snapshot once.
+- For a manually configured stdio MCP client use the same arguments with mcp instead of cli and absolute file paths. Protocol 2025-11-25 exposes only list_metrics. Client access is equivalent to permission to see every mapped row. Use only with explicit consent for that client.
+- For ephemeral REST use rest instead of cli. A private JSON line on stdout supplies the loopback URL and a short-lived bearer token. Keep that line out of logs, prompts and history. The endpoint accepts authenticated GET /metrics with optional cursor and limit. It refuses browser origins. Stop the process to revoke access. Listener lifetime is 15 minutes. No network service starts on plugin installation.
+- Browser preview requires the preview destination. The local file stays inside the page. Generated scenes contain the approved display labels and values. Check these before distributing a download.

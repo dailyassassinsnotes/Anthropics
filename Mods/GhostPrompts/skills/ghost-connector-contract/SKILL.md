@@ -1,6 +1,6 @@
 ---
 name: ghost-connector-contract
-description: Apply Ghost's api and connector contract engineering methods to relevant authorized tasks.
+description: "Plan API and MCP connector contracts, authorized legacy exports and read-only snapshot bridges. Use for integrasi tanpa API and ekspor data lokal."
 ---
 
 # API AND CONNECTOR CONTRACT ENGINEERING
@@ -12,3 +12,9 @@ For prompt improvement express applicable requirements as concrete instructions 
 ## PROVIDER HARNESS AND MULTIMODAL API VERIFICATION
 
 For an AI integration, identify each selected provider and installed SDK version before naming interfaces. Derive capability-specific contracts for image input, streaming, tool calls, files, batches, structured output and token limits only where requested; verify the official documentation and current model entitlement. Audit the entire request harness: instruction/data separation, authentication, media type and size, timeouts, tool result correlation, cancellation and response parsing. Test a valid fixture and invalid input, unsupported capability, partial stream and denied permission; report mock and live evidence separately. Preserve multi-provider architecture instead of substituting one vendor. Do not copy subscription credentials or expose private user media.
+
+## Read only snapshot interoperability
+
+For authorized software without an API, check supported interfaces and licensed exports first. Capture the owner, purpose, version, allowed fields and destination for each data area. Keep one read-only projection behind the chosen interfaces. Check stable keys, types, units and duplicate IDs against a synthetic fixture. Reject version drift, unknown fields in requests, extra destinations and stale pagination cursors. Treat values as untrusted data, omit unused columns and keep errors free of raw records. An export is a point-in-time snapshot. Do not infer live changes, discover credentials, write back, publish or pass data to another provider without explicit authority.
+
+The bundled Node 22+ metric adapter accepts a versioned, authorized JSON export. Inspect the synthetic files in scripts first. From the skill folder run `node scripts/read-metrics.mjs cli scripts/demo-map.json scripts/demo-rows.json`. Choose only approved destinations in a separate mapping. Replace cli with mcp for a manually configured stdio server or rest for an ephemeral local HTTP session. The HTTP bootstrap line is private and contains a temporary token. Never paste it in messages or logs. Do not register a server automatically. Use a minimal sanitized export, since a projected ID, metric or caption may itself be sensitive. MCP tool results become visible to its client. Stop on schema mismatch. No writes, database inspection, app automation or external connectors are required.

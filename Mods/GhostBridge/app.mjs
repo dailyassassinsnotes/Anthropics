@@ -1,3 +1,4 @@
+import './reel-studio.mjs'
 import './puppet-studio.mjs'
 import './visual-assets-ui.mjs'
 import './reference-motion-ui.mjs'

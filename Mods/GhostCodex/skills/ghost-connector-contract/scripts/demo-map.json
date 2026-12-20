@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "version": "studio.1",
+  "fields": {"id": "code", "label": "title", "value": "count"},
+  "destinations": ["preview", "cli", "mcp", "rest"]
+}

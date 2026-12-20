@@ -122,6 +122,21 @@ class CandidateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     engine.watch.registry(path)
 
+    def test_motion_metadata_and_metric_review(self):
+        changed = {"Bndrwe/andrewframes", "duozokker/bridge-anything"}
+        fake = self.fake(changed)
+        def read(path):
+            if "andrewframes/compare/" in path:
+                self.fail("metadata-only sources must never trigger code comparison")
+            return fake(path)
+        first = engine.collect(read)
+        self.assertEqual(first, engine.collect(read))
+        motion, metrics = first["records"]
+        self.assertEqual((motion["disposition"],motion["proposedSkills"]), ("metadata-only", []))
+        self.assertEqual(metrics["proposedSkills"], ["ghost-connector-contract"])
+        changed_license = engine.collect(self.fake(changed, "Apache-2.0"))["records"][1]
+        self.assertEqual((changed_license["disposition"],changed_license["proposedSkills"]), ("manual-review", []))
+
     def test_divergence_and_cap(self):
         for kwargs in [{"status":"diverged"},{"files":[{}]*300}]:
             row=engine.collect(self.fake({"mattpocock/skills"},**kwargs))["records"][0]

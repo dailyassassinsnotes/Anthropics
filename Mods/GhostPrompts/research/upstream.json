@@ -35,7 +35,7 @@
       "sha": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
       "principle": "Product-specific design systems, accessibility and interaction review",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "80fd422b1306cf0f0680810561858a2c22d9f877",
+      "lastObservedRevision": "8509e35047841af7ea840330e6b583047bdbb724",
       "reviewTargets": [
         "ghost-design-system"
       ]
@@ -140,7 +140,7 @@
       "principle": "Evidence-linked authorized software understanding and independent correctness checks",
       "reviewMode": "defensive-only",
       "license": "MIT",
-      "lastObservedRevision": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0"
+      "lastObservedRevision": "56aea0047f7be0c13ec16419cfd1a9aa697bcfaa"
     },
     {
       "repo": "nationalsecurityagency/ghidra",
@@ -158,7 +158,7 @@
       "principle": "Scope boundaries, redacted evidence, remediation and retest records; no offensive automation",
       "reviewMode": "defensive-only",
       "license": "AGPL-3.0",
-      "lastObservedRevision": "f05b514cc21a6af51e6bcfbc4403d6a1e5627eaa"
+      "lastObservedRevision": "95c5cea79bcfecdaf46328d8a84e78f73ba9bf49"
     },
     {
       "repo": "multica-ai/andrej-karpathy-skills",
@@ -333,7 +333,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "29c815d941a34d0ed0003e58457d3f472d0815a7"
+      "lastObservedRevision": "6a7f7f1209c6a5c4419285c0af8c2cd789bd29fc"
     },
     {
       "repo": "Graphify-Labs/graphify",
@@ -583,7 +583,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "41edb3dcc8723c8ebaa6ec9a082024735a9e9be3"
+      "lastObservedRevision": "6f368f98bfb081f00685a7bc6c05c1bcd9f2ab32"
     },
     {
       "repo": "erkamyaman/unslop-anything",
@@ -725,6 +725,37 @@
       "revisionScope": "Expression alignment, pose controls, repeatable deformations and reopen checks only. Independent Ghost geometry tested in Blender 4.3.2. See puppet-review.md. No upstream runtime, likeness, hosted generation or release assets.",
       "reviewTargets": [
         "ghost-technical-art"
+      ]
+    },
+    {
+      "repo": "Bndrwe/andrewframes",
+      "branch": "main",
+      "sha": "e2d9516bdaa888c6f044d7200a9998267917fe24",
+      "principle": "Metadata watch only. Independent Ghost vector timeline and output QA. No execution or reuse of source, fonts or samples.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "e2d9516bdaa888c6f044d7200a9998267917fe24",
+      "lastReviewedRevision": "e2d9516bdaa888c6f044d7200a9998267917fe24",
+      "revisionScope": "Repository identity, public workflow, demonstration and license scope only. No upstream adaptation permitted. See motion-snapshot-review.md."
+    },
+    {
+      "repo": "duozokker/bridge-anything",
+      "branch": "main",
+      "sha": "170c2c3903ad5d845d110ad1b58a6582841da130",
+      "principle": "Typed, explicitly authorized local export projection and compatibility tests. Exclude private interfaces, credential discovery and writes.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "selected-method-review",
+      "lastObservedRevision": "170c2c3903ad5d845d110ad1b58a6582841da130",
+      "lastReviewedRevision": "170c2c3903ad5d845d110ad1b58a6582841da130",
+      "lastImplementedRevision": "170c2c3903ad5d845d110ad1b58a6582841da130",
+      "lastValidatedRevision": "170c2c3903ad5d845d110ad1b58a6582841da130",
+      "revisionScope": "Read-only JSON metrics from authorized exports. Shared CLI, REST and MCP projection with synthetic fixtures. No external publishing, application inspection or credentials. See motion-snapshot-review.md.",
+      "reviewTargets": [
+        "ghost-connector-contract"
       ]
     }
   ],
