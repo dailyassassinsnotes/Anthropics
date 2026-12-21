@@ -6,6 +6,30 @@ spec=importlib.util.spec_from_file_location("coverage",ROOT/"scripts/ghost-cover
 coverage=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(coverage)
 class CoverageTests(unittest.TestCase):
+    def test_manual_media_checkpoint(self):
+        import tempfile
+        import json
+        rows=coverage.visual_queue(ROOT)
+        self.assertGreaterEqual(len(rows),22)
+        self.assertTrue(all(not row["enabled"] and row["mode"]=="manual-review-only" for row in rows))
+        with tempfile.TemporaryDirectory() as folder:
+            links=Path(folder)/"links"
+            links.write_text(rows[0]["url"].replace("id.","www.")+"\nhttps://pinterest.com/pin/12345678901234567/\n"*2)
+            expanded=coverage.visual_queue(ROOT,links)
+            self.assertEqual(len(expanded),len(rows)+1)
+            self.assertEqual(next(x for x in expanded if x["id"]=="pin-12345678901234567")["status"],"discovered")
+            checkpoint=Path(folder)/"page"
+            first=coverage.page(expanded,9)
+            checkpoint.write_text(json.dumps(first))
+            self.assertEqual(first["items"]+coverage.resume_page(expanded,200,checkpoint)["items"],expanded)
+            expanded[0]["licenseHash"]="changed"
+            with self.assertRaisesRegex(ValueError,"Snapshot changed"):
+                coverage.resume_page(expanded,5,checkpoint)
+        for url in ["https://pinterest.com@other.test/pin/123456789012/",
+                    "http://pinterest.com/pin/123456789012/",rows[0]["url"]+"?redirect=other"]:
+            with self.assertRaises(ValueError):
+                coverage.pin_id(url)
+
     def test_replay_when_history_available(self):
         import subprocess
         if subprocess.run(["git","cat-file","-e",coverage.HISTORY],cwd=ROOT,capture_output=True).returncode:
@@ -62,7 +86,7 @@ class CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(report["nativeSkills"],50)
         self.assertEqual(report["exactDuplicates"],0)
         self.assertEqual(len(report["nativeEntries"]),report["nativeSkills"])
-        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"],{"entrypoint-reviewed":3})
+        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"]["entrypoint-reviewed"],len(coverage.read(ROOT,coverage.RESEARCH+"/reference-review-evidence.json")["records"]))
         self.assertNotIn("design-file-path",report["sourceInventoryByKind"])
         batch=coverage.read(ROOT,coverage.RESEARCH+"/capability-batch-dec08-02.json")
         self.assertEqual(sum(row["adapted"] for row in coverage.queue(ROOT) if row["kind"]=="pinned-file-group"),len(batch["records"]))
@@ -71,9 +95,26 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(result["retired"])
         self.assertFalse(result["directoryRetained"])
         self.assertEqual(result["retiredQueue"]["catalogRecords"],1579)
-        self.assertEqual(result["entrypointReviews"],3)
+        self.assertEqual(result["retiredQueue"]["entrypointReviews"],3)
+        self.assertGreaterEqual(result["entrypointReviews"],5)
+        self.assertGreaterEqual(result["reviewedPublisherBundles"],5)
+        self.assertEqual(result["remainingCatalogReviews"]+result["reviewedPublisherBundles"],1579)
         upstream={(s["repo"],s["sha"]) for s in coverage.read(ROOT,coverage.RESEARCH+"/upstream.json")["sources"]}
         self.assertTrue(all((s["repo"],s["revision"]) in upstream for s in result["watchedSources"]))
-        self.assertTrue(all(not r["completeBundleReview"] for r in coverage.queue(ROOT) if r["kind"]=="skill-directory-url"))
+        rows=coverage.queue(ROOT)
+        done=coverage.reviewed_bundles(ROOT)
+        self.assertEqual({r["source"] for r in rows if r["completeBundleReview"]},done)
+        self.assertFalse(done & {r["source"] for r in coverage.pending_review(rows)})
+
+    def test_wrong_publisher_link_does_not_reduce_pending_work(self):
+        from unittest.mock import patch
+        read=coverage.read
+        def changed(root,path):
+            data=read(root,path)
+            if path.endswith("reference-review-evidence.json"):
+                data["records"][-1]["source"]="https://example.org/unrelated"
+            return data
+        with patch.object(coverage,"read",changed), self.assertRaisesRegex(ValueError,"evidence mismatch"):
+            coverage.reviewed_bundles(ROOT)
 if __name__=="__main__":
     unittest.main()

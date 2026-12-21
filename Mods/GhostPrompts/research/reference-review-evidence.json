@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Bounded entrypoint and license review only; referenced bundle, catalog coverage and live behavioral validation remain pending. No third-party code, palettes or prompt text copied.",
+  "scope": "Entrypoint and license observations. Completion is verified separately by the publisher tree ledger. No prompt text, templates, external code or assets imported.",
   "records": [
     {
       "source": "https://officialskills.sh/anthropics/skills/theme-factory",
@@ -47,6 +47,38 @@
       "owner": "ghost-browser-evidence",
       "section": "BROWSER READINESS AND OWNED PROCESS LIFECYCLE",
       "fixture": "browser-owned-process-lifecycle",
+      "adaptation": "independent-method",
+      "completeBundleReview": false
+    },
+    {
+      "source": "https://officialskills.sh/anthropics/skills/frontend-design",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/frontend-design/SKILL.md",
+      "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "license": "Apache-2.0",
+      "licensePath": "skills/frontend-design/LICENSE.txt",
+      "licenseBlob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "state": "entrypoint-reviewed",
+      "owner": "ghost-reference-direction",
+      "section": "Local visual evidence and original motion",
+      "fixture": "visual-evidence",
+      "adaptation": "independent-method",
+      "completeBundleReview": false
+    },
+    {
+      "source": "https://officialskills.sh/anthropics/skills/algorithmic-art",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/algorithmic-art/SKILL.md",
+      "blob": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+      "license": "Apache-2.0",
+      "licensePath": "skills/algorithmic-art/LICENSE.txt",
+      "licenseBlob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "state": "entrypoint-reviewed",
+      "owner": "ghost-motion-direction",
+      "section": "Frame accurate vector motion",
+      "fixture": "visual-evidence",
       "adaptation": "independent-method",
       "completeBundleReview": false
     }

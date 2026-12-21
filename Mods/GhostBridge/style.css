@@ -81,7 +81,11 @@ main{max-width:none;padding:30px 50px 60px;position:relative}.toolbar{height:60p
 #reel-studio [hidden]{display:none}
 #reel-studio :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #reel-studio textarea{width:100%;font:13px/1.5 monospace;margin:.6rem 0}
-#reel-source,#reel-edit{padding:.8rem;margin-block:.8rem;background:var(--panel)}
+#reel-palette{display:flex;gap:1rem;flex-wrap:wrap;margin-block:1rem;font-size:13px}
+#reel-palette svg{max-width:8rem;border:1px solid var(--line);margin-bottom:.25rem}
+#reel-studio #reel-rights{width:auto}
+#reel-reference{max-width:100%;margin-bottom:.75rem}
+#reel-source,#reel-edit,#reel-lab{padding:.8rem;margin-block:.8rem;background:var(--panel)}
 #reel-file{max-width:100%}
 #reel-studio .actions,.reel-options{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem;margin-top:.8rem}
 .reel-options label{display:grid;gap:.25rem;min-width:0}

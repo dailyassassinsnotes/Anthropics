@@ -4,6 +4,7 @@ import collections
 import hashlib
 import importlib.util
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -21,6 +22,38 @@ def unique_rows(rows):
             raise ValueError("Conflicting item identity: " + key)
         by_id[key] = row
     return sorted(by_id.values(), key=lambda row: row["id"])
+def pin_id(url):
+    match = re.fullmatch(r"https://(?:(?:id|www)\.)?pinterest\.com/pin/([1-9][0-9]{11,19})/?", url.strip(), re.ASCII | re.I)
+    if not match:
+        raise ValueError("Expected an HTTPS pin permalink without credentials, queries or redirects")
+    return "pin-" + match[1]
+
+def visual_queue(root, extra=None):
+    """Local metadata only. Imported links can never authorize network access."""
+    rows = []
+    for row in read(root, RESEARCH + "/website-sources.json")["sources"]:
+        if not row["id"].startswith("pin-") and "pinterest.com" not in row["url"].lower():
+            continue
+        key = pin_id(row["url"])
+        if (key != row["id"] or row["enabled"] is not False or row["mode"] != "manual-review-only"
+                or row["category"] not in ("visual", "animation-vfx-3d")):
+            raise ValueError("Unexpected reference identity, category or access policy")
+        rows.append(row)
+    known = {item["id"] for item in rows}
+    if extra is not None:
+        if not extra.is_file() or extra.stat().st_size > 65536:
+            raise ValueError("Expected a small local link list")
+        for url in extra.read_text(encoding="utf-8-sig").splitlines():
+            if not url.strip():
+                continue
+            key = pin_id(url)
+            if key not in known:
+                rows.append({"id":key, "url":"https://id.pinterest.com/pin/"+key[4:]+"/",
+                             "category":"pending", "mode":"manual-review-only", "enabled":False,
+                             "status":"discovered", "licenseHash":None})
+                known.add(key)
+    return unique_rows(rows)
+
 def queue(root):
     inv = read(root, RESEARCH + "/capability-inventory.json")
     upstream = read(root, RESEARCH + "/upstream.json")["sources"]
@@ -72,10 +105,11 @@ def queue(root):
         if a != b or "## " + rec["section"] not in a.splitlines():
             raise ValueError("Missing or mismatched local adaptation")
         reviewed_urls[url] = rec
+    completed = reviewed_bundles(root)
     for url, rec in reviewed_urls.items():
         rows.append({"id":stable_id("skill-url",url),"kind":"skill-directory-url",
             "source":url,"state":rec["state"],"owner":rec["owner"],"adapted":True,
-            "completeBundleReview":False})
+            "completeBundleReview":url in completed})
     return unique_rows(rows)
 def pending_review(rows):
     # An implemented method or fully read entrypoint does not close its linked bundle review.
@@ -92,7 +126,8 @@ def reviewed_bundles(root):
         prefix = bundle["directory"] + "/"
         rec, = [r for r in evidence if r["path"] == prefix+"SKILL.md"]
         files = bundle["files"]
-        if (ledger["repo"] != rec["repo"] or ledger["revision"] != rec["revision"]
+        expected = "https://officialskills.sh/"+ledger["repo"]+"/"+bundle["directory"].removeprefix("skills/")
+        if (rec["source"] != expected or ledger["repo"] != rec["repo"] or ledger["revision"] != rec["revision"]
                 or bundle["license"] != rec["license"] or files.get(rec["licensePath"]) != rec["licenseBlob"]
                 or files.get(rec["path"]) != rec["blob"] or rec["source"] in done
                 or bundle["review"] != "individually-reviewed" or not bundle["assessment"]):
@@ -141,7 +176,11 @@ def catalog_queue(root):
             urls[url].append(dict(line=line,label=label))
     if len(urls)!=skill["uniqueUrls"] or sum(map(len,urls.values()))!=skill["rows"]:
         raise ValueError("Catalog URL count mismatch")
-    evidence = {r["source"]:r for r in queue(root) if r["kind"]=="skill-directory-url"}
+    # Reconstruct the frozen state first. New reviews are a separate overlay.
+    initial = prov["retiredQueue"]["entrypointSources"]
+    if len(set(initial)) != prov["retiredQueue"]["entrypointReviews"]:
+        raise ValueError("Invalid retirement evidence")
+    evidence = {r["source"]:r for r in queue(root) if r["kind"]=="skill-directory-url" and r["source"] in initial}
     rows = []
     for url, aliases in urls.items():
         rec = evidence.get(url)
@@ -160,6 +199,8 @@ def catalog_queue(root):
     if stable_id(rows) != prov["retiredQueue"]["snapshot"]:
         raise ValueError("Retired queue hash mismatch")
     done = reviewed_bundles(root)
+    if not done.issubset(urls):
+        raise ValueError("Unknown retired source")
     return [row for row in rows if row["source"] not in done]
 
 def retirement_status(root):
@@ -241,6 +282,8 @@ def main():
     parser.add_argument("--retirement-check",action="store_true")
     parser.add_argument("--after")
     parser.add_argument("--snapshot")
+    parser.add_argument("--visual-references",action="store_true",help="Page manual reference metadata with no network access")
+    parser.add_argument("--pin-list",type=Path,help="Include local one-URL-per-line discoveries without changing the registry")
     parser.add_argument("--catalog",action="store_true",help="Page retired metadata from local Git history only")
     parser.add_argument("--resume",type=Path,help="Resume a saved page from the same immutable snapshot")
     parser.add_argument("--save-page",type=Path,help="Create a new local page checkpoint without overwriting")
@@ -249,6 +292,10 @@ def main():
         parser.error("Checkpoint options require --batch")
     if args.resume and (args.snapshot or args.after):
         parser.error("Choose a checkpoint or a manual cursor")
+    if args.pin_list and not args.visual_references:
+        parser.error("--pin-list requires --visual-references")
+    if args.visual_references and (args.batch is None or args.catalog):
+        parser.error("--visual-references requires --batch and a separate queue from --catalog")
     if args.catalog and args.batch is None:
         parser.error("--catalog requires --batch")
     if args.retirement_check:
@@ -261,7 +308,10 @@ def main():
             parser.error("Cursor requires --batch")
         result=audit(args.root)
     else:
-        pending=catalog_queue(args.root) if args.catalog else pending_review(queue(args.root))
+        if args.visual_references:
+            pending=visual_queue(args.root,args.pin_list)
+        else:
+            pending=catalog_queue(args.root) if args.catalog else pending_review(queue(args.root))
         result=resume_page(pending,args.batch,args.resume) if args.resume else page(pending,args.batch,args.after,args.snapshot)
         if args.save_page:
             with args.save_page.open("x",encoding="utf-8") as stream:

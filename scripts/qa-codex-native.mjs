@@ -63,6 +63,7 @@ try{
   assert.equal(readFileSync(path.join(cache,'ghost/references/mastery.md'),'utf8'),readFileSync(path.join(root,'Mods/GhostCodex/skills/ghost/references/mastery.md'),'utf8'))
   const bundled={
     'ghost-technical-art':['face-rig.mjs','export-puppet.mjs'],
+    'ghost-reference-direction':['visual-study.mjs','analyze-media.mjs'],
     'ghost-motion-direction':['timeline.mjs','render.mjs'],
     'ghost-connector-contract':['read-metrics.mjs','snapshot.mjs','demo-map.json','demo-rows.json']
   }
