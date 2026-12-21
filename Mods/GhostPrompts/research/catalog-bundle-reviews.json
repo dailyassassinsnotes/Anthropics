@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-21",
   "repo": "anthropics/skills",
   "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "scope": "GitHub tree and blob-reviewed publisher subdirectories linked by the existing entry evidence. No external code execution, live model validation or artwork redistribution.",
@@ -54,6 +54,30 @@
       "review": "individually-reviewed",
       "license": "Apache-2.0",
       "assessment": "Read the entrypoint and ten specification files and inspected all ten rendered showcase pages. Comparing themes on a common layout helps expose low contrast. Use actual project controls, measured text and icon contrast and independent approval, without copying theme values, artwork or templates."
+    },
+    {
+      "directory": "skills/frontend-design",
+      "tree": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "files": {
+        "skills/frontend-design/LICENSE.txt": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+        "skills/frontend-design/SKILL.md": "a5333457c414d20d625f307df945842c0952ecc3"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Review the composition with realistic labels at desktop and phone sizes. Omit sample metrics from artwork-only comparisons. Keep data layouts available for metric briefs. No visual assets or interface defaults imported."
+    },
+    {
+      "directory": "skills/algorithmic-art",
+      "tree": "4aef6bcad51d058ec32b1acb9da436851863e56e",
+      "files": {
+        "skills/algorithmic-art/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/algorithmic-art/SKILL.md": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+        "skills/algorithmic-art/templates/generator_template.js": "e263fbde985cd4b84b28e6a8eaf07fca3fcd3557",
+        "skills/algorithmic-art/templates/viewer.html": "630cc1f62df51deac69b3246b2dfeb1e68dae024"
+      },
+      "review": "individually-reviewed",
+      "license": "Apache-2.0",
+      "assessment": "Offer repeatable variations through bounded independent parameters and absolute frame sampling. The reviewed example contains incomplete draw and control handlers and external CDN dependencies. No template, branding, scripts, dependencies or fonts imported."
     }
   ]
 }

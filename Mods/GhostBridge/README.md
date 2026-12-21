@@ -132,12 +132,16 @@ node read-metrics.mjs cli demo-map.json demo-rows.json '{"limit":2}'
 
 Open Prompt Studio → Motion Graphics Studio → Visual Reference Lab. Choose one local PNG, JPEG, MP4 or WebM (32 MiB maximum, browser codec support required). Confirm permission, analyze, inspect the estimates and use the study to regenerate designs. Clearing an active study or revoking permission resets the design and export approval. Save reviewed edits first. The Lab uses its own control, separate from provider attachments. It has no remote URL field, and sends no reference to a model or server.
 
+Choose Artwork only under Composition for original studies without counters, labels or audio. Enter a variation from 1 to 999999. The same input and number regenerate the same tracks in either package. This mode also works without reference media, using local palettes. Switching the variation clears prior approval.
+
 For both plugin packages use the same commands from the corresponding skills directory. Use a fresh output directory. The Node decoder requires FFmpeg with the fd protocol. Only local PNG, JPEG and MP4 inputs are supported by this command.
 
 ```sh
 node ghost-reference-direction/scripts/analyze-media.mjs --authorized clip.mp4 > report.json
 # After reviewing the report
 node ghost-motion-direction/scripts/render.mjs study report.json designs.json
+# Or render six independent compositions without metrics
+node ghost-motion-direction/scripts/render.mjs art report.json artwork.json 27
 node ghost-motion-direction/scripts/render.mjs sheet designs.json overview.svg
 # After reviewing the scene
 node ghost-motion-direction/scripts/render.mjs video designs.json preview.mp4

@@ -1,6 +1,6 @@
 import {decode,maxBytes,openSnapshot,fingerprint} from './snapshot.mjs'
 import {measureMedia} from './study-media.mjs'
-import {studyboard,studyCompositions,storyboard,sequence,compileScene,compositions,contactSheet} from './timeline.mjs'
+import {artboard,studyboard,studyCompositions,storyboard,sequence,compileScene,compositions,contactSheet} from './timeline.mjs'
 
 const el=key=>document.getElementById('reel-'+key)
 const root=el('studio'),gallery=el('gallery'),status=el('status'),time=el('time'),json=el('json')
@@ -57,26 +57,39 @@ function generate() {
   el('editor').hidden=true
   gallery.replaceChildren()
   json.value=''
-  el('prev').hidden=!source || offset===0
-  el('next').hidden=!source || !cursors[offset+1]
-  if(!rows) {status.textContent='Review the mapping and load a snapshot or clear to use the sample.';return}
+  const art=el('style').value==='art'
+  el('variation').hidden=!art
+  el('heading').parentElement.hidden=art
+  el('data').hidden=art
+  el('prev').hidden=art || !source || offset===0
+  el('next').hidden=art || !source || !cursors[offset+1]
+  if(!art && !rows) {status.textContent='Review the mapping and load a snapshot or clear to use the sample.';return}
   try {
-    const designs=activeStudy?studyCompositions:compositions
+    const designs=(art || activeStudy)?studyCompositions:compositions
     const build=(data,index,title,fps)=>activeStudy?studyboard(data,index,title,fps,activeStudy):storyboard(data,index,title,fps)
     const count=Number(el('count').value)
+    const heading=el('heading').value,rate=Number(el('rate').value)
+    if(art && (!el('seed').value || !el('seed').validity.valid)) throw Error('Choose a whole variation number from 1 to 999999.')
     for(let i=0;i<count;i++) {
       const [name]=designs[i], [strength,usage]=designs[i].slice(-2)
-      const heading=el('heading').value,rate=Number(el('rate').value)
-      const recipe=el('style').value==='series'?sequence(rows.map((row,k)=>{
-        const shot=build([row],(i+k)%designs.length,heading,rate)
-        shot.layers.at(-1).text='0'+(k+1)+'  /  0'+rows.length
-        shot.tones[0].hz=[330,440,494,660,554,392][k]
-        return shot
-      })):build(rows,i,heading,rate)
+      let recipe
+      if(art) recipe=artboard(i,rate,activeStudy,el('seed').valueAsNumber)
+      else if(el('style').value==='series') {
+        recipe=sequence(rows.map((row,k)=>{
+          const shot=build([row],(i+k)%designs.length,heading,rate)
+          shot.layers.at(-1).text='0'+(k+1)+'  /  0'+rows.length
+          shot.tones[0].hz=[330,440,494,660,554,392][k]
+          return shot
+        }))
+      } else recipe=build(rows,i,heading,rate)
       const model=compileScene(recipe),button=document.createElement('button'),note=document.createElement('small')
       const cover=svgNode(model.frame(model.poster))
       cover.setAttribute('aria-hidden','true')
       note.textContent=strength+' · '+usage
+      if(art) {
+        button.dataset.candidate=model.title
+        note.textContent+=' · '+recipe.layers.length+' layers'
+      }
       button.setAttribute('aria-pressed','false')
       button.append(cover,name,note)
       button.addEventListener('click',()=>{
@@ -88,7 +101,7 @@ function generate() {
       })
       gallery.append(button)
     }
-    status.textContent='Select a composition to review its timing and layers.'
+    status.textContent=art?'Original simulation. Variation '+el('seed').value+' · captions, metrics and audio excluded. Select to review.':'Select a composition to review its timing and layers.'
   } catch(e) {gallery.replaceChildren();status.textContent=e.message}
 }
 function resetSource(useSample=false) {
@@ -132,7 +145,7 @@ el('load').onclick=async()=>{
     if(ticket===loadTicket) status.textContent=e instanceof DOMException?'File read failed.':e.message
   }
 }
-for(const key of ['heading','count','rate','style']) el(key).oninput=generate
+for(const key of ['heading','count','rate','style','seed']) el(key).oninput=generate
 json.oninput=invalidateScene
 el('validate').onclick=validate
 time.oninput=()=>{pause();if(scene) show(time.valueAsNumber)}

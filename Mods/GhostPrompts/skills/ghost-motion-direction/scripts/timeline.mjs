@@ -246,6 +246,58 @@ export function studyboard(items,variant,heading,fps,report) {
   return scene
 }
 
+// Standalone studies exclude every label, metric and audio cue. A single integer
+// controls layout variations. Materialize tracks once so seeking never mutates them.
+export function artboard(variant,fps,report,seed=1) {
+  const [name,kind]=studyCompositions[integer(variant,0,5)]
+  integer(seed,1,999999)
+  if(![24,25,30,60].includes(fps)) invalid('Unknown frame rate.')
+  if(report!=null && report.schema!==1) invalid('Unknown study version.')
+  const [,,base,ink,seal,tint]=compositions[variant]
+  const {background,accent,wash}=report==null?{background:base,accent:seal,wash:tint}:report.design
+  const {edgeCenter,quietFraction,motion}=report==null?{edgeCenter:null,quietFraction:.55,motion:null}:report.estimated
+  // Fractional rotations at distinct irrational steps avoid global pseudo-random state.
+  const fraction=k=>(seed*Math.sqrt(k)+variant*.31)%1
+  const [cx,cy]=edgeCenter===null?[fraction(2),fraction(3)]:edgeCenter
+  const x=600+300*(number(cx,0,1)-.5)+100*(fraction(5)-.5)
+  const y=337+32*(number(cy,0,1)-.5)
+  const radius=(kind==='fold'?222:258)-40*number(quietFraction,0,1)
+  const dx=motion===null?0:8*number(motion.dx,-6,6)
+  const dy=motion===null?0:6*number(motion.dy,-4,4)
+  const frames=fps*2,end=frames-1,layers=[]
+  const keys=(a,b=a,curve='soft')=>[[0,a,'linear'],[end,b,curve]]
+  const direction=x>600?-1:1
+  function shape(kind,color,size,left,top,alpha,turn,reveal) {
+    layers.push({kind,color,size,in:0,out:frames,
+      tracks:{x:keys(left-dx,left+dx),y:keys(top-dy,top+dy),alpha:keys(alpha),turn,reveal}})
+  }
+  const tilt=(fraction(7)-.5)*36
+  const orbit=keys(tilt-12,tilt+12)
+  const unit=keys(0,1,'linear')
+  const satellite=x+direction*(235+fraction(11)*110)
+  const high=125+fraction(13)*100
+  const outline=report==null?ink:report.design.ink
+  if(kind==='plume') {
+    shape('sun',wash,126,satellite,high+70,.25,keys(0),keys(1))
+    shape('ripples',outline,200,x,500,.32,keys(-18),keys(.64,1))
+    for(let i=0;i<3;i++) shape('plume',i===1?outline:accent,radius-i*25,x+(i-1)*72,320+i*24,.9,
+      keys((i-1)*15+tilt*.35),unit)
+  } else if(kind==='crystal') {
+    shape('sun',wash,radius*.88,x+direction*105,y-42,.3,keys(0),keys(1))
+    shape('orbit',outline,radius+19,x,y,.45,keys(tilt,tilt+45),keys(1))
+    shape('crystal',accent,radius,x,y,1,keys(tilt),unit)
+  } else {
+    shape('sun',accent,45+fraction(17)*70,satellite,high,.94,keys(0),keys(1))
+    const echo=kind==='fan'?'fold':kind==='fold'?'fan':kind
+    shape(echo,wash,radius*.7,satellite-direction*95,420,.42,keys(15-tilt,-20-tilt),keys(.95,.5))
+    shape(kind,outline,radius,x,y,.96,orbit,kind==='isobars'?unit:keys(.56,1))
+    if(kind==='ripples') shape(kind,accent,radius*.85,x-55,y+24,.8,keys(-26,12),keys(.92,.55))
+  }
+  const scene={schema:1,title:name+' / '+seed,fps,frames,poster:fps,background,layers,tones:[]}
+  compileScene(scene)
+  return scene
+}
+
 // Join complete editable shots on one clock. Each background covers the previous shot.
 export function sequence(shots) {
   const parts=array(shots,6)

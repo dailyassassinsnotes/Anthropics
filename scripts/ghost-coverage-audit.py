@@ -105,10 +105,11 @@ def queue(root):
         if a != b or "## " + rec["section"] not in a.splitlines():
             raise ValueError("Missing or mismatched local adaptation")
         reviewed_urls[url] = rec
+    completed = reviewed_bundles(root)
     for url, rec in reviewed_urls.items():
         rows.append({"id":stable_id("skill-url",url),"kind":"skill-directory-url",
             "source":url,"state":rec["state"],"owner":rec["owner"],"adapted":True,
-            "completeBundleReview":False})
+            "completeBundleReview":url in completed})
     return unique_rows(rows)
 def pending_review(rows):
     # An implemented method or fully read entrypoint does not close its linked bundle review.
@@ -125,7 +126,8 @@ def reviewed_bundles(root):
         prefix = bundle["directory"] + "/"
         rec, = [r for r in evidence if r["path"] == prefix+"SKILL.md"]
         files = bundle["files"]
-        if (ledger["repo"] != rec["repo"] or ledger["revision"] != rec["revision"]
+        expected = "https://officialskills.sh/"+ledger["repo"]+"/"+bundle["directory"].removeprefix("skills/")
+        if (rec["source"] != expected or ledger["repo"] != rec["repo"] or ledger["revision"] != rec["revision"]
                 or bundle["license"] != rec["license"] or files.get(rec["licensePath"]) != rec["licenseBlob"]
                 or files.get(rec["path"]) != rec["blob"] or rec["source"] in done
                 or bundle["review"] != "individually-reviewed" or not bundle["assessment"]):
@@ -174,7 +176,11 @@ def catalog_queue(root):
             urls[url].append(dict(line=line,label=label))
     if len(urls)!=skill["uniqueUrls"] or sum(map(len,urls.values()))!=skill["rows"]:
         raise ValueError("Catalog URL count mismatch")
-    evidence = {r["source"]:r for r in queue(root) if r["kind"]=="skill-directory-url"}
+    # Reconstruct the frozen state first. New reviews are a separate overlay.
+    initial = prov["retiredQueue"]["entrypointSources"]
+    if len(set(initial)) != prov["retiredQueue"]["entrypointReviews"]:
+        raise ValueError("Invalid retirement evidence")
+    evidence = {r["source"]:r for r in queue(root) if r["kind"]=="skill-directory-url" and r["source"] in initial}
     rows = []
     for url, aliases in urls.items():
         rec = evidence.get(url)
@@ -193,6 +199,8 @@ def catalog_queue(root):
     if stable_id(rows) != prov["retiredQueue"]["snapshot"]:
         raise ValueError("Retired queue hash mismatch")
     done = reviewed_bundles(root)
+    if not done.issubset(urls):
+        raise ValueError("Unknown retired source")
     return [row for row in rows if row["source"] not in done]
 
 def retirement_status(root):

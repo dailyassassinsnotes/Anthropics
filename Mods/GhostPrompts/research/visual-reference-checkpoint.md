@@ -13,7 +13,7 @@ python3 scripts/ghost-coverage-audit.py --visual-references --batch 11 --save-pa
 python3 scripts/ghost-coverage-audit.py --visual-references --batch 11 --resume /tmp/ghost-page-1.json
 ```
 
-Opsi `--pin-list FILE` menambahkan temuan sementara satu URL per baris tanpa jaringan atau aktivasi sumber. Gunakan daftar yang sama saat melanjutkan. Kursor ditolak jika metadata berubah. Snapshot awal 22 item `b30a8ad9352fd7061d4e0f1253446187ad409fb0a70d039ba12269593bd2f53a`. Katalog lama tetap terpisah dengan 1.579 rekaman, 3 bundel penerbit terverifikasi dan 1.576 menunggu tinjauan.
+Opsi `--pin-list FILE` menambahkan temuan sementara satu URL per baris tanpa jaringan atau aktivasi sumber. Gunakan daftar yang sama saat melanjutkan. Kursor ditolak jika metadata berubah. Snapshot awal 22 item `b30a8ad9352fd7061d4e0f1253446187ad409fb0a70d039ba12269593bd2f53a`. Katalog lama tetap terpisah dengan 1.579 rekaman, 5 bundel penerbit terverifikasi dan 1.574 menunggu tinjauan.
 
 Pemeriksaan revisi melalui GitHub mencakup 67 repo dan dua alias terverifikasi berdasarkan ID. Sebanyak 15 SHA berubah dari pengamatan terakhir, 43 berbeda dari pin. Hanya lastObservedRevision diperbarui. Nilai tinjauan, implementasi dan validasi tidak dinaikkan. Tujuh endpoint web aktif tetap sama. Tidak ada jadwal atau sumber otomatis baru.
 
@@ -25,3 +25,9 @@ Pemeriksaan revisi melalui GitHub mencakup 67 repo dan dua alias terverifikasi b
 | ghost-motion-direction.studyboard | Pengguna menyetujui penggunaan hasil kajian untuk rancangan. Masukan berupa laporan lokal, label dan metrik terbatas. | Enam komposisi SVG dengan ukuran, posisi, warna dan lintasan parametrik. Kontur, partikel balistik dan proyeksi kristal menggunakan gerak simulasi. Periksa ulang revisi, kontras dan poster sebelum ekspor. Renderer tidak mengimpor media sumber. |
 
 Kode dan kurva orisinal di kedua paket. Tidak ada lisensi pin yang dialihkan. Uji melalui `node --test Mods/GhostBridge/visual-study.test.mjs`, `python3 scripts/test-ghost-coverage-audit.py` dan QA Chromium di `Mods/GhostBridge/qa/reel.mjs`. Alur pemakaian di README Bridge. Bedakan bukti lokal, pemeriksaan plugin dan pengujian akun hidup. Inferensi langsung dan evaluasi 22 media belum dilakukan.
+
+## Perbandingan desain dan variasi deterministik
+
+Dua direktori dipelajari secara statis melalui Git sementara pada revisi yang sudah tersemat. [Frontend design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) memberi konteks untuk membedakan kebutuhan pembaca metrik dan peninjau karya visual. [Algorithmic art](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art) dibaca untuk menilai hubungan antara kontrol variasi, pemutaran ulang dan ketergantungan eksternal. Kedua teks ketentuan lisensi cocok dengan Apache-2.0. Keenam identitas blob dicocokkan dengan pohon Git dan hash berkas. Tidak ada kode atau instruksi penerbit yang dijalankan.
+
+Implementasi Ghost mempertahankan identitas antarmuka Bridge. Mode Artwork only membuang lapisan teks, data dan bunyi, lalu menghasilkan posisi dan rotasi dari bilangan variasi terbatas. Setiap frame bisa dihitung ulang tanpa mengulang frame sebelumnya. Perubahan variasi membatalkan persetujuan ekspor. Uji dua host membandingkan keluaran variasi yang sama dan berbeda. Uji browser mencakup perubahan, pemulihan dan pembatalan persetujuan.

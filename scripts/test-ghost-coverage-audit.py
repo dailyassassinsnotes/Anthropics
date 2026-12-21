@@ -86,7 +86,7 @@ class CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(report["nativeSkills"],50)
         self.assertEqual(report["exactDuplicates"],0)
         self.assertEqual(len(report["nativeEntries"]),report["nativeSkills"])
-        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"],{"entrypoint-reviewed":3})
+        self.assertEqual(report["sourceInventoryByKind"]["skill-directory-url"]["entrypoint-reviewed"],len(coverage.read(ROOT,coverage.RESEARCH+"/reference-review-evidence.json")["records"]))
         self.assertNotIn("design-file-path",report["sourceInventoryByKind"])
         batch=coverage.read(ROOT,coverage.RESEARCH+"/capability-batch-dec08-02.json")
         self.assertEqual(sum(row["adapted"] for row in coverage.queue(ROOT) if row["kind"]=="pinned-file-group"),len(batch["records"]))
@@ -95,9 +95,26 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(result["retired"])
         self.assertFalse(result["directoryRetained"])
         self.assertEqual(result["retiredQueue"]["catalogRecords"],1579)
-        self.assertEqual(result["entrypointReviews"],3)
+        self.assertEqual(result["retiredQueue"]["entrypointReviews"],3)
+        self.assertGreaterEqual(result["entrypointReviews"],5)
+        self.assertGreaterEqual(result["reviewedPublisherBundles"],5)
+        self.assertEqual(result["remainingCatalogReviews"]+result["reviewedPublisherBundles"],1579)
         upstream={(s["repo"],s["sha"]) for s in coverage.read(ROOT,coverage.RESEARCH+"/upstream.json")["sources"]}
         self.assertTrue(all((s["repo"],s["revision"]) in upstream for s in result["watchedSources"]))
-        self.assertTrue(all(not r["completeBundleReview"] for r in coverage.queue(ROOT) if r["kind"]=="skill-directory-url"))
+        rows=coverage.queue(ROOT)
+        done=coverage.reviewed_bundles(ROOT)
+        self.assertEqual({r["source"] for r in rows if r["completeBundleReview"]},done)
+        self.assertFalse(done & {r["source"] for r in coverage.pending_review(rows)})
+
+    def test_wrong_publisher_link_does_not_reduce_pending_work(self):
+        from unittest.mock import patch
+        read=coverage.read
+        def changed(root,path):
+            data=read(root,path)
+            if path.endswith("reference-review-evidence.json"):
+                data["records"][-1]["source"]="https://example.org/unrelated"
+            return data
+        with patch.object(coverage,"read",changed), self.assertRaisesRegex(ValueError,"evidence mismatch"):
+            coverage.reviewed_bundles(ROOT)
 if __name__=="__main__":
     unittest.main()

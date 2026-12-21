@@ -8,7 +8,12 @@
     "catalogRecords": 1579,
     "entrypointReviews": 3,
     "pendingBundleReviews": 1579,
-    "snapshot": "317abc4969bbeb1914ec8d2d26663721551736974cf372da5d87070432696551"
+    "snapshot": "317abc4969bbeb1914ec8d2d26663721551736974cf372da5d87070432696551",
+    "entrypointSources": [
+      "https://officialskills.sh/anthropics/skills/theme-factory",
+      "https://officialskills.sh/anthropics/skills/brand-guidelines",
+      "https://officialskills.sh/anthropics/skills/webapp-testing"
+    ]
   },
   "sources": [
     {

@@ -99,3 +99,23 @@ test('Both local CLIs reject links and missing consent. Scene output is exclusiv
     assert.doesNotMatch(readFileSync(out,'utf8'),/secret-file|privateName/)
   } finally {rmSync(dir,{recursive:true,force:true})}
 })
+
+test('Artwork-only variations are reproducible with or without media and contain no metrics',()=>{
+  for(const evidence of [null,study(clip)]) {
+    const posters=new Set()
+    for(let i=0;i<6;i++) {
+      const recipe=a.artboard(i,30,evidence,27), scene=b.compileScene(recipe)
+      assert.equal(recipe.tones.length,0)
+      assert.deepEqual(recipe,b.artboard(i,30,evidence,27))
+      const still=scene.frame(scene.poster)
+      assert.equal(still,scene.frame(0,true))
+      assert.doesNotMatch(still,/<text|<script|href|NaN|Infinity|Breeze|secret/)
+      assert.notEqual(still,a.compileScene(a.artboard(i,30,evidence,28)).frame(scene.poster))
+      assert.notEqual(still,scene.frame(11))
+      posters.add(still.split('<rect width="1200"')[1])
+    }
+    assert.equal(posters.size,6)
+  }
+  for(const n of [NaN,0,1.5,1000000]) assert.throws(()=>b.artboard(2,30,null,n))
+  assert.throws(()=>b.artboard(2,30,{schema:2},1))
+})
