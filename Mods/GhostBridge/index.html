@@ -28,6 +28,21 @@
 <details id="reel-studio">
   <summary>Motion Graphics Studio</summary>
   <p class="fine">Build a short, editable timeline from a local export. Start with the synthetic sample or review a mapping. No uploads, project changes or autoplay.</p>
+  <details id="reel-lab">
+    <summary>Visual Reference Lab</summary>
+    <p class="fine">Choose an authorized PNG, JPEG, MP4 or WebM up to 32 MiB. Video analysis uses two samples per second for up to 12 seconds. Files stay in this tab. No links or uploads.</p>
+    <label for="reel-reference">Local image or clip</label>
+    <input id="reel-reference" type="file" accept="image/png,image/jpeg,video/mp4,video/webm">
+    <label class="check"><input type="checkbox" id="reel-rights"> I have permission to analyze and adapt this media.</label>
+    <div class="actions">
+      <button id="reel-measure" disabled>Analyze locally</button>
+      <button id="reel-forget">Clear reference</button>
+    </div>
+    <p id="reel-observations" class="fine" role="status"></p>
+    <div id="reel-palette"></div>
+    <button id="reel-apply" disabled>Use study for new designs</button>
+    <p class="fine">Applying or clearing an active study resets scene edits and approval. Export any edits you want to keep first.</p>
+  </details>
   <details id="reel-source">
     <summary>Local metrics and permissions</summary>
     <p class="fine">Choose an authorized JSON snapshot up to 1 MiB with version and rows. Map a unique string ID, a public label and an integer. Use only data cleared for display and export. IDs and extra fields stay out of generated scenes.</p>

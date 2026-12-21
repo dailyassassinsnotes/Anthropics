@@ -127,3 +127,20 @@ node read-metrics.mjs cli demo-map.json demo-rows.json '{"limit":2}'
 - For a manually configured stdio MCP client use the same arguments with mcp instead of cli and absolute file paths. Protocol 2025-11-25 exposes only list_metrics. Client access is equivalent to permission to see every mapped row. Use only with explicit consent for that client.
 - For ephemeral REST use rest instead of cli. A private JSON line on stdout supplies the loopback URL and a short-lived bearer token. Keep that line out of logs, prompts and history. The endpoint accepts authenticated GET /metrics with optional cursor and limit. It refuses browser origins. Stop the process to revoke access. Listener lifetime is 15 minutes. No network service starts on plugin installation.
 - Browser preview requires the preview destination. The local file stays inside the page. Generated scenes contain the approved display labels and values. Check these before distributing a download.
+
+### Visual Reference Lab
+
+Open Prompt Studio → Motion Graphics Studio → Visual Reference Lab. Choose one local PNG, JPEG, MP4 or WebM (32 MiB maximum, browser codec support required). Confirm permission, analyze, inspect the estimates and use the study to regenerate designs. Clearing an active study or revoking permission resets the design and export approval. Save reviewed edits first. The Lab uses its own control, separate from provider attachments. It has no remote URL field, and sends no reference to a model or server.
+
+For both plugin packages use the same commands from the corresponding skills directory. Use a fresh output directory. The Node decoder requires FFmpeg with the fd protocol. Only local PNG, JPEG and MP4 inputs are supported by this command.
+
+```sh
+node ghost-reference-direction/scripts/analyze-media.mjs --authorized clip.mp4 > report.json
+# After reviewing the report
+node ghost-motion-direction/scripts/render.mjs study report.json designs.json
+node ghost-motion-direction/scripts/render.mjs sheet designs.json overview.svg
+# After reviewing the scene
+node ghost-motion-direction/scripts/render.mjs video designs.json preview.mp4
+```
+
+Video sampling covers up to the first 12 seconds. The 64 × 40 grid measures relative placement. The estimated edge center describes contrast, not subject identity. Transparent pixels contribute less weight. Cuts, fades, occlusion and independent motion can confuse translation estimates. Short events may be missed. Playback uses original paths, synthetic timing and editable layers. Review label fit, contrast and motion at destination size. No target site is changed.

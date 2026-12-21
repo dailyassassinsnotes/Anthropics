@@ -6,6 +6,9 @@
 import {selectMastery} from '../Mods/GhostBridge/mastery-router.mjs'
 
 export const CASES = [
+  ['Buat studi referensi animasi dengan media lokal', ['visual-evidence'], ['providers']],
+  ['Assess this visual reference for a product title', ['visual-evidence'], ['providers']],
+  ['Summarize API reference changes', [], ['visual-evidence']],
   // Plain questions and non-technical work: no specialist domain.
   ['what is the difference between let and const in javascript', [], ['providers','security','continuity','creative','simulation','web']],
   ['translate this paragraph into Japanese', [], ['simulation','providers']],

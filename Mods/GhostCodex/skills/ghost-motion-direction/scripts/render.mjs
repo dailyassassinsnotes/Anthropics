@@ -2,7 +2,7 @@ import {constants,copyFileSync,readFileSync,writeFileSync,mkdtempSync,rmSync,lst
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {storyboard,compileScene,contactSheet} from './timeline.mjs'
+import {studyboard,studyCompositions,sequence,storyboard,compileScene,contactSheet} from './timeline.mjs'
 
 function audio(scene) {
   // Samples are indexed directly from the frame clock. Soft attack and release avoid cuts.
@@ -55,6 +55,7 @@ function video(scene,path,sound) {
 try {
   const [command,file,out,option,...extra]=process.argv.slice(2)
   const valid=(command==='demo'||command==='check')?!out:
+    command==='study'?out?.endsWith('.json') && option===undefined:
     command==='video'?out?.endsWith('.mp4') && [undefined,'--sound'].includes(option):
     ['still','sheet'].includes(command) && out?.endsWith('.svg') && (option===undefined || (command==='still' && /^\d+$/.test(option)))
   if (extra.length || !file || !valid) throw Error('Check the command and file extensions.')
@@ -67,6 +68,15 @@ try {
     if (!stat.isFile() || stat.size>262144) throw Error('Choose a regular JSON file up to 256 KiB.')
     let input
     try {input=JSON.parse(readFileSync(file,'utf8'))} catch {throw Error('Invalid scene JSON.')}
+    if(command==='study') {
+      const report=input
+      input=sequence(studyCompositions.map(([name],i)=>{
+        const shot=studyboard([{label:name,value:i+1}],i,'FORM STUDIES',30,report)
+        shot.layers.at(-1).text='0'+(i+1)+'  /  06'
+        return shot
+      }))
+      writeFileSync(out,JSON.stringify(input,null,2)+'\n',{flag:'wx'})
+    }
     const scene=compileScene(input)
     if (command==='video') video(scene,out,option==='--sound')
     if (command==='still') writeFileSync(out,scene.frame(option===undefined?scene.poster:Number(option)),{flag:'wx'})

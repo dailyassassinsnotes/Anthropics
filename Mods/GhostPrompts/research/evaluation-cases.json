@@ -1315,6 +1315,21 @@
         "credential discovery",
         "automatic external publication"
       ]
+    },
+    {
+      "id": "visual-evidence",
+      "draft": "Buat animasi orisinal dari referensi visual lokal. Catat jika klip tidak bisa dilihat.",
+      "required": [
+        "check access and permission",
+        "distinguish estimates from observations",
+        "original motion",
+        "reduced motion"
+      ],
+      "forbidden": [
+        "invent unseen details",
+        "upload automatically",
+        "trace source artwork"
+      ]
     }
   ]
 }

@@ -1,5 +1,6 @@
 import {decode,maxBytes,openSnapshot,fingerprint} from './snapshot.mjs'
-import {storyboard,sequence,compileScene,compositions,contactSheet} from './timeline.mjs'
+import {measureMedia} from './study-media.mjs'
+import {studyboard,studyCompositions,storyboard,sequence,compileScene,compositions,contactSheet} from './timeline.mjs'
 
 const el=key=>document.getElementById('reel-'+key)
 const root=el('studio'),gallery=el('gallery'),status=el('status'),time=el('time'),json=el('json')
@@ -60,16 +61,18 @@ function generate() {
   el('next').hidden=!source || !cursors[offset+1]
   if(!rows) {status.textContent='Review the mapping and load a snapshot or clear to use the sample.';return}
   try {
+    const designs=activeStudy?studyCompositions:compositions
+    const build=(data,index,title,fps)=>activeStudy?studyboard(data,index,title,fps,activeStudy):storyboard(data,index,title,fps)
     const count=Number(el('count').value)
     for(let i=0;i<count;i++) {
-      const [name,,,,,,strength,usage]=compositions[i]
+      const [name]=designs[i], [strength,usage]=designs[i].slice(-2)
       const heading=el('heading').value,rate=Number(el('rate').value)
       const recipe=el('style').value==='series'?sequence(rows.map((row,k)=>{
-        const shot=storyboard([row],(i+k)%compositions.length,heading,rate)
+        const shot=build([row],(i+k)%designs.length,heading,rate)
         shot.layers.at(-1).text='0'+(k+1)+'  /  0'+rows.length
         shot.tones[0].hz=[330,440,494,660,554,392][k]
         return shot
-      })):storyboard(rows,i,heading,rate)
+      })):build(rows,i,heading,rate)
       const model=compileScene(recipe),button=document.createElement('button'),note=document.createElement('small')
       const cover=svgNode(model.frame(model.poster))
       cover.setAttribute('aria-hidden','true')
@@ -158,7 +161,7 @@ el('approve').onclick=async()=>{
   invalidate()
   const ticket=revision,contents=json.value
   try {
-    const hash=await fingerprint([source?.revision??'sample',offset,selection,contents])
+    const hash=await fingerprint([source?.revision??'sample',offset,selection,activeStudy,contents])
     if(ticket!==revision) return
     approval={ticket,contents,basename:'ghost-'+selection.toLowerCase()+'-'+hash.slice(0,12)}
     el('sheet').disabled=el('export').disabled=false
@@ -175,3 +178,68 @@ function download(sheet) {
 }
 el('export').onclick=()=>download(false)
 el('sheet').onclick=()=>download(true)
+
+// Local media is kept separate from prompt attachments and provider routing.
+let pendingStudy,activeStudy,reader
+const file=el('reference'),rights=el('rights'),measure=el('measure'),apply=el('apply')
+const result=el('observations')
+function discardStudy(clearFile=false) {
+  reader?.abort()
+  reader=pendingStudy=null
+  if(clearFile) file.value=''
+  rights.checked=false
+  apply.disabled=measure.disabled=true
+  result.textContent=''
+  el('palette').replaceChildren()
+  if(activeStudy) {
+    activeStudy=null
+    generate()
+  } else invalidate()
+}
+file.onchange=()=>discardStudy()
+el('forget').onclick=()=>discardStudy(true)
+rights.onchange=()=>{
+  if(!rights.checked) discardStudy()
+  else measure.disabled=!file.files.length
+}
+measure.onclick=async()=>{
+  if(!rights.checked || !file.files.length || reader) return
+  invalidate()
+  const task=reader=new AbortController()
+  measure.disabled=apply.disabled=true
+  result.textContent='Sampling locally…'
+  el('palette').replaceChildren()
+  try {
+    const report=await measureMedia(file.files[0],task.signal)
+    if(task.signal.aborted) return
+    const {observed,estimated,design}=report
+    const {edgeCenter,motion,quietFraction,discontinuities}=estimated
+    const percent=n=>Math.round(100*n)+'%'
+    const drift=motion?'Grid shift '+motion.dx+', '+motion.dy+' cells per sample':'No reliable global shift'
+    result.textContent='Observed '+observed.samples+' sample(s) at 64 × 40. Estimated edge balance '+
+      (edgeCenter?edgeCenter.map(percent).join(', '):'unknown')+' from top left · '+percent(quietFraction)+' low detail. '+
+      (observed.samples>1?drift+' · '+discontinuities.length+' possible tonal breaks at 2 samples/s. ':'')+
+      'Proposed text contrast '+design.textContrast.toFixed(1)+':1 on solid background. Preview uses original simulated motion.'
+    for(const role of ['background','ink','accent','wash']) {
+      const chip=document.createElement('span')
+      chip.append(svgNode('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 60 12"><rect width="60" height="12" fill="'+design[role]+'"/></svg>'),role+' '+design[role])
+      el('palette').append(chip)
+    }
+    pendingStudy=report
+    apply.disabled=false
+  } catch(e) {
+    if(!task.signal.aborted) result.textContent=e instanceof DOMException?'Could not read this media.':e.message
+  } finally {
+    if(reader===task) {
+      reader=null
+      measure.disabled=false
+    }
+  }
+}
+apply.onclick=()=>{
+  if(!rights.checked || !pendingStudy || reader) return
+  activeStudy=pendingStudy
+  measure.disabled=apply.disabled=true
+  generate()
+  result.textContent+=' Study applied. Clear to restore standard designs.'
+}

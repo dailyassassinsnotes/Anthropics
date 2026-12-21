@@ -26,7 +26,7 @@
       "branch": "main",
       "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "principle": "Portable agent workflows, review, verification and context discipline.",
-      "lastObservedRevision": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "lastObservedRevision": "58749dcbb288910eafe63fe521fe4180beb05596",
       "reviewMode": "adaptation"
     },
     {
@@ -35,7 +35,7 @@
       "sha": "1edeab8d34078fe4d785c80889de447ed1c9fa86",
       "principle": "Product-specific design systems, accessibility and interaction review",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "8509e35047841af7ea840330e6b583047bdbb724",
+      "lastObservedRevision": "379cf5c88b5e7978040eb244b8e1ad684e4e63f6",
       "reviewTargets": [
         "ghost-design-system"
       ]
@@ -131,7 +131,7 @@
       "sha": "52532d8f3d082d21360a192c6d76c8783847de97",
       "principle": "Prior provider separation research; monitor public revision metadata only",
       "reviewMode": "adaptation",
-      "lastObservedRevision": "bdfbde680ea9ab11d8d8565cf4dc451234caea05"
+      "lastObservedRevision": "eaa493953b0e41801e6db03d7deda2367e3f0bab"
     },
     {
       "repo": "morluto/rea",
@@ -140,7 +140,7 @@
       "principle": "Evidence-linked authorized software understanding and independent correctness checks",
       "reviewMode": "defensive-only",
       "license": "MIT",
-      "lastObservedRevision": "56aea0047f7be0c13ec16419cfd1a9aa697bcfaa"
+      "lastObservedRevision": "13c3d46658122109e116c421dd808f1bd65f00b4"
     },
     {
       "repo": "nationalsecurityagency/ghidra",
@@ -158,7 +158,7 @@
       "principle": "Scope boundaries, redacted evidence, remediation and retest records; no offensive automation",
       "reviewMode": "defensive-only",
       "license": "AGPL-3.0",
-      "lastObservedRevision": "95c5cea79bcfecdaf46328d8a84e78f73ba9bf49"
+      "lastObservedRevision": "521e0121694664128d6d6bde0832a51fe9b12a84"
     },
     {
       "repo": "multica-ai/andrej-karpathy-skills",
@@ -212,7 +212,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "edf092b8dcd15d886a0e0c213bde7f0bb5d34d33"
+      "lastObservedRevision": "b94a46da91b50358f961db38ad27c37ac10beb69"
     },
     {
       "repo": "pavrus117/ai-os-maps-guide",
@@ -333,7 +333,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "6a7f7f1209c6a5c4419285c0af8c2cd789bd29fc"
+      "lastObservedRevision": "9d4422dcd4fd8894a565bffa9d9dfecc3dff73c0"
     },
     {
       "repo": "Graphify-Labs/graphify",
@@ -344,7 +344,7 @@
       "license": "Apache-2.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "05849b4d4fca94a4cba8b70501346720246106ed"
+      "lastObservedRevision": "2229fd5871a460d383406b889fe3ba1f7108a418"
     },
     {
       "repo": "Niko1221/Strata",
@@ -355,7 +355,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2"
+      "lastObservedRevision": "69332f62ec804194c8c32070e49c8bf4610a96a8"
     },
     {
       "repo": "thesysdev/openui",
@@ -366,7 +366,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "5aee5a88b91f4904e427363426b563bedc2499d1"
+      "lastObservedRevision": "cf219d9854cab31e2dfdbbd17fa9a50026294ca8"
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -465,7 +465,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "ac6a960f0fea00f09c011c63f2f3ce82742f9edd"
+      "lastObservedRevision": "61ee25ec96ee4bf2ce8fcfb566734fb019f8a995"
     },
     {
       "repo": "techjarves/Mobile-Harness",
@@ -533,7 +533,7 @@
       "license": "UNKNOWN",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "1b102915221e1c6edc0fc8d76887fe8333dfb938"
+      "lastObservedRevision": "383288b3e4fa51a7e48110d3677099c5a974dbaf"
     },
     {
       "repo": "asymptote-labs/agent-beacon",
@@ -544,7 +544,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "993ba65ba6f08be9f34a203b481d92e1cd7aa382",
+      "lastObservedRevision": "3b5c0d5d96157be90a72fa97a150a5adfcf90343",
       "reviewTargets": [
         "ghost-continuity"
       ]
@@ -583,7 +583,7 @@
       "license": "AGPL-3.0",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "6f368f98bfb081f00685a7bc6c05c1bcd9f2ab32"
+      "lastObservedRevision": "3ec3ea64cfe214c0916eefb985f463506eca80b2"
     },
     {
       "repo": "erkamyaman/unslop-anything",
@@ -594,7 +594,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "04f98ea61f9be4430e910d834f782e9925e3a34b",
+      "lastObservedRevision": "790064ca595e1218de6bcbed9c3d6da56bf666f4",
       "reviewTargets": [
         "ghost-design-system",
         "ghost-runtime-review",

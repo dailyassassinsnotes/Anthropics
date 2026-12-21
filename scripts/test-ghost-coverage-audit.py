@@ -6,6 +6,30 @@ spec=importlib.util.spec_from_file_location("coverage",ROOT/"scripts/ghost-cover
 coverage=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(coverage)
 class CoverageTests(unittest.TestCase):
+    def test_manual_media_checkpoint(self):
+        import tempfile
+        import json
+        rows=coverage.visual_queue(ROOT)
+        self.assertGreaterEqual(len(rows),22)
+        self.assertTrue(all(not row["enabled"] and row["mode"]=="manual-review-only" for row in rows))
+        with tempfile.TemporaryDirectory() as folder:
+            links=Path(folder)/"links"
+            links.write_text(rows[0]["url"].replace("id.","www.")+"\nhttps://pinterest.com/pin/12345678901234567/\n"*2)
+            expanded=coverage.visual_queue(ROOT,links)
+            self.assertEqual(len(expanded),len(rows)+1)
+            self.assertEqual(next(x for x in expanded if x["id"]=="pin-12345678901234567")["status"],"discovered")
+            checkpoint=Path(folder)/"page"
+            first=coverage.page(expanded,9)
+            checkpoint.write_text(json.dumps(first))
+            self.assertEqual(first["items"]+coverage.resume_page(expanded,200,checkpoint)["items"],expanded)
+            expanded[0]["licenseHash"]="changed"
+            with self.assertRaisesRegex(ValueError,"Snapshot changed"):
+                coverage.resume_page(expanded,5,checkpoint)
+        for url in ["https://pinterest.com@other.test/pin/123456789012/",
+                    "http://pinterest.com/pin/123456789012/",rows[0]["url"]+"?redirect=other"]:
+            with self.assertRaises(ValueError):
+                coverage.pin_id(url)
+
     def test_replay_when_history_available(self):
         import subprocess
         if subprocess.run(["git","cat-file","-e",coverage.HISTORY],cwd=ROOT,capture_output=True).returncode:
