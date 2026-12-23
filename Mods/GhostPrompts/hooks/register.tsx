@@ -23,7 +23,8 @@ import type { EngineInterface, Register, RenderSurface } from 'claude-code'
 
 import type { GhostView } from '../types'
 import { GHOST_BAND_SVG, GHOST_IDLE_SVG, GHOST_SLOT, GHOST_WORKING_SVG, GOLD } from './art'
-import { EMPTY_MESSAGE, GHOST_SYSTEM, WORKING_MESSAGE, fence, improve, makeRedactor } from './core'
+import { EMPTY_MESSAGE, GHOST_SYSTEM, WORKING_MESSAGE, fence, improve, makeRedactor, parseReply } from './core'
+import { NO_ROOM_ERROR, NO_TEXT_ERROR, ranOutOfRoom, replyBudget, replyTimeout } from './reply-budget'
 import { systemParts } from './system-parts'
 import type { Completion, GhostQuestion, Improved } from './core'
 import { hostUpdate } from './plugin-update'
@@ -165,31 +166,34 @@ function say($: EngineInterface, text: string): string {
 }
 
 async function completeWith($: EngineInterface, prompt: string, system: string, signal?: AbortSignal): Promise<Completion> {
+  const maxTokens = replyBudget(prompt.length)
   const r = await $.model.complete(
     {
       model: MODEL,
       system: [{ text: system, cache: true }],
       prompt,
-      maxTokens: 4096,
-      timeoutMs: 120_000,
+      maxTokens,
+      // Thinking spends from the cap, and an unset effort follows whichever model
+      // the alias names: pin it, so a rewrite keeps room for its text.
+      effort: 'medium',
+      timeoutMs: replyTimeout(maxTokens),
     },
     // The Stop button aborts this signal: the call in flight then ends as `aborted`.
     signal === undefined ? undefined : { signal },
   )
-  if (r.isAnswered) return { ok: true, text: r.text }
+  if (r.isAnswered) {
+    // Cut short: some text came, but the result it belongs to never closed.
+    const isCut = ranOutOfRoom(r.usage.output_tokens, maxTokens) && parseReply(r.text).kind === 'unreadable'
+    return isCut ? { ok: false, error: NO_ROOM_ERROR } : { ok: true, text: r.text }
+  }
   if (r.reason === 'api-error') {
     return { ok: false, error: `the model request failed (${r.status ?? 'no status'}, ${String(r.error)})` }
   }
   if (r.reason === 'aborted') return { ok: false, error: 'the model request was stopped or timed out' }
-  // An answer with no text at all. Seen with Sonnet and Opus on harmless
-  // drafts: the API's real-time safety filter stopped the reply (stop reason
-  // "refusal"), which $.model.complete reports as an empty reply. Say so, so
-  // the person knows rewording is what helps; Ghost does not retry around it.
-  return {
-    ok: false,
-    error:
-      "the model returned no text, which usually means Claude's safety filter flagged this draft by mistake. Reword the draft (for example, describe the goal without words like live system, release or security) and try again",
-  }
+  // No text at all: either the cap was used up (thinking spends from it too), or
+  // the API declined the request, which $.model.complete also reports as an
+  // empty reply. Ghost tells the two apart and does not retry around either.
+  return { ok: false, error: ranOutOfRoom(r.usage.output_tokens, maxTokens) ? NO_ROOM_ERROR : NO_TEXT_ERROR }
 }
 
 async function askWith($: EngineInterface, q: GhostQuestion): Promise<string | undefined> {

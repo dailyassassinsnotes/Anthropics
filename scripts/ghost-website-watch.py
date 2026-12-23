@@ -14,7 +14,11 @@ REGISTRY = Path(__file__).resolve().parents[1] / "Mods/GhostPrompts/research/web
 APPROVED_ENDPOINTS = frozenset((
     "https://officialskills.sh/", "https://getdesign.md/", "https://getdesign.md/license",
     "https://wahooart.com/", "https://wahooart.com/en/artists/top100/",
-    "https://sakuga-vfx.vercel.app/", "https://sakuga-vfx.vercel.app/gallery/"
+    "https://sakuga-vfx.vercel.app/", "https://sakuga-vfx.vercel.app/gallery/",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+    "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories"
 ))
 def item_policy(tier, operation, rights, revision, license_hash):
     """Classify reviewed rights for one item. No permission to fetch or import."""

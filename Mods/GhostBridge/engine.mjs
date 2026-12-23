@@ -1,5 +1,6 @@
 import { completedResponse } from './siwc.mjs'
 import { readFileSync } from 'node:fs'
+import { replyBudget, replyTimeout, NO_ROOM_ERROR, NO_TEXT_ERROR } from './reply-budget.mjs'
 import { masteryHint, compileMastery, referenceHint } from './mastery-router.mjs'
 
 const mastery = readFileSync(new URL('../GhostCodex/skills/ghost/references/mastery.md', import.meta.url), 'utf8')
@@ -44,12 +45,13 @@ async function request(name, config, input, fetcher, observe, draft, profile, sp
   const headers = isOpenAI
     ? { Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }
     : { 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }
+  const maxTokens = replyBudget(input.length)
   const body = isOpenAI
-    ? { model: c.model, instructions: routedSystem, input, max_output_tokens: 8192, store: false, ...(c.stream ? {stream:true} : {}) }
-    : { model: c.model, system: routedSystem, messages: [{ role: 'user', content: input }], max_tokens: 8192 }
+    ? { model: c.model, instructions: routedSystem, input, max_output_tokens: maxTokens, store: false, ...(c.stream ? {stream:true} : {}) }
+    : { model: c.model, system: routedSystem, messages: [{ role: 'user', content: input }], max_tokens: maxTokens }
   let response
   try {
-    response = await fetcher(url, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(120_000) })
+    response = await fetcher(url, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(replyTimeout(maxTokens)) })
   } catch {
     throw new GhostError(name + ' request failed or timed out.', true)
   }
@@ -58,6 +60,14 @@ async function request(name, config, input, fetcher, observe, draft, profile, sp
   if (c.stream) return (specialized?.decode ?? parse)(await completedResponse(response))
   let data
   try { data = await response.json() } catch { throw new GhostError(name + ' returned an invalid response.') }
+  // Neither is retryable: a declined request is never sent on to another provider.
+  const stop = isOpenAI ? data.incomplete_details?.reason : data.stop_reason
+  if (stop === 'max_output_tokens' || stop === 'max_tokens') throw new GhostError(name + ': ' + NO_ROOM_ERROR + '.')
+  if (stop === 'content_filter' || stop === 'refusal') {
+    // Anthropic names the area of a declined request; show it, never act on it.
+    const category = data.stop_details?.category
+    throw new GhostError(name + ': ' + NO_TEXT_ERROR + '.' + (typeof category === 'string' && /^[a-z_]{1,40}$/.test(category) ? ' Reported category: ' + category + '.' : ''))
+  }
   if (isOpenAI && data.status !== 'completed') throw new GhostError('OpenAI response did not complete.')
   if (!isOpenAI && data.stop_reason !== 'end_turn') throw new GhostError('Claude response did not complete.')
   const result = isOpenAI
