@@ -22,7 +22,7 @@ class WatchTests(unittest.TestCase):
             row["mode"]="manual-review-only"
             p.write_text(json.dumps({"schema":1,"sources":[row]}),encoding="utf-8")
             self.assertEqual(watch.load_sources(p),())
-        self.assertEqual(len(watch.SOURCES),7)
+        self.assertEqual(len(watch.SOURCES),11)
     def test_license_change_and_premium_access(self):
         for tier in ("Free","Premium","Pro","Pro+"):
             rights=dict(tier=tier,revision="r1",licenseHash="v1",individualReview=True,permissions={"adapt":True})

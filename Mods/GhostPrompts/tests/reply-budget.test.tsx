@@ -35,7 +35,7 @@ for (const [name, length, reply, spent, expected] of [
     const draft = DRAFT.repeat(Math.ceil(length / DRAFT.length))
     const toasts: string[] = []
     const fills: string[] = []
-    const asks: { prompt: string; maxTokens?: number }[] = []
+    const asks: { prompt: string; maxTokens?: number; effort?: string }[] = []
     on('prompt.read', () => ({ value: { text: draft, cursor: draft.length } }))
     on('prompt.fill', (_, e) => {
       fills.push(e.text)
@@ -48,7 +48,7 @@ for (const [name, length, reply, spent, expected] of [
     on('ui.status', () => ({ value: undefined }))
     on('ui.open', () => ({ value: { isPlaced: true } }))
     on('model.complete', (_, e) => {
-      asks.push(e as unknown as { prompt: string; maxTokens?: number })
+      asks.push(e as unknown as { prompt: string; maxTokens?: number; effort?: string })
       const cap = (e as unknown as { maxTokens: number }).maxTokens
       return {
         value:
@@ -60,6 +60,7 @@ for (const [name, length, reply, spent, expected] of [
     const ui = await $.ui.mount(band)
     await go(ui)
     expect(asks.length).toBe(1)
+    expect(asks[0]?.effort).toBe('medium')
     // The person's own words go out as written: nothing is swapped for a milder term.
     expect(asks[0]?.prompt.includes(draft)).toBe(true)
     if (length > 10_000) expect((asks[0]?.maxTokens ?? 0) > 13_000).toBe(true)

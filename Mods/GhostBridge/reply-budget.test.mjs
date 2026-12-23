@@ -52,5 +52,13 @@ test('purpose guidance reaches focused and full requests', () => {
   for (const text of [focused.library, compileMastery('Translate hello', library).library]) {
     assert.match(text, /PURPOSE BEFORE KEYWORDS/)
     assert.match(text, /never invent permission/)
+    assert.match(text, /CURRENT CLAUDE MODELS AND UNAMBIGUOUS PROMPTS/)
+    assert.match(text, /Do not reword a declined request/)
   }
+})
+
+test('a declined request names the category the provider reported, and only a plain one', async () => {
+  const refuse = category => run('anthropic', { stop_reason: 'refusal', stop_details: { type: 'refusal', category }, content: [] })
+  assert.match((await refuse('cyber')).error.message, /Reported category: cyber\.$/)
+  for (const odd of [null, '<b>x</b>', 7]) assert.doesNotMatch((await refuse(odd)).error.message, /Reported category/)
 })

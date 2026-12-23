@@ -173,6 +173,9 @@ async function completeWith($: EngineInterface, prompt: string, system: string, 
       system: [{ text: system, cache: true }],
       prompt,
       maxTokens,
+      // Thinking spends from the cap, and an unset effort follows whichever model
+      // the alias names: pin it, so a rewrite keeps room for its text.
+      effort: 'medium',
       timeoutMs: replyTimeout(maxTokens),
     },
     // The Stop button aborts this signal: the call in flight then ends as `aborted`.

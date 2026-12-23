@@ -63,7 +63,11 @@ async function request(name, config, input, fetcher, observe, draft, profile, sp
   // Neither is retryable: a declined request is never sent on to another provider.
   const stop = isOpenAI ? data.incomplete_details?.reason : data.stop_reason
   if (stop === 'max_output_tokens' || stop === 'max_tokens') throw new GhostError(name + ': ' + NO_ROOM_ERROR + '.')
-  if (stop === 'content_filter' || stop === 'refusal') throw new GhostError(name + ': ' + NO_TEXT_ERROR + '.')
+  if (stop === 'content_filter' || stop === 'refusal') {
+    // Anthropic names the area of a declined request; show it, never act on it.
+    const category = data.stop_details?.category
+    throw new GhostError(name + ': ' + NO_TEXT_ERROR + '.' + (typeof category === 'string' && /^[a-z_]{1,40}$/.test(category) ? ' Reported category: ' + category + '.' : ''))
+  }
   if (isOpenAI && data.status !== 'completed') throw new GhostError('OpenAI response did not complete.')
   if (!isOpenAI && data.stop_reason !== 'end_turn') throw new GhostError('Claude response did not complete.')
   const result = isOpenAI
