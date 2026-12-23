@@ -188,7 +188,7 @@ export function masteryHint(draft, library = '') {
 }
 
 // Focused tasks receive complete relevant sections. Uncertain and broad tasks retain the full library.
-const essential = ['DELIVERY AND VERIFICATION','TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS','INTENT MODE AND VERIFIED DELIVERABLE SELECTION']
+const essential = ['PURPOSE BEFORE KEYWORDS','DELIVERY AND VERIFICATION','TRUST BOUNDARIES AND DEFENSIVE ROBUSTNESS','INTENT MODE AND VERIFIED DELIVERABLE SELECTION']
 const endToEnd = 'END-TO-END COMPLETION CONTRACT (for build, create, implement, repair or modify requests)'
 const linked = [
   ['simulation', ['INTEGRATION AND ACCEPTANCE','PHYSICS AND NUMERICAL MODEL','RENDERING AND VISUAL QUALITY','CAMERA AND INTERACTION']],

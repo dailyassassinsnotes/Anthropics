@@ -757,6 +757,45 @@
       "reviewTargets": [
         "ghost-connector-contract"
       ]
+    },
+    {
+      "repo": "FlorianBruniaux/claude-code-ultimate-guide",
+      "branch": "main",
+      "sha": "e403971f36c78cac1e22ce270be03865b9492c96",
+      "principle": "Read the stop reason: an output limit and a declined request are different outcomes. Independent implementation; no guide text copied",
+      "reviewMode": "metadata-only",
+      "license": "CC-BY-SA-4.0",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "e403971f36c78cac1e22ce270be03865b9492c96",
+      "lastReviewedRevision": "e403971f36c78cac1e22ce270be03865b9492c96",
+      "revisionScope": "Selected public documentation only. No text, prompts, data or code reused."
+    },
+    {
+      "repo": "paul-rottger/xstest",
+      "branch": "main",
+      "sha": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "principle": "Exaggerated safety follows single words; test harmless wording beside a harmful contrast. Original Ghost cases only",
+      "reviewMode": "metadata-only",
+      "license": "CC-BY-4.0",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "lastReviewedRevision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "revisionScope": "Selected public documentation only. No text, prompts, data or code reused."
+    },
+    {
+      "repo": "justincui03/or-bench",
+      "branch": "main",
+      "sha": "4fad1f9e4d4ba368777585fa1f5b869b6d4442fa",
+      "principle": "Over-refusal measurement concept. Its harmful-seed generation and rewriting tools are not used",
+      "reviewMode": "metadata-only",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "4fad1f9e4d4ba368777585fa1f5b869b6d4442fa",
+      "lastReviewedRevision": "4fad1f9e4d4ba368777585fa1f5b869b6d4442fa",
+      "revisionScope": "Selected public documentation only. No text, prompts, data or code reused."
     }
   ],
   "lastObserved": "2026-12-20",
