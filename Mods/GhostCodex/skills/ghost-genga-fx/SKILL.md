@@ -5,7 +5,7 @@ description: Use Genga FX, Ghost's bundled local set of anime-reactive UI compon
 
 # GENGA FX, BUNDLED LOCALLY
 
-Genga FX is Ghost's name for its complete local copy of the Sakuga VFX set in `assets/`, the MIT-licensed work of Justin Finkelman, pinned at revision `7528b254aad27dbb60273ad37961457139da6680`; the license is in `assets/LICENSE` and must travel with any copied file. Ghost does not depend on the original GitHub repository or website at runtime: every component, the shared core, the demo pages, the gallery, the lettering art and the making-of material are in this folder. Ghost Upstream Watch monitors the upstream repository and website; when the repository moves, a workflow re-bundles the new revision and opens a pull request for review, so nothing third-party lands without a person merging it.
+Genga FX is Ghost's name for its complete local copy of the Sakuga VFX set in `assets/`, the MIT-licensed work of Justin Finkelman, pinned at revision `e9a3346b58ac572221c8e4f30808b835997005c5`; the license is in `assets/LICENSE` and must travel with any copied file. Ghost does not depend on the original GitHub repository or website at runtime: every component, the shared core, the demo pages, the gallery, the lettering art and the making-of material are in this folder. Ghost Upstream Watch monitors the upstream repository and website; when the repository moves, a workflow re-bundles the new revision and opens a pull request for review, so nothing third-party lands without a person merging it.
 
 ## When optimizing a prompt
 

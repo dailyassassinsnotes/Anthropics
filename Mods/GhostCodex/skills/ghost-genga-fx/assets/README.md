@@ -2,7 +2,7 @@
 
 Ordinary UI controls that react like anime. At rest they are plain. Use one and it squashes and overshoots on springs, and throws drawn effects around itself: smoke puffs, impact bursts, 3D Yutapon debris cubes, Itano corkscrew contrails, crystal chips, slashes, splashes and smoke rings, with 38 brushed manga sound-effect words (ドン!, カチッ, ズザッ, ドゴォン!!, ズバァン!!, ドドド!!). No characters, just the way a key animator would sell a hit.
 
-Every effect is drawn in code on one canvas over the page. The lettering was painted and potrace-traced to vector paths, and the toggle is 43 painted frames; both live inside the component files, so there is nothing else to fetch. No dependencies, no build step for you, MIT licensed.
+Every effect is drawn in code on one canvas over the page. That includes the toggle, whose whole splash is keyed by hand as vector poses. The lettering was painted, then potrace-traced to vector paths that live inside the component files, so there is nothing else to fetch and no image in any of them. No dependencies, no build step for you, MIT licensed.
 
 ## New in v2 (19 controls)
 
