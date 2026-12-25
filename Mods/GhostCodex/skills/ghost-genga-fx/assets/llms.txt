@@ -32,7 +32,7 @@ Each is one plain script that registers a custom element. Load it with a script 
 
 ### Classic collection (11 files / 12 controls)
 - [Button](https://sakuga-vfx.vercel.app/button/button.js): Impact-frame button with clouds, ドン!, and `el.done()` check. `<sakuga-button>`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/button/README.md)
-- [Toggle](https://sakuga-vfx.vercel.app/toggle/toggle.js): 43 painted-frame switch with smear and splash. `<sakuga-toggle label="Notifications">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/toggle/README.md)
+- [Toggle](https://sakuga-vfx.vercel.app/toggle/toggle.js): Switch whose knob smears across and throws up a drawn splash, all in code. `<sakuga-toggle label="Notifications">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/toggle/README.md)
 - [Slider](https://sakuga-vfx.vercel.app/slider/slider.js): Spring teardrop thumb with cumulus drag trail and release crescent. `<sakuga-slider value="30" label="Volume">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/slider/README.md)
 - [Checkbox](https://sakuga-vfx.vercel.app/checkbox/checkbox.js): Slashing crescents, crystals, tick draw, dotted ズザッ. `<sakuga-checkbox>Remember me</sakuga-checkbox>`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/checkbox/README.md)
 - [Radio](https://sakuga-vfx.vercel.app/radio/radio.js): Spring dot, wedges, puffs, hollow ポン. `<sakuga-radio label="Plan">`. [Docs](https://github.com/finktheartist/sakuga-vfx/blob/main/radio/README.md)
@@ -56,6 +56,6 @@ Colours are `--sk-*` CSS variables; a page's own `:root` values win. Effects swi
 
 ## How the art was made
 
-- [making-of/README.md](https://sakuga-vfx.vercel.app/making-of/README.md): how the lettering and the toggle's frames were generated, traced, aligned and packed.
+- [making-of/README.md](https://sakuga-vfx.vercel.app/making-of/README.md): how the lettering was generated and traced, and how the toggle went from painted frames to code.
 - [making-of/prompts.md](https://sakuga-vfx.vercel.app/making-of/prompts.md): every image prompt and setting, in order.
 - [making-of/lettering.html](https://sakuga-vfx.vercel.app/making-of/lettering.html): each sound-effect word from generated sprite to finished lettering.

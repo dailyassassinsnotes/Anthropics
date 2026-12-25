@@ -1,11 +1,11 @@
 # How the art was made
 
-Almost everything in Sakuga VFX is drawn in code while it plays: every puff, burst, chip and slash. Two things are not. The sound-effect lettering and the toggle's flip were painted with an image model. This folder shows how, with every prompt, the raw results and the attempts that failed, so you can do the same for a control of your own.
+Almost everything in Sakuga VFX is drawn in code while it plays: every puff, burst, chip and slash. Two things started as paintings. The sound-effect lettering and the toggle's flip were painted with an image model; the lettering was then traced, and the flip was redrawn in code from the painted frames. This folder shows how, with every prompt, the raw results and the attempts that failed, so you can do the same for a control of your own.
 
 - [prompts.md](prompts.md) has every prompt and setting, in order.
 - [lettering.html](lettering.html) shows each word from generated sprite to finished lettering ([live](https://sakuga-vfx.vercel.app/making-of/lettering.html)).
 - `concept/` holds the kit sheet and keyframe strips the components were built to match.
-- `toggle/` holds the raw GIFs the toggle is made from, the failed tries, and all 43 frames it plays.
+- `toggle/` holds the raw GIFs the toggle is made from, the failed tries, the 43 painted frames its first version played, and those frames next to the code that replaced them.
 
 ## 1. Start on paper
 
@@ -35,7 +35,7 @@ The words are the one thing in the effects that needed a real brush. Each was ge
 
 ![Each word from sprite to lettering](lettering/lettering.webp)
 
-## 3. The toggle: why it is drawn, not coded
+## 3. The toggle: why it was painted first
 
 The toggle's keyframe strip asks for something code does badly: the knob melts into a smear with a torn tail, slams into the end, and a crown of water erupts and floods the track.
 
@@ -83,18 +83,30 @@ sh tools/frames.sh making-of/toggle/part-3-settle.gif work c
 
 ![All 43 frames, by part](toggle/final-43.webp)
 
-**Pack and build.** `tools/sheet.sh` scales the frames to 300 by 325 (twice the size they are shown at) and packs them 8 across into one sheet; the build writes the sheet into `toggle.js`:
+**Pack and build.** `tools/sheet.sh` scales the frames to 300 by 325 (twice the size they are shown at) and packs them 8 across into one sheet; the first version of `toggle.js` carried that sheet inside it:
 
 ```sh
-sh tools/sheet.sh toggle/frames.webp $(ls work/a*.webp | head -13) work/b*.webp $(ls work/c*.webp | tail -14)
-node tools/build.mjs
+sh tools/sheet.sh making-of/toggle/frames.webp $(ls work/a*.webp | head -13) work/b*.webp $(ls work/c*.webp | tail -14)
 ```
 
-Run from the GIFs in this folder, those commands rebuild the shipped sheet; the only differences are WebP compression.
+Run from the GIFs in this folder, that rebuilds [the sheet](toggle/frames.webp); the only differences are WebP compression.
 
-**Play.** `toggle.js` draws one frame at a time onto a canvas over the switch, at 30 a second. Turning it on plays all 43; turning it off plays the 12 dash frames backwards, since a splash cannot un-splash.
+**Play.** The first version drew one frame at a time onto a canvas over the switch, at 30 a second. Turning it on played all 43; turning it off played the 12 dash frames backwards, since a splash cannot un-splash.
 
-## 5. Doing it for your own control
+## 5. The toggle, redrawn in code
+
+The painted version looked right and could do nothing else: fixed colours, one size, no way to interrupt it, and 600 KB. With 43 good frames to measure from, code had what it lacked the first three times, which was a drawing to copy at every moment instead of five.
+
+1. **Measure poses, not pictures.** For each shape, points were read off the painting at the frames where it changes most: 44 points for the crown at six moments, 26 for the curling wave. The same point is always the same place on the shape, such as the tip of the third finger, so easing between two poses moves the water instead of melting it. Tracing each frame automatically would have lost that.
+2. **Ink it like a pen.** The line gets wider and thinner along its length and lifts off where the painting's does.
+3. **Compare every frame.** Painted on the left, code on the right, and fix the worst one. Matching the painting's navy line did more for the likeness than any single shape.
+4. **Then add what a painting can't do.** Its own drawing for turning off, a wind-up that starts under the finger, splashes that can be interrupted, the page's colours, any size.
+
+![Painted frames on the left of each pair, code on the right](toggle/painted-and-code.webp)
+
+The match is close, not exact. The painting's housing shrinks a little partway through and its star stays on at the end; the code does neither, on purpose.
+
+## 6. Doing it for your own control
 
 1. **Make the keyframe strip first,** and keep generating it until it is what you want. Everything after this copies it.
 2. **Keep the control's body identical and still** in every frame, and describe exactly where it sits.
@@ -103,4 +115,4 @@ Run from the GIFs in this folder, those commands rebuild the shipped sheet; the 
 5. **Align on something that never moves.** `frames.sh` keys on the outline colour `#131a5c`; change it to your control's outline.
 6. **Look at every frame side by side before using any,** and trim where parts overlap.
 
-And know what you are giving up. The frames are fixed art: the `--sk-*` colours cannot reach them, they only play forward or backward, and the toggle weighs about 500 KB where the other components are about 45 KB. Use this for the one moment that has to look drawn, and keep the rest in code.
+And know what you are giving up if you ship the frames. They are fixed art: the `--sk-*` colours cannot reach them, they only play forward or backward, and they made the toggle 600 KB where it is now 180. Redrawing them in code gets all of that back, but it is slow, careful work, so do it for the control that earns it.

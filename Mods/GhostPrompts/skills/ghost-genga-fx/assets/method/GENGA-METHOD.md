@@ -45,7 +45,7 @@ These are the corrections that came up most.
 - **Effects follow speed.** A slow drag is quiet. Fire the big stuff on the release, the landing, or the moment of change.
 - **Pink is for accents.** Wedges, needles and the check are the accent colour; everything else is ink and paper.
 - **The control is plain at rest.** No idle animation, and nothing drawn around it until it is used.
-- **To match a drawn reference, generate frames from it.** The toggle is 43 frames painted with an image model from a sheet of keyframes, aligned on the housing and played at 30 a second. Simulating a morphing liquid in code did not get close; drawing it did. The whole method, with the prompts and the alignment script, is in the repo's [making-of](../making-of/).
+- **To match a drawn reference, get the in-betweens drawn first, then key them in code.** The toggle was painted as 43 frames with an image model, aligned on the housing. Then each shape was measured from those frames as poses (same points, same order), eased from one to the next, and compared with the painting frame by frame. Springs, canvas shapes made up from the keyframes alone, and a fluid simulation were all tried first and did not get close. If the frames are enough, ship the frames. The whole method, with the prompts and the alignment script, is in the repo's [making-of](../making-of/).
 - **Reduced motion.** The core already drops every effect when `prefers-reduced-motion` is set. Make sure the state still changes.
 
 ## 4. Look before you say it is done
