@@ -75,13 +75,14 @@ class SakugaHoldButton extends fx.Base {
       this.holding = true;
       this.demoing = false;
       this.sfxDone = { gigigi: false, crit: false };
-      this.btn.setPointerCapture?.(e.pointerId);
+      if (e.pointerId !== undefined) this.btn.setPointerCapture?.(e.pointerId);
     };
     const endHold = () => {
       if (!this.holding) return;
       this.holding = false;
       if (!this.done) {
         this.btn.classList.remove('crit');
+        this.sy.to = 1; // undo the squash from the critical beat
         this.charge = 0;
         this.fill.style.width = '0%';
         this.txt.textContent = this.baseLabel;
@@ -90,9 +91,15 @@ class SakugaHoldButton extends fx.Base {
     this.btn.addEventListener('pointerdown', startHold);
     this.btn.addEventListener('pointerup', endHold);
     this.btn.addEventListener('pointercancel', endHold);
+    // Enter and Space have to be held as well: letting go early, or losing focus, cancels.
+    const holdKey = (e) => e.key === ' ' || e.key === 'Enter';
     this.btn.addEventListener('keydown', (e) => {
-      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); this.simulateCharge(); }
+      if (!holdKey(e)) return;
+      e.preventDefault();
+      if (!e.repeat) startHold(e);
     });
+    this.btn.addEventListener('keyup', (e) => { if (holdKey(e)) { e.preventDefault(); endHold(); } });
+    this.btn.addEventListener('blur', () => { if (!this.demoing) endHold(); });
     this.$('.demo-btn').addEventListener('click', () => this.simulateCharge());
   }
 

@@ -34,4 +34,5 @@ npx shadcn add finktheartist/sakuga-vfx/hold-button
 | `done-label` | Label shown after charge completes | Confirmed |
 
 - **Event:** listens on `confirm`.
+- **Keyboard:** hold Enter or Space. Letting go early cancels, same as a pointer.
 - **Sound effects:** ギギギ... suction charge, ズバァン!! shockwave shatter burst.
