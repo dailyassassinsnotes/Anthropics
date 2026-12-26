@@ -27,7 +27,7 @@
       "name": "toggle",
       "type": "registry:file",
       "title": "Sakuga Toggle",
-      "description": "A switch whose flip is 43 painted frames: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. The frames are inside the file (about 500 KB). One file, no dependencies, defines <sakuga-toggle>.",
+      "description": "A switch whose flip is a hand-keyed drawing made in code: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. It takes the page's colours and any size. One file, no dependencies, defines <sakuga-toggle>.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "switch",
