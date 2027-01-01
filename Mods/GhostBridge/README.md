@@ -148,3 +148,16 @@ node ghost-motion-direction/scripts/render.mjs video designs.json preview.mp4
 ```
 
 Video sampling covers up to the first 12 seconds. The 64 × 40 grid measures relative placement. The estimated edge center describes contrast, not subject identity. Transparent pixels contribute less weight. Cuts, fades, occlusion and independent motion can confuse translation estimates. Short events may be missed. Playback uses original paths, synthetic timing and editable layers. Review label fit, contrast and motion at destination size. No target site is changed.
+
+### Local animation and mesh checks
+
+In Motion Graphics Studio, open a composition, choose the GIF width, review the sample count, approve, then select Download GIF. A width change or scene edit clears the previous approval. Cancel GIF stops preparation without replacing your scene. A GIF is silent, with one pass and a shared palette. For a still alternative use the SVG sheet. Sampling uses up to 15 frames per second, 32 MiB of raw RGB and 16 MiB of encoded data. A long or wide scene can lose brief events. Use the original MP4 workflow for smooth playback. Browser and command line rasterizers may use different fonts.
+
+From either native package's skills directory, with Node 22+ and FFmpeg with librsvg and ffprobe for GIF export, run these commands on authorized local files. Output must be new.
+
+```sh
+node ghost-motion-direction/scripts/render.mjs gif approved.json preview.gif 480
+node ghost-technical-art/scripts/export-puppet.mjs --check puppet.glb
+```
+
+The GIF command decodes the result before copying it to the destination. The puppet exporter compares the generated binary against the approved mesh, morphs and weights. A separate check on an existing Ghost puppet can confirm internal consistency only. It cannot attest to the original design, external importer compatibility or the presence of a skeletal rig.

@@ -2,6 +2,7 @@ import {constants,copyFileSync,readFileSync,writeFileSync,mkdtempSync,rmSync,lst
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {gifPlan,encodeGIF} from './gif.mjs'
 import {artboard,studyboard,studyCompositions,sequence,storyboard,compileScene,contactSheet} from './timeline.mjs'
 
 function audio(scene) {
@@ -20,6 +21,37 @@ function audio(scene) {
   samples.forEach((s,i)=>bytes.writeInt16LE(Math.round(32767*Math.tanh(s)),i*2))
   return bytes
 }
+function gif(scene,path,width) {
+  const plan=gifPlan(scene,width)
+  const dir=mkdtempSync(join(tmpdir(),'ghost-gif-'))
+  try {
+    let total=0
+    for(const [n,{index}] of plan.samples.entries()) {
+      const svg=scene.frame(index)
+      total+=Buffer.byteLength(svg)
+      if(total>64*1024*1024) throw Error('Sampled SVG budget exceeded.')
+      writeFileSync(join(dir,'sample-'+n+'.svg'),svg,{flag:'wx'})
+    }
+    const execute=(tool,args,maxBuffer)=>spawnSync(tool,['-v','error',...args],{cwd:dir,timeout:90000,killSignal:'SIGKILL',maxBuffer})
+    const stride=width*plan.height*3
+    const max=stride*plan.samples.length
+    const render=execute('ffmpeg',['-nostdin','-f','image2','-c:v','librsvg','-i','sample-%d.svg',
+      '-vf','scale='+width+':'+plan.height+':flags=area','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],max+4096)
+    if(render.status!==0 || render.stdout.length!==max) throw Error('Rasterization failed. Check FFmpeg with librsvg.')
+    const rgb=plan.samples.map((_,i)=>render.stdout.subarray(i*stride,(i+1)*stride))
+    const {bytes,...stats}=encodeGIF(scene,width,rgb)
+    writeFileSync(join(dir,'checked.gif'),bytes,{flag:'wx'})
+    const probe=execute('ffprobe',['-count_frames','-show_entries','stream=width,height,nb_read_frames,duration',
+      '-of','json','checked.gif'],65536)
+    const decoded=execute('ffmpeg',['-nostdin','-xerror','-i','checked.gif','-f','null','-'],65536)
+    const v=probe.status===0 && JSON.parse(probe.stdout).streams[0]
+    if(decoded.status!==0 || v?.width!==width || v.height!==plan.height || Number(v.nb_read_frames)!==stats.images ||
+      !(Math.abs(Number(v.duration)*100-plan.durationCs)<.01)) throw Error('Decoded GIF disagrees with the scene clock or dimensions.')
+    copyFileSync(join(dir,'checked.gif'),path,constants.COPYFILE_EXCL)
+    return {...stats,bytes:bytes.length,decoded:true}
+  } finally {rmSync(dir,{recursive:true,force:true})}
+}
+
 function video(scene,path,sound) {
   const dir=mkdtempSync(join(tmpdir(),'ghost-frames-'))
   try {
@@ -57,6 +89,7 @@ try {
   const valid=(command==='demo'||command==='check')?!out:
     command==='art'?out?.endsWith('.json') && /^[1-9][0-9]{0,5}$/.test(option):
     command==='study'?out?.endsWith('.json') && option===undefined:
+    command==='gif'?out?.endsWith('.gif') && [undefined,'320','480','640'].includes(option):
     command==='video'?out?.endsWith('.mp4') && [undefined,'--sound'].includes(option):
     ['still','sheet'].includes(command) && out?.endsWith('.svg') && (option===undefined || (command==='still' && /^\d+$/.test(option)))
   if (extra.length || !file || !valid) throw Error('Check the command and file extensions.')
@@ -84,10 +117,11 @@ try {
       writeFileSync(out,JSON.stringify(input,null,2)+'\n',{flag:'wx'})
     }
     const scene=compileScene(input)
+    const receipt=command==='gif'?gif(scene,out,Number(option??480)):{}
     if (command==='video') video(scene,out,option==='--sound')
     if (command==='still') writeFileSync(out,scene.frame(option===undefined?scene.poster:Number(option)),{flag:'wx'})
     if (command==='sheet') writeFileSync(out,contactSheet(scene),{flag:'wx'})
-    console.log(JSON.stringify({command,fps:scene.fps,frames:scene.frames,poster:scene.poster,sound:option==='--sound'}))
+    console.log(JSON.stringify({command,...receipt,fps:scene.fps,frames:scene.frames,poster:scene.poster,sound:option==='--sound'}))
   }
 } catch(error) {
   console.error(error.code?'Check input and output paths. Existing files are preserved.':error.message)

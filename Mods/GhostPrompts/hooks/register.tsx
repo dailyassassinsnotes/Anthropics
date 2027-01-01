@@ -264,7 +264,7 @@ async function stopGhost(): Promise<void> {
 // earlier result still on Show), one short line, nothing placed.
 async function settleStopped($: EngineInterface, before: GhostView): Promise<Outcome> {
   try {
-    await update($, view, () => ({ phase: 'idle', original: before.original, result: before.result, notes: before.notes }))
+    await update($, view, (): GhostView => ({ phase: 'idle', original: before.original, result: before.result, notes: before.notes }))
   } catch {
     // the band keeps what it shows; Ghost is free again either way
   }
@@ -315,7 +315,7 @@ async function runGhost($: EngineInterface, draft: string, source: Source): Prom
   let run: ProgressRun | undefined
   try {
     before = await read($, view).catch(() => IDLE)
-    await update($, view, () => ({ phase: 'working', original: draft, message: WORKING_MESSAGE }))
+    await update($, view, (): GhostView => ({ phase: 'working', original: draft, message: WORKING_MESSAGE }))
     $.ui.status(WORKING_MESSAGE)
     try {
       run = startProgress($, draft)
@@ -602,7 +602,7 @@ async function settleOnSubmit($: EngineInterface): Promise<void> {
   await settleProgress($)
   const v = await read($, view)
   if (v.phase === 'done' || v.phase === 'error') {
-    await update($, view, old => ({ phase: 'idle', original: old.original, result: old.result, notes: old.notes }))
+    await update($, view, (old): GhostView => ({ phase: 'idle', original: old.original, result: old.result, notes: old.notes }))
   }
 }
 

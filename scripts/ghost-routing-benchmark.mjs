@@ -6,6 +6,10 @@
 import {selectMastery} from '../Mods/GhostBridge/mastery-router.mjs'
 
 export const CASES = [
+  ['Export an animated GIF for a mobile article', ['animated-gif'], ['morph-delivery']],
+  ['Buat GIF bergerak dan periksa durasinya', ['animated-gif'], ['providers']],
+  ['Periksa ekspor GLB untuk rig wajah', ['morph-delivery'], ['animated-gif']],
+  ['Make a gift basket', [], ['animated-gif','morph-delivery']],
   ['Buat studi referensi animasi dengan media lokal', ['visual-evidence'], ['providers']],
   ['Assess this visual reference for a product title', ['visual-evidence'], ['providers']],
   ['Summarize API reference changes', [], ['visual-evidence']],

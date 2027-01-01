@@ -30,6 +30,7 @@ export async function puppetQA(page) {
   const download=await downloaded
   const bytes=readFileSync(await download.path())
   assert.match(download.suggestedFilename(),/^ghost-Sprout-[a-f0-9]{12}\.glb$/)
+  assert.match(await page.locator('#puppet-status').textContent(),/bytes verified/)
   assert.equal(bytes.toString('ascii',0,4),'glTF')
   assert.deepEqual(JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12))).meshes[0].weights,[.8,0,0,0,0])
   await shots('desktop')

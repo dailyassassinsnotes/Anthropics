@@ -18,6 +18,25 @@ class CandidateTests(unittest.TestCase):
                     return {"status":status,"ahead_by":1,"files":files if files is not None else [{"filename":"untrusted text; never copied"}]}
             raise AssertionError(path)
         return api
+    def test_genga_slot_across_two_cycles(self):
+        external={"head":{"repo":{"full_name":"fork/Anthropics"},"ref":"ghost/genga-sync-aaaaaaaaaaaa"}}
+        open_pulls=[external]*100
+        def api(path):
+            self.assertIn("/pulls?state=open&base=main&per_page=100&page=",path)
+            index=int(path.rsplit("=",1)[1])-1
+            return open_pulls[100*index:100*(index+1)]
+        for rev in ["a"*12,"b"*12]:
+            if not engine.watch.pending_genga(api):
+                open_pulls.append({"head":{"repo":{"full_name":"dailyassassinsnotes/Anthropics"},
+                                           "ref":"ghost/genga-sync-"+rev}})
+        self.assertEqual(len(open_pulls),101)
+        open_pulls.pop()
+        self.assertFalse(engine.watch.pending_genga(api))
+        with self.assertRaises(ValueError):
+            engine.watch.pending_genga(lambda path: [external]*100)
+        with self.assertRaises(ValueError):
+            engine.watch.pending_genga(lambda path: {"error":"unavailable"})
+
     def test_api_response_bound_and_path(self):
         from unittest.mock import patch, MagicMock
         with self.assertRaises(ValueError):

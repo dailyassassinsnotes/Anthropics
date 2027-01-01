@@ -81,11 +81,15 @@
       <button id="reel-validate">Check and preview revision</button>
     </details>
     <div class="actions">
+      <label>GIF width <select id="reel-width"><option>320</option><option selected>480</option><option>640</option></select></label>
       <button id="reel-approve">Approve export</button>
       <button id="reel-export" disabled>Download scene</button>
       <button id="reel-sheet" disabled>Download SVG sheet</button>
+      <button id="reel-gif" disabled>Download GIF</button>
+      <button id="reel-gif-stop" hidden>Cancel GIF</button>
     </div>
   </div>
+  <p class="fine" id="reel-gif-info"></p>
   <p class="fine" role="status" id="reel-status"></p>
 </details>
 <details id="puppet-studio">

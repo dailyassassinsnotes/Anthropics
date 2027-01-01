@@ -64,7 +64,7 @@ try{
   const bundled={
     'ghost-technical-art':['face-rig.mjs','export-puppet.mjs'],
     'ghost-reference-direction':['visual-study.mjs','analyze-media.mjs'],
-    'ghost-motion-direction':['timeline.mjs','render.mjs'],
+    'ghost-motion-direction':['timeline.mjs','render.mjs','gif.mjs'],
     'ghost-connector-contract':['read-metrics.mjs','snapshot.mjs','demo-map.json','demo-rows.json']
   }
   for (const [skill,files] of Object.entries(bundled)) for (const file of files) {

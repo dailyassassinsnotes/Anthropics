@@ -114,3 +114,23 @@ test('Broken mesh, reversed face, invalid weights and overwriting a previous exp
     assert.deepEqual(readFileSync(path),original)
   } finally {rmSync(temp,{recursive:true,force:true})}
 })
+
+test('Serialized puppet evidence survives cross-host inspection and rejects missing or altered deliveries',()=>{
+  for(let i=0;i<6;i++) {
+    const rig=codex.buildRig(i)
+    const data=codex.glb(rig,mixed)
+    const result=claude.inspectPuppet(data,{rig,weights:mixed})
+    assert.equal(result.morphTargets,5)
+    assert.equal(result.vertices,rig.p.length/3)
+    assert.equal(result.mixes,32)
+    assert.throws(()=>claude.inspectPuppet(data,{rig,weights:rest}))
+    assert.throws(()=>codex.inspectPuppet(data.slice(0,-4)))
+    const bad=data.slice()
+    const jsonLength=new DataView(bad.buffer).getUint32(12,true)
+    bad[28+jsonLength+7]^=1
+    assert.throws(()=>codex.inspectPuppet(bad,{rig,weights:mixed}))
+    const missing=Buffer.from(data)
+    missing.write('Blonk',missing.indexOf('Blink'))
+    assert.throws(()=>claude.inspectPuppet(missing))
+  }
+})

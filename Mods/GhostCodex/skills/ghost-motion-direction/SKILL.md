@@ -1,6 +1,6 @@
 ---
 name: ghost-motion-direction
-description: "Plan motion graphics, frame-accurate keyframes, kinetic typography and editable timeline exports. Use for grafis gerak and animasi data."
+description: "Plan animated GIF delivery, motion graphics, frame-accurate keyframes, kinetic typography and editable timeline exports. Use for grafis gerak and animasi data."
 ---
 
 # MOTION SYSTEM AND SHOT CONTINUITY
@@ -22,3 +22,7 @@ With explicit authorization, use the local Motion Graphics Studio in Ghost Bridg
 For a reviewed local study from `ghost-reference-direction`, run `node scripts/render.mjs study report.json designs.json` to generate a six-shot editable simulation with synthetic labels. Compare nested contours, ballistic particles, a perspective-projected lit solid, ripples, radial sweeps and folded planes. Inspect a sheet, edit the JSON and review the actual motion before encoding. Edge distribution affects placement and size, consistent translation can guide drift, and reference colors suggest roles. Original timing, lighting, camera and trajectories are simulated. Preserve user brand and accessibility constraints over inferred colors.
 
 When the artwork itself is the deliverable, choose Artwork only or run `node scripts/render.mjs art report.json forms.json 27` after reviewing the report. Use an integer from 1 through 999999. Keep the same variation to compare revisions. Reselect after any change. The resulting geometry tracks are editable without the source media, display no metrics and contain no audio cues.
+
+## Portable animated GIF delivery
+
+Use the local Motion Graphics Studio to choose 320, 480 or 640 pixels, inspect the sample count and approve the exact revision. Alternatively run `node scripts/render.mjs gif approved.json new.gif 480` with Node 22+, FFmpeg with librsvg and ffprobe. This command accepts Ghost scenes only. Compare sizes on a short test. Smaller widths can preserve more motion. Playback is silent and single pass, with no outside assets. The encoder shares one palette, coalesces identical images, and updates changed rectangles. A 32 MiB RGB sampling limit and 16 MiB output limit apply. Keep the original when a limit or decode check fails. Inspect fast transitions and color fidelity in the destination viewer and provide an approved still. Never export automatically during prompt improvement.

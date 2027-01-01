@@ -1,4 +1,5 @@
 """Report upstream changes without downloading or executing upstream code."""
+import argparse
 import json
 import os
 import re
@@ -103,6 +104,24 @@ def _request(path, data=None):
         raise ValueError("Upstream response exceeds review budget; manual review required")
     return json.loads(raw)
 
+def pending_genga(fetch=api):
+    """One same-repository Genga review at a time, even if HEAD moves again."""
+    repo = "dailyassassinsnotes/Anthropics"
+    for page in range(1, 21):
+        pulls = fetch(f"/repos/{repo}/pulls?state=open&base=main&per_page=100&page={page}")
+        if not isinstance(pulls, list) or len(pulls) > 100:
+            raise ValueError("Unexpected pull request page")
+        for pull in pulls:
+            head = pull["head"]
+            origin = head["repo"]
+            if (origin and origin["full_name"].casefold() == repo.casefold()
+                    and re.fullmatch(r"ghost/genga-sync-[0-9a-f]{12}", head["ref"])):
+                return True
+        if len(pulls) < 100:
+            return False
+    raise ValueError("Pull request review budget exhausted")
+
+
 def main():
     sources = registry()
     changes = []
@@ -158,4 +177,9 @@ def main():
     api("/repos/" + TARGET + "/issues", {"title": TITLE, "body": body})
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pending-genga", action="store_true")
+    if parser.parse_args().pending_genga:
+        print(int(pending_genga()))
+    else:
+        main()
