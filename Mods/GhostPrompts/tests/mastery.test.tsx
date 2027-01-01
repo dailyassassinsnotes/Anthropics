@@ -47,5 +47,25 @@ test('native art direction receives local historical methods',async()=>{
 })
 
 test('native local capability batch is available',async()=>{
- for(const [draft,title] of [["Implement a checkout feature with test-driven development and public API tests.","PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"],["Debug this intermittent checkout bug with a minimal reproducible case.","REPRODUCIBLE BUG DIAGNOSIS"],["Build a technical documentation site with versioned quickstarts and an API reference.","TECHNICAL DOCUMENTATION COVERAGE"],["Create a learning curriculum for numerical methods with spaced repetition.","PROGRESSIVE LEARNING DESIGN"],["Design a software factory with bounded agent workflow orchestration.","BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]])expect(systemFor(draft).includes(title)).toBe(true)
+ for(const [draft,title] of [["Implement a checkout feature with test-driven development and public API tests.","PUBLIC INTERFACE TEST DRIVEN DEVELOPMENT"],["Debug this intermittent checkout bug with a minimal reproducible case.","REPRODUCIBLE BUG DIAGNOSIS"],["Build a technical documentation site with versioned quickstarts and an API reference.","TECHNICAL DOCUMENTATION COVERAGE"],["Create a learning curriculum for numerical methods with spaced repetition.","PROGRESSIVE LEARNING DESIGN"],["Design a software factory with bounded agent workflow orchestration.","BOUNDED AUTOMATED WORKFLOW ORCHESTRATION"]] as const)expect(systemFor(draft).includes(title)).toBe(true)
+})
+
+test('native media requests select only the requested delivery checks', async () => {
+  const gif = 'PORTABLE ANIMATED GIF DELIVERY'
+  const glb = 'CHECKED MORPH TARGET DELIVERY'
+  for (const [draft, wanted, unrelated] of [
+    ['Buat GIF bergerak dan periksa durasinya', gif, glb],
+    ['Export an animated GIF for a mobile article', gif, glb],
+    ['Periksa ekspor GLB untuk rig wajah', glb, gif],
+    ['Check morph target weights before glTF export', glb, gif]
+  ] as const) {
+    const calls: string[] = []
+    await improve(draft, { complete: async (_prompt, system) => {
+      calls.push(system)
+      return {ok: true, text: '<prompt>Fixture</prompt><notes>Checked</notes>'}
+    } })
+    expect(calls).toEqual([systemFor(draft)])
+    expect(calls[0]?.includes(wanted)).toBe(true)
+    expect(calls[0]?.includes(unrelated)).toBe(false)
+  }
 })

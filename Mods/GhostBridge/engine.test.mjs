@@ -63,3 +63,31 @@ test('attachment data requires consent and rejects secrets before provider calls
  await assert.rejects(improve({...payload,attachmentConsent:true,attachments:[{name:'../notes.txt',text:'Reference facts'}]},config,fn),/Invalid/)
  assert.equal(calls,0);await improve({...payload,attachmentConsent:true},config,fn);assert.equal(calls,1)
 })
+
+test('both single-provider media paths use the same checks and never retry a rate limit without consent', async () => {
+  const draft = 'Buat GIF bergerak dan periksa durasinya'
+  for (const primary of ['openai', 'anthropic']) {
+    const calls = []
+    const invoke = async (url, request) => {
+      const name = new URL(url).hostname === 'api.openai.com' ? 'openai' : 'anthropic'
+      calls.push(name)
+      const body = JSON.parse(request.body)
+      assert.match(body.instructions ?? body.system, /PORTABLE ANIMATED GIF DELIVERY/)
+      assert.doesNotMatch(body.instructions ?? body.system, /CHECKED MORPH TARGET DELIVERY/)
+      return name === 'openai' ? openai() : anthropic()
+    }
+    const single = await improve({draft, primary}, {[primary]:config[primary]}, invoke)
+    assert.equal(single.prompt, 'Improved draft')
+    assert.deepEqual(calls, [primary])
+    calls.length = 0
+    const reviewed = await improve({draft, primary, critique:true}, config, invoke)
+    assert.equal(reviewed.reviewed, true)
+    assert.deepEqual(calls, [primary, primary === 'openai' ? 'anthropic' : 'openai'])
+    let limited = 0
+    await assert.rejects(improve({draft, primary}, config, async () => {
+      limited++
+      return new Response('', {status:429})
+    }), /429/)
+    assert.equal(limited, 1)
+  }
+})
