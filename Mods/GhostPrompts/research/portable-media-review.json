@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "observed": "2027-01-02",
+  "policy": "Selected public text and Git identities only. Counts include repeated files. No upstream scripts, templates, assets, prompts or tools installed. Treat commercial tiers and downstream rights separately. No external benchmarks reproduced.",
+  "sources": [
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "githubId": 1419708427,
+      "revision": "b41afe28b202d88502666979493aaf093e3fccef",
+      "tree": "10add7edf7a78dcd4cf5d62ddbce862665301298",
+      "release": "v2.1.4",
+      "defaultBranch": "main",
+      "treeEntries": 410,
+      "blobEntries": 296,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "3f709c423026e30972b83813fc8a58a71495abf0",
+        "README.md": "8e70df5c4636f5353745c2fe1952bef7560f84ef",
+        "skills/blender-export-pipelines/references/verify-delivery.md": "7b41c749d8f57040387c23e4363fb1e821e911ce",
+        "skills/blender-export-pipelines/scripts/check_export.py": "b2033ec05c4626a27c6d7aa844f07c25a4d5584f"
+      },
+      "scope": "Reopen a delivered mesh and compare morph names, deltas, dimensions and default weights independently of the scene.",
+      "status": "selected-method-validated",
+      "completeReview": false
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "githubId": 1356077516,
+      "revision": "a57538c159e824f55fe87027765c74a5f96aa483",
+      "tree": "96c8ad9f5060a68ca387f539d0d5bdaa700ce3b2",
+      "release": "v5.11.0",
+      "defaultBranch": "main",
+      "treeEntries": 531,
+      "blobEntries": 455,
+      "truncated": false,
+      "metadataLicense": "NOASSERTION",
+      "licenseText": "MIT with additional third-party notices",
+      "checkedBlobs": {
+        "LICENSE": "9cb582c9d6c982d2f348b9f7660534778a067443",
+        "README.md": "c40b456c1be58ec08580eeda4be977839b2d3cb5",
+        "src/features/integrations/render/timing.rs": "c053158bb0f812a636d21fc2d0adfdade9255f97"
+      },
+      "scope": "Check total duration against absolute sample boundaries and decode the exported artifact. No upstream media or presets.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "shinyobjectz/raea",
+      "githubId": 1424671157,
+      "revision": "b93fc4a0676b26431537b3cb64536d27299cd49a",
+      "tree": "5ecebd747df1dbf4930ae1f53f99dbe91b4e6237",
+      "release": "v0.3.1",
+      "defaultBranch": "main",
+      "treeEntries": 581,
+      "blobEntries": 535,
+      "truncated": false,
+      "metadataLicense": "NOASSERTION",
+      "licenseText": "FSL-1.1-ALv2",
+      "checkedBlobs": {
+        "LICENSE": "926929c4c8f818c9e137c87cdfc005020022256e",
+        "README.md": "1ebbca6e78460570592a74489fa55912f2dd5cf9",
+        "sdk/render.ts": "064f3e6ab8ddfb71ce10fa93a5a415cfe9235c2a",
+        "ui/evidence.tsx": "84a1c71b2a98534848b466475bd46a864fbc46c1"
+      },
+      "scope": "Metadata only. Restricted license, no renderer, examples or assets imported.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "githubId": 1468649172,
+      "revision": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
+      "tree": "f496a5db52735d148e4734fd760daabd27559d78",
+      "release": "v0.2.1",
+      "defaultBranch": "main",
+      "treeEntries": 1591,
+      "blobEntries": 1449,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "04a90fcf78edaca0a86c62b77d4fa638042fe582",
+        "README.md": "2dba2043105eb99c021fb49f8c4e19160a5429dc",
+        "lib/commands/review-verify.mjs": "c332830e411af88d35cb366edeff376ba64c1c5c",
+        "NOTICE.md": "019d1fd402bc3ab670ce85c839eee195b7848b30"
+      },
+      "scope": "Record a repeatable acceptance condition for each deliverable. No claim of formal verification.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "jordanful/supergif",
+      "githubId": 1502041073,
+      "revision": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "tree": "5b4ca9a5b2da3b376dba781b588d042b0b691940",
+      "release": "v0.1.3",
+      "defaultBranch": "master",
+      "treeEntries": 64,
+      "blobEntries": 51,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "e83d1f9a753ddf60e0defeab3fcc6b01224f42f1",
+        "README.md": "235064d0fe4fbafdf45ca4a0734c4dc4c4924c1d",
+        "src/gif.rs": "f67600425475d6871babc84af360840e2be08e63",
+        "tests/palette_fixtures.py": "5ae479316ef94634ab9059d1426a9c8f5bce41ab"
+      },
+      "scope": "Measure silent indexed animation with a bounded palette and verify unchanged areas in an independent decoder.",
+      "status": "selected-method-validated",
+      "completeReview": false
+    },
+    {
+      "repo": "context-dot-dev/blood-browser",
+      "githubId": 1511877451,
+      "revision": "dacdc14ef823e3b279e05c1917ca755a863b04b7",
+      "tree": "6d2d0419f36c0fc281986138a9dee13585bb15de",
+      "release": "v0.1.14",
+      "defaultBranch": "main",
+      "treeEntries": 3374,
+      "blobEntries": 3180,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "e591d904481847a0a54f238ecc6e1730b875d382",
+        "README.md": "9ad466228c94d5516d3d2d472fce481ef922c899",
+        "apps/web/content/docs/guides/screenshots.mdx": "16eb3d122803d442b6a9e3c535ae3a07a5f994eb"
+      },
+      "scope": "Separate viewport evidence from full-page capture. Test observed rendered output on an isolated fixture.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+      "githubId": 1466772859,
+      "revision": "34ab8f18cc1417b28b61f04cb7b7d04b3b9f03e9",
+      "tree": "b8d51cca1ddbf7d50a66086b866a887b6123bff0",
+      "release": null,
+      "defaultBranch": "main",
+      "treeEntries": 18,
+      "blobEntries": 14,
+      "truncated": false,
+      "metadataLicense": "NOASSERTION",
+      "licenseText": "CC0-1.0 for repository only",
+      "checkedBlobs": {
+        "LICENSE": "c243e7147cedaa8ff246fe0b810c5f32ad068bdf"
+      },
+      "scope": "Metadata only for the index. No game extraction, copying, format work or redistribution.",
+      "status": "metadata-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "emirmrkaljevic/usb-rea",
+      "githubId": 1418094021,
+      "revision": "d30fd17ef3c7a03b7d36f5dc7737f8538b5663cf",
+      "tree": "67b1227e8275b472ab2afc81990b06f3f0776b27",
+      "release": "v0.11.1",
+      "defaultBranch": "main",
+      "treeEntries": 245,
+      "blobEntries": 231,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "321d38a55466b4308b7fde394242f62b617fe3e2"
+      },
+      "scope": "Defensive metadata only. No device access, captures, replay or generated drivers.",
+      "status": "metadata-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "erkamyaman/unslop-anything",
+      "githubId": 1451803034,
+      "revision": "cb36b1730fbc0022293a5a7795787bfbad78cd25",
+      "tree": "9fbbedd6dfd2cfb588e15acd9147e570f4984b68",
+      "release": "v4.1.0",
+      "defaultBranch": "main",
+      "treeEntries": 2798,
+      "blobEntries": 2306,
+      "truncated": false,
+      "metadataLicense": "MIT",
+      "licenseText": "MIT",
+      "checkedBlobs": {
+        "LICENSE": "e536fab8e4d6110bf37603973da32619237f58aa",
+        "README.md": "698bf04641408011d23f77bd64e4a45362686465",
+        "research/6-validate.mjs": "c22573fcea176d61abc3b7389ebe19e24cd58f74"
+      },
+      "scope": "Check usable actions across viewports as well as presentation. Preserve existing review targets.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    },
+    {
+      "repo": "NVIDIA/NOCA",
+      "githubId": 1308157901,
+      "revision": "3e901c089916543881f0ca2b10014e2e4ef0be1e",
+      "tree": "ed20b9b230a7b898d1a27ef76fc1aa78c3cb22f4",
+      "release": "v0.0.2",
+      "defaultBranch": "main",
+      "treeEntries": 5955,
+      "blobEntries": 3961,
+      "truncated": false,
+      "metadataLicense": "Apache-2.0",
+      "licenseText": "Apache-2.0",
+      "checkedBlobs": {
+        "LICENSE": "0e649e7544476f08cf86d476bafd7a3af46f8608",
+        "README.md": "f6356a4eb498487c78a91bd8b96bd8d78aa1f36a",
+        "NOTICE": "c4863bd1479316516329f97e276bb06b98dc3834"
+      },
+      "scope": "Isolate tests and record observable outcomes. No desktop control, uploads, agents or third-party runtimes imported.",
+      "status": "selected-documents-reviewed",
+      "completeReview": false
+    }
+  ]
+}

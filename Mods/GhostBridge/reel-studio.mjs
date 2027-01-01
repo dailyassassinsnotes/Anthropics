@@ -1,3 +1,4 @@
+import {gifPlan,encodeGIF} from './gif.mjs'
 import {decode,maxBytes,openSnapshot,fingerprint} from './snapshot.mjs'
 import {measureMedia} from './study-media.mjs'
 import {artboard,studyboard,studyCompositions,storyboard,sequence,compileScene,compositions,contactSheet} from './timeline.mjs'
@@ -19,7 +20,8 @@ function invalidate() {
   pause()
   revision++
   approval=null
-  el('sheet').disabled=el('export').disabled=true
+  el('gif-stop').hidden=true
+  el('gif').disabled=el('sheet').disabled=el('export').disabled=true
 }
 function show(frame) {
   time.value=String(frame)
@@ -33,6 +35,7 @@ function playbackControls() {
 function invalidateScene() {
   invalidate()
   scene=null
+  gifInfo()
   el('stage').replaceChildren()
   el('timecode').value=''
   el('note').textContent=''
@@ -44,6 +47,7 @@ function validate() {
   try {
     const raw=decode(new TextEncoder().encode(json.value),262144)
     scene=compileScene(raw)
+    gifInfo()
     show(scene.poster)
     playbackControls()
     el('note').textContent=scene.title+' · '+scene.frames+' frames · '+scene.fps+' fps · '+raw.layers.length+
@@ -172,20 +176,24 @@ root.addEventListener('toggle',()=>{
 el('approve').onclick=async()=>{
   if(!scene) return
   invalidate()
-  const ticket=revision,contents=json.value
+  const ticket=revision,contents=json.value,width=Number(el('width').value)
   try {
-    const hash=await fingerprint([source?.revision??'sample',offset,selection,activeStudy,contents])
+    const hash=await fingerprint([source?.revision??'sample',offset,selection,activeStudy,contents,width])
     if(ticket!==revision) return
-    approval={ticket,contents,basename:'ghost-'+selection.toLowerCase()+'-'+hash.slice(0,12)}
-    el('sheet').disabled=el('export').disabled=false
+    approval={ticket,contents,width,basename:'ghost-'+selection.toLowerCase()+'-'+hash.slice(0,12)}
+    el('gif').disabled=el('sheet').disabled=el('export').disabled=false
     status.textContent='Approved '+approval.basename+' for local downloads. No project changes.'
   } catch {if(ticket===revision) status.textContent='Could not verify revision.'}
 }
 function download(sheet) {
   if(!scene || !approval || approval.ticket!==revision || approval.contents!==json.value) return
+  saveBlob(new Blob([sheet?contactSheet(scene):approval.contents],{type:sheet?'image/svg+xml':'application/json'}),
+    approval.basename+(sheet?'.svg':'.json'))
+}
+function saveBlob(blob,name) {
   const a=document.createElement('a')
-  a.download=approval.basename+(sheet?'.svg':'.json')
-  a.href=URL.createObjectURL(new Blob([sheet?contactSheet(scene):approval.contents],{type:sheet?'image/svg+xml':'application/json'}))
+  a.download=name
+  a.href=URL.createObjectURL(blob)
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -255,4 +263,74 @@ apply.onclick=()=>{
   measure.disabled=apply.disabled=true
   generate()
   result.textContent+=' Study applied. Clear to restore standard designs.'
+}
+
+function gifInfo() {
+  el('gif-info').textContent=''
+  if(!scene) return
+  const plan=gifPlan(scene,Number(el('width').value))
+  el('gif-info').textContent=plan.width+' × '+plan.height+' · '+plan.samples.length+' samples from '+scene.frames+
+    ' frames · '+(plan.durationCs/100).toFixed(2)+' s. Silent, plays once. Use the SVG sheet for stills.'
+}
+el('width').oninput=()=>{
+  invalidate()
+  gifInfo()
+  status.textContent='Size changed. Review and approve the new export.'
+}
+el('gif-stop').onclick=()=>{
+  invalidate()
+  status.textContent='GIF cancelled. Review before exporting again.'
+}
+el('gif').onclick=async()=>{
+  const permit=approval,model=scene
+  const valid=()=>permit && permit===approval && permit.ticket===revision && permit.contents===json.value &&
+    model===scene && permit.width===Number(el('width').value)
+  if(!model || !valid() || el('gif').disabled) return
+  pause()
+  el('gif').disabled=true
+  el('gif-stop').hidden=false
+  try {
+    const {width,height,samples}=gifPlan(model,permit.width)
+    const canvas=document.createElement('canvas')
+    canvas.width=width
+    canvas.height=height
+    const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false})
+    const frames=[]
+    for(const [n,sample] of samples.entries()) {
+      if(!valid()) return
+      if(n%5===0) {
+        status.textContent='Preparing GIF · '+(n+1)+' / '+samples.length
+        await new Promise(resolve=>setTimeout(resolve,0))
+        if(!valid()) return
+      }
+      // Only the bounded, internally generated scene can reach the rasterizer.
+      const url=URL.createObjectURL(new Blob([model.frame(sample.index)],{type:'image/svg+xml'}))
+      try {
+        const img=new Image()
+        img.src=url
+        await img.decode()
+        if(!valid()) return
+        ctx.drawImage(img,0,0,width,height)
+        const rgba=ctx.getImageData(0,0,width,height).data
+        const rgb=new Uint8Array(width*height*3)
+        for(let p=0,i=0;p<rgba.length;p+=4) {
+          rgb[i++]=rgba[p]
+          rgb[i++]=rgba[p+1]
+          rgb[i++]=rgba[p+2]
+        }
+        frames.push(rgb)
+      } finally {URL.revokeObjectURL(url)}
+    }
+    const {bytes,images,colors}=encodeGIF(model,width,frames)
+    if(!valid()) return
+    saveBlob(new Blob([bytes],{type:'image/gif'}),permit.basename+'.gif')
+    status.textContent='GIF prepared locally · '+images+' images · '+colors+' colors · '+bytes.length+' bytes.'
+  } catch(e) {
+    if(valid()) status.textContent=e instanceof DOMException?'Cannot render this GIF. Try the local scene CLI.':e.message
+  } finally {
+    if(valid()) {
+      el('gif-stop').hidden=true
+      el('gif').disabled=false
+    }
+  }
 }

@@ -128,9 +128,45 @@ export async function reelQA(page) {
   assert.deepEqual(JSON.parse(original).tones,[])
   await el('approve').click()
   assert.equal(await download('export'),original)
+  await el('width').selectOption('320')
+  assert.ok(await el('gif').isDisabled())
+  assert.match(await el('gif-info').textContent(),/320 × 180.*30 samples.*2\.00 s/)
+  await el('approve').click()
+  // Synchronous cancellation before the first raster must not emit a stale file.
+  await page.waitForFunction(()=>!document.querySelector('#reel-gif').disabled)
+  await page.evaluate(()=>{
+    document.querySelector('#reel-gif').click()
+    document.querySelector('#reel-gif-stop').click()
+  })
+  assert.ok(await el('gif').isDisabled())
+  await el('approve').click()
+  const gifDownload=page.waitForEvent('download',{timeout:15000})
+  await el('gif').click()
+  const gif=await gifDownload
+  assert.match(gif.suggestedFilename(),/^ghost-facet-[a-f0-9]{12}\.gif$/)
+  const data=readFileSync(await gif.path())
+  assert.equal(data.toString('ascii',0,6),'GIF89a')
+  assert.equal(data.readUInt16LE(6),320)
+  assert.equal(data.readUInt16LE(8),180)
+  const stats=await page.evaluate(async raw=>{
+    const decoder=new ImageDecoder({type:'image/gif',data:Uint8Array.from(atob(raw),c=>c.charCodeAt(0))})
+    await decoder.tracks.ready
+    const count=decoder.tracks.selectedTrack.frameCount
+    let us=0
+    for(let frameIndex=0;frameIndex<count;frameIndex++) {
+      const {image}=await decoder.decode({frameIndex})
+      us+=image.duration
+      image.close()
+    }
+    decoder.close()
+    return [count,us]
+  },data.toString('base64'))
+  assert.deepEqual(stats,[30,2000000])
+  await capture('gif')
   await el('seed').fill('28')
   assert.ok(await el('export').isDisabled())
   await cards.nth(2).click()
+  assert.ok(await el('gif').isDisabled())
   assert.notEqual(await el('json').inputValue(),original)
   await el('seed').fill('27')
   await cards.nth(2).click()
@@ -158,5 +194,5 @@ export async function reelQA(page) {
   await page.emulateMedia({reducedMotion:'no-preference'})
   page.off('request',monitor)
   assert.deepEqual(calls,[])
-  console.log('Reel QA passed: local source, paging, version gate, six layouts, playback, still, stale approval, local PNG and WebM studies and exports.')
+  console.log('Reel QA passed: local source, paging, version gate, six layouts, playback, still, stale approval, PNG and WebM studies, GIF cancellation, decoding, timing and exports.')
 }

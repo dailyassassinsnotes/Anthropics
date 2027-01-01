@@ -1,4 +1,4 @@
-import {controls,designs,measureSheet,buildRig,pose,glb} from './face-rig.mjs'
+import {controls,designs,measureSheet,buildRig,pose,glb,inspectPuppet} from './face-rig.mjs'
 import {raster} from './puppet-preview.mjs'
 
 const el=id=>document.getElementById('puppet-'+id)
@@ -87,11 +87,12 @@ el('approve').addEventListener('click',async()=>{
   const ticket=revision
   try {
     const values=weights(),bytes=glb(active,values)
+    inspectPuppet(bytes,{rig:active,weights:values})
     const digest=await crypto.subtle.digest('SHA-256',bytes)
     if(ticket!==revision) return
     const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')
     approved={ticket,values,bytes,file:'ghost-'+active.name+'-'+hash.slice(0,12)+'.glb'}
-    status.textContent='Approved '+approved.file+' · '+bytes.length+' bytes · five shape keys · 32 pose checks.'
+    status.textContent='Approved '+approved.file+' · '+bytes.length+' bytes verified · five shape keys · 32 pose checks.'
     save.disabled=false
   } catch {
     if(ticket===revision) status.textContent='Unable to validate this export. Your preview is unchanged.'

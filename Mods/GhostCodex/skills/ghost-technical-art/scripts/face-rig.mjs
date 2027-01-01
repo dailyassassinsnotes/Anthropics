@@ -177,3 +177,63 @@ export function glb(rig,weights) {
   for (const [data,offset] of chunks) out.set(data,28+size+offset)
   return out
 }
+
+// Read the artifact back independently of the writer. Only the bounded Ghost
+// puppet profile is supported. This is not a general glTF importer.
+export function inspectPuppet(bytes,expected) {
+  const require=ok=>{if(!ok) throw Error('Invalid or mismatched Ghost puppet delivery.')}
+  require(bytes instanceof Uint8Array && bytes.length>=32 && bytes.length<=2*1024*1024)
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+  const word=i=>view.getUint32(i,true)
+  const end=20+word(12)
+  require(word(0)===0x46546c67 && word(4)===2 && word(8)===bytes.length && word(16)===0x4e4f534a)
+  require(end%4===0 && end+8<bytes.length && word(end+4)===0x004e4942 && word(end)===bytes.length-end-8)
+  const doc=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(20,end)))
+  const one=list=>{require(Array.isArray(list) && list.length===1);return list[0]}
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+  require(doc.asset.version==='2.0' && doc.asset.generator==='Ghost Puppet' && doc.scene===0)
+  require(eq(one(doc.scenes).nodes,[0]) && eq(one(doc.buffers),{byteLength:word(end)}))
+  require(!['images','textures','extensions','skins','animations'].some(k=>k in doc))
+  const node=one(doc.nodes),mesh=one(doc.meshes),primitive=one(mesh.primitives)
+  require(designs.some(([name])=>name===node.name) && eq(node,{mesh:0,name:node.name}))
+  require(eq(mesh.extras.targetNames,controls) && primitive.targets.length===controls.length)
+  require(doc.accessors.length===8 && doc.bufferViews.length===8 && primitive.material===0)
+  const visited=new Set()
+  let offset=0
+  function data(id,indices=false) {
+    require(Number.isInteger(id) && !visited.has(id))
+    visited.add(id)
+    const accessor=doc.accessors[id],part=doc.bufferViews[accessor.bufferView]
+    const stride=indices?1:3,unit=indices?2:4
+    require(accessor.type===(indices?'SCALAR':'VEC3') && accessor.componentType===(indices?5123:5126))
+    require(!('sparse' in accessor || 'byteOffset' in accessor || 'normalized' in accessor))
+    require(Number.isInteger(accessor.count) && accessor.count>0 && accessor.count<=(indices?36000:65535))
+    const count=accessor.count*stride
+    require(part.buffer===0 && part.byteOffset===offset && part.byteLength===count*unit && !('byteStride' in part))
+    require(offset+part.byteLength<=word(end))
+    const lo=Array(stride).fill(Infinity),hi=Array(stride).fill(-Infinity)
+    const values=Array.from({length:count},(_,i)=>{
+      const pos=end+8+offset+i*unit
+      const n=indices?view.getUint16(pos,true):view.getFloat32(pos,true)
+      lo[i%stride]=Math.min(lo[i%stride],n)
+      hi[i%stride]=Math.max(hi[i%stride],n)
+      return n
+    })
+    require(eq(accessor.min,lo) && eq(accessor.max,hi))
+    offset=(offset+part.byteLength+3)&~3
+    return values
+  }
+  const p=data(primitive.attributes.POSITION),color=data(primitive.attributes.COLOR_0)
+  const faces=data(primitive.indices,true),deltas=primitive.targets.map(t=>data(t.POSITION))
+  require(offset===word(end))
+  const rig={p:p.map(v=>v*10),faces,color,deltas:deltas.map(d=>d.map(v=>v*10))}
+  const stats=validateRig(rig)
+  pose(rig,mesh.weights)
+  if(expected) {
+    const src=expected.rig
+    require(node.name===src.name && eq(mesh.weights,expected.weights) && eq(faces,src.faces))
+    const same=(a,b,factor)=>a.length===b.length && a.every((n,i)=>n===Math.fround(b[i]*factor))
+    require(same(p,src.p,.1) && same(color,src.color,1) && deltas.every((d,i)=>same(d,src.deltas[i],.1)))
+  }
+  return {...stats,design:node.name,weights:mesh.weights,morphTargets:deltas.length,bytes:bytes.length}
+}

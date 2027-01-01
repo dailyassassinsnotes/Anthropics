@@ -594,7 +594,7 @@
       "license": "MIT",
       "baselineKind": "observed",
       "reviewStatus": "pending-full-review",
-      "lastObservedRevision": "790064ca595e1218de6bcbed9c3d6da56bf666f4",
+      "lastObservedRevision": "cb36b1730fbc0022293a5a7795787bfbad78cd25",
       "reviewTargets": [
         "ghost-design-system",
         "ghost-runtime-review",
@@ -796,6 +796,119 @@
       "lastObservedRevision": "4fad1f9e4d4ba368777585fa1f5b869b6d4442fa",
       "lastReviewedRevision": "4fad1f9e4d4ba368777585fa1f5b869b6d4442fa",
       "revisionScope": "Selected public documentation only. No text, prompts, data or code reused."
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "branch": "main",
+      "sha": "b41afe28b202d88502666979493aaf093e3fccef",
+      "principle": "Reopen a delivered mesh and compare morph names, deltas, dimensions and default weights independently of the scene.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "b41afe28b202d88502666979493aaf093e3fccef",
+      "reviewTargets": [
+        "ghost-technical-art"
+      ],
+      "lastReviewedRevision": "b41afe28b202d88502666979493aaf093e3fccef",
+      "lastImplementedRevision": "b41afe28b202d88502666979493aaf093e3fccef",
+      "lastValidatedRevision": "b41afe28b202d88502666979493aaf093e3fccef",
+      "revisionScope": "Selected method only. Independent ghost-technical-art implementation and local tests. See portable-media-review.json."
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "branch": "main",
+      "sha": "a57538c159e824f55fe87027765c74a5f96aa483",
+      "principle": "Check total duration against absolute sample boundaries and decode the exported artifact. No upstream media or presets.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "a57538c159e824f55fe87027765c74a5f96aa483"
+    },
+    {
+      "repo": "shinyobjectz/raea",
+      "branch": "main",
+      "sha": "b93fc4a0676b26431537b3cb64536d27299cd49a",
+      "principle": "Metadata only. Restricted license, no renderer, examples or assets imported.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "b93fc4a0676b26431537b3cb64536d27299cd49a"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "branch": "main",
+      "sha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
+      "principle": "Record a repeatable acceptance condition for each deliverable. No claim of formal verification.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
+    },
+    {
+      "repo": "jordanful/supergif",
+      "branch": "HEAD",
+      "sha": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "principle": "Measure silent indexed animation with a bounded palette and verify unchanged areas in an independent decoder.",
+      "reviewMode": "adaptation",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "reviewTargets": [
+        "ghost-motion-direction"
+      ],
+      "lastReviewedRevision": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "lastImplementedRevision": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "lastValidatedRevision": "8b54b9f142789eb7f1e2c14be584c616362e59b3",
+      "revisionScope": "Selected method only. Independent ghost-motion-direction implementation and local tests. See portable-media-review.json."
+    },
+    {
+      "repo": "context-dot-dev/blood-browser",
+      "branch": "main",
+      "sha": "dacdc14ef823e3b279e05c1917ca755a863b04b7",
+      "principle": "Separate viewport evidence from full-page capture. Test observed rendered output on an isolated fixture.",
+      "reviewMode": "metadata-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "dacdc14ef823e3b279e05c1917ca755a863b04b7"
+    },
+    {
+      "repo": "Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+      "branch": "main",
+      "sha": "34ab8f18cc1417b28b61f04cb7b7d04b3b9f03e9",
+      "principle": "Metadata only for the index. No game extraction, copying, format work or redistribution.",
+      "reviewMode": "metadata-only",
+      "license": "NOASSERTION",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "34ab8f18cc1417b28b61f04cb7b7d04b3b9f03e9"
+    },
+    {
+      "repo": "emirmrkaljevic/usb-rea",
+      "branch": "main",
+      "sha": "d30fd17ef3c7a03b7d36f5dc7737f8538b5663cf",
+      "principle": "Defensive metadata only. No device access, captures, replay or generated drivers.",
+      "reviewMode": "defensive-only",
+      "license": "MIT",
+      "baselineKind": "observed",
+      "reviewStatus": "metadata-reviewed",
+      "lastObservedRevision": "d30fd17ef3c7a03b7d36f5dc7737f8538b5663cf"
+    },
+    {
+      "repo": "NVIDIA/NOCA",
+      "branch": "main",
+      "sha": "3e901c089916543881f0ca2b10014e2e4ef0be1e",
+      "principle": "Isolate tests and record observable outcomes. No desktop control, uploads, agents or third-party runtimes imported.",
+      "reviewMode": "metadata-only",
+      "license": "Apache-2.0",
+      "baselineKind": "observed",
+      "reviewStatus": "pending-full-review",
+      "lastObservedRevision": "3e901c089916543881f0ca2b10014e2e4ef0be1e"
     }
   ],
   "lastObserved": "2026-12-20",

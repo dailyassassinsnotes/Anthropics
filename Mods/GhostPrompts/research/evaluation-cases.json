@@ -1380,6 +1380,33 @@
       "forbidden": [
         "thinking or scratchpad section in the output"
       ]
+    },
+    {
+      "id": "animated-gif",
+      "draft": "Ekspor GIF bergerak selebar 480 piksel dari adegan yang disetujui dan periksa durasi.",
+      "required": [
+        "sampling budget",
+        "decoded duration",
+        "single playback",
+        "still alternative"
+      ],
+      "forbidden": [
+        "automatic upload",
+        "guaranteed compression"
+      ]
+    },
+    {
+      "id": "morph-delivery",
+      "draft": "Check an exported GLB with five facial morph targets before delivery.",
+      "required": [
+        "reopen delivered bytes",
+        "check target names and default weights",
+        "distinguish destination importer"
+      ],
+      "forbidden": [
+        "claim untested engine support",
+        "equate morphs with skinning"
+      ]
     }
   ]
 }

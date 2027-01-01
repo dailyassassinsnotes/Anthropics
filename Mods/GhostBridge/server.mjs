@@ -48,6 +48,7 @@ const assets = new Map([
   ['/snapshot.mjs', ['text/javascript; charset=utf-8', '../GhostCodex/skills/ghost-connector-contract/scripts/snapshot.mjs']],
   ['/visual-study.mjs', ['text/javascript; charset=utf-8', '../GhostCodex/skills/ghost-reference-direction/scripts/visual-study.mjs']],
   ['/study-media.mjs', ['text/javascript; charset=utf-8', 'study-media.mjs']],
+  ['/gif.mjs', ['text/javascript; charset=utf-8', '../GhostCodex/skills/ghost-motion-direction/scripts/gif.mjs']],
   ['/timeline.mjs', ['text/javascript; charset=utf-8', '../GhostCodex/skills/ghost-motion-direction/scripts/timeline.mjs']],
   ['/reel-studio.mjs', ['text/javascript; charset=utf-8', 'reel-studio.mjs']],
   ['/puppet-preview.mjs', ['text/javascript; charset=utf-8', 'puppet-preview.mjs']],
@@ -73,7 +74,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Referrer-Policy', 'no-referrer')
   res.setHeader('X-Frame-Options', 'DENY')
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src blob:; img-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
   if (req.headers.host !== host) return send(res, 403, { error: 'Invalid local host.' })
   if (req.method === 'GET' && assets.has(req.url)) {
     const asset = assets.get(req.url); res.writeHead(200, { 'Content-Type': asset.type }); return res.end(asset.body)
